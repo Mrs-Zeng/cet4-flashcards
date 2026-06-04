@@ -100,6 +100,7 @@
     align-items: center;
     gap: 20px;
     cursor: pointer;
+    touch-action: manipulation;
     transition: transform var(--transition), box-shadow var(--transition);
     min-height: 280px;
     justify-content: center;
@@ -283,10 +284,10 @@
 <audio id="audio-player" style="display:none" preload="auto"></audio>
 
 <div class="card-container">
-  <div class="card fade-in" id="card" onclick="reveal()">
+  <div class="card fade-in" id="card" onclick="reveal()" ontouchend="reveal()">
     <span class="pos-tag" id="pos-tag">n.</span>
     <span class="main-word" id="main-word">abandon</span>
-    <span class="speaker-icon" id="speaker-icon" onclick="event.stopPropagation();playCurrentWord()" title="播放发音">🔊</span>
+    <span class="speaker-icon" id="speaker-icon" onclick="event.stopPropagation();playCurrentWord()" ontouchend="event.stopPropagation();playCurrentWord()" title="播放发音">🔊</span>
     <span class="practice-sentence" id="practice-sentence-section"><span id="practice-sentence"></span></span>
     <span class="practice-translation" id="practice-translation-section" style="display:none"><span id="practice-translation"></span></span>
     <span class="meaning" id="meaning" style="display:none">放弃，抛弃</span>
@@ -1861,10 +1862,10 @@ function resetDeck() {
   if (container.querySelector('.done-container')) {
     // Re-create card
     container.innerHTML = `
-      <div class="card fade-in" id="card" onclick="reveal()">
+      <div class="card fade-in" id="card" onclick="reveal()" ontouchend="reveal()">
         <span class="pos-tag" id="pos-tag">n.</span>
         <span class="main-word" id="main-word">abandon</span>
-        <span class="speaker-icon" id="speaker-icon" onclick="event.stopPropagation();playCurrentWord()" title="播放发音">🔊</span>
+        <span class="speaker-icon" id="speaker-icon" onclick="event.stopPropagation();playCurrentWord()" ontouchend="event.stopPropagation();playCurrentWord()" title="播放发音">🔊</span>
         <span class="practice-sentence" id="practice-sentence-section"><span id="practice-sentence"></span></span>
         <span class="practice-translation" id="practice-translation-section" style="display:none"><span id="practice-translation"></span></span>
         <span class="meaning" id="meaning" style="display:none">放弃，抛弃</span>
