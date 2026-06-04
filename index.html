@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>CET-4 高频词闪卡</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CET4单词">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4f46e5">
   <style>
     :root {
       --primary: #4f46e5;
@@ -582,6 +588,40 @@
   // ============ Init ============
   buildDeck();
   renderCard();
+
+  // PWA - Service Worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js')
+      .then(r => console.log('SW registered:', r.scope))
+      .catch(e => console.log('SW failed:', e));
+  }
+
+  // PWA - Install prompt
+  let deferredPrompt;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    const banner = document.getElementById('install-banner');
+    if (banner) banner.style.display = 'block';
+  });
+  window.addEventListener('appinstalled', () => {
+    const banner = document.getElementById('install-banner');
+    if (banner) banner.style.display = 'none';
+  });
+  function installPWA() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+    }
+  }
   </script>
+  <!-- Install prompt -->
+  <div id="install-banner" style="display:none; position:fixed; bottom:20px; left:50%; transform:translateX(-50%);
+    background:#4f46e5; color:#fff; padding:12px 20px; border-radius:24px;
+    font-size:14px; font-weight:700; cursor:pointer; z-index:999;
+    box-shadow:0 4px 20px rgba(79,70,229,0.4); white-space:nowrap;"
+    onclick="this.style.display='none';installPWA()">
+    点击添加到桌面，像App一样使用
+  </div>
 </body>
 </html>
