@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>CET-4 闪卡</title>
 <meta name="description" content="CET-4 高频词闪卡记忆工具">
 <meta name="theme-color" content="#4f46e5">
@@ -45,6 +45,8 @@ html, body {
   cursor: pointer;
   transition: all 0.2s;
   touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
 }
 .mode-btn.active {
   background: #fff;
@@ -78,12 +80,13 @@ html, body {
 .card {
   position: relative;
   width: 100%;
-  min-height: 280px;
   cursor: pointer;
   border-radius: 16px;
   transition: transform 0.5s;
   transform-style: preserve-3d;
   touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
 }
 .card.flipped { transform: rotateY(180deg); }
 
@@ -91,8 +94,8 @@ html, body {
   position: absolute;
   top: 0; left: 0;
   width: 100%;
-  min-height: 280px;
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   border-radius: 16px;
   padding: 32px 24px;
   display: flex;
@@ -100,12 +103,10 @@ html, body {
   justify-content: center;
   align-items: center;
   box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-}
-.card-front {
   background: #fff;
+  min-height: 280px;
 }
 .card-back {
-  background: #fff;
   transform: rotateY(180deg);
 }
 
@@ -116,6 +117,7 @@ html, body {
   color: #1a1a2e;
   letter-spacing: 0.5px;
   margin-bottom: 8px;
+  word-break: break-word;
 }
 .word-pos {
   font-size: 14px;
@@ -133,17 +135,20 @@ html, body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   border: none;
   border-radius: 50%;
   background: #f0efff;
   color: #4f46e5;
-  font-size: 20px;
+  font-size: 22px;
   cursor: pointer;
   margin-top: 8px;
   transition: background 0.2s;
   touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  flex-shrink: 0;
 }
 .speaker-btn:active { background: #4f46e5; color: #fff; }
 
@@ -163,6 +168,7 @@ html, body {
   line-height: 1.5;
   font-style: italic;
   margin-bottom: 4px;
+  word-break: break-word;
 }
 .example-zh {
   font-size: 14px;
@@ -177,6 +183,7 @@ html, body {
   color: #1a1a2e;
   line-height: 1.6;
   text-align: left;
+  word-break: break-word;
 }
 .practice-zh {
   font-size: 17px;
@@ -184,6 +191,7 @@ html, body {
   line-height: 1.6;
   text-align: left;
   margin-top: 16px;
+  word-break: break-word;
 }
 .practice-zh .hw {
   color: #4f46e5;
@@ -192,7 +200,7 @@ html, body {
 
 /* Tap hint */
 .tap-hint {
-  font-size: 12px;
+  font-size: 13px;
   color: #bbb;
   margin-top: 12px;
 }
@@ -220,6 +228,8 @@ html, body {
   justify-content: center;
   transition: all 0.15s;
   touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
 }
 .nav-btn:active { transform: scale(0.92); }
 .nav-btn:disabled { opacity: 0.3; cursor: default; }
@@ -240,6 +250,7 @@ html, body {
   z-index: 100;
   transform: translateY(100%);
   transition: transform 0.3s;
+  padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
 }
 .install-banner.show { transform: translateY(0); }
 .install-banner button {
@@ -266,6 +277,13 @@ html, body {
   font-size: 12px;
   color: #bbb;
 }
+
+/* Safe area padding for iOS */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .nav-area {
+    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  }
+}
 </style>
 </head>
 <body>
@@ -288,8 +306,8 @@ html, body {
 </div>
 
 <div class="nav-area">
-  <button class="nav-btn" id="prevBtn" aria-label="上一个">←</button>
-  <button class="nav-btn" id="nextBtn" aria-label="下一个">→</button>
+  <button class="nav-btn" id="prevBtn" aria-label="上一个">&#8592;</button>
+  <button class="nav-btn" id="nextBtn" aria-label="下一个">&#8594;</button>
 </div>
 
 <div class="stats-footer" id="statsFooter"></div>
@@ -298,7 +316,7 @@ html, body {
   <span>添加到桌面，离线也能用</span>
   <div>
     <button id="installBtn">安装</button>
-    <button class="install-dismiss" id="dismissBtn">×</button>
+    <button class="install-dismiss" id="dismissBtn">&times;</button>
   </div>
 </div>
 
@@ -309,10 +327,10 @@ html, body {
   'use strict';
 
   // --- Parse word data ---
-  const words = rawWords.map(line => {
-    const parts = line.split('|');
-    const meta = parts[0]; // "word POS. Chinese"
-    const match = meta.match(/^(\S+)\s+([a-z.]+)\s+(.+)$/);
+  var words = rawWords.map(function(line) {
+    var parts = line.split('|');
+    var meta = parts[0];
+    var match = meta.match(/^(\S+)\s+([a-z.]+)\s+(.+)$/);
     if (!match) return null;
     return {
       word: match[1],
@@ -325,37 +343,45 @@ html, body {
   }).filter(Boolean);
 
   // --- State ---
-  let currentMode = 'en2zh';
-  let shuffled = [];
-  let index = 0;
-  let isFlipped = false;
-  let deferredPrompt = null;
+  var currentMode = 'en2zh';
+  var shuffled = [];
+  var index = 0;
+  var isFlipped = false;
+  var deferredPrompt = null;
 
   // --- Fisher-Yates shuffle ---
   function shuffle(arr) {
-    const a = [...arr];
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
     }
     return a;
   }
 
   // --- Elements ---
-  const card = document.getElementById('card');
-  const cardFront = document.getElementById('cardFront');
-  const cardBack = document.getElementById('cardBack');
-  const prevBtn = document.getElementById('prevBtn');
-  const nextBtn = document.getElementById('nextBtn');
-  const currentIndexEl = document.getElementById('currentIndex');
-  const totalCountEl = document.getElementById('totalCount');
-  const modeBtns = document.querySelectorAll('.mode-btn');
-  const statsFooter = document.getElementById('statsFooter');
+  var card = document.getElementById('card');
+  var cardFront = document.getElementById('cardFront');
+  var cardBack = document.getElementById('cardBack');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var currentIndexEl = document.getElementById('currentIndex');
+  var totalCountEl = document.getElementById('totalCount');
+  var modeBtns = document.querySelectorAll('.mode-btn');
+  var statsFooter = document.getElementById('statsFooter');
+
+  // --- Card height sync: match wrapper to taller face ---
+  function syncCardHeight() {
+    var h1 = cardFront.offsetHeight;
+    var h2 = cardBack.offsetHeight;
+    var h = Math.max(h1, h2, 280);
+    card.style.height = h + 'px';
+  }
 
   // --- Render ---
   function render() {
     if (shuffled.length === 0) return;
-    const item = shuffled[index];
+    var item = shuffled[index];
     totalCountEl.textContent = shuffled.length;
     currentIndexEl.textContent = index + 1;
 
@@ -375,80 +401,74 @@ html, body {
     nextBtn.disabled = index === shuffled.length - 1;
 
     statsFooter.textContent = 'CET-4 高频词 ' + words.length + ' 个 | 练习句 ' + practiceSentences.length + ' 条';
+
+    // Sync height after DOM update
+    requestAnimationFrame(syncCardHeight);
   }
 
   function renderWordFront(item) {
     if (currentMode === 'en2zh') {
-      cardFront.innerHTML = `
-        <div class="word-en">${escHtml(item.word)}</div>
-        <div class="word-pos">${escHtml(item.pos)}</div>
-        <div class="tap-hint">点击卡片查看释义</div>
-      `;
+      cardFront.innerHTML =
+        '<div class="word-en">' + escHtml(item.word) + '</div>' +
+        '<div class="word-pos">' + escHtml(item.pos) + '</div>' +
+        '<div class="tap-hint">点击卡片查看释义</div>';
     } else {
-      cardFront.innerHTML = `
-        <div class="word-zh">${escHtml(item.zh)}</div>
-        <div class="word-pos">${escHtml(item.pos)}</div>
-        <div class="tap-hint">点击卡片查看英文</div>
-      `;
+      cardFront.innerHTML =
+        '<div class="word-zh">' + escHtml(item.zh) + '</div>' +
+        '<div class="word-pos">' + escHtml(item.pos) + '</div>' +
+        '<div class="tap-hint">点击卡片查看英文</div>';
     }
   }
 
   function renderWordBack(item) {
-    const speakerHtml = `<button class="speaker-btn" data-word="${escAttr(item.word)}" aria-label="播放发音">🔊</button>`;
-    let exampleHtml = '';
+    var speakerHtml = '<button class="speaker-btn" data-word="' + escAttr(item.word) + '" aria-label="播放发音">&#128266;</button>';
+    var exampleHtml = '';
     if (item.example) {
-      exampleHtml = `
-        <div class="example-block">
-          ${item.source ? '<div class="example-source">' + escHtml(item.source) + '</div>' : ''}
-          <div class="example-en">${escHtml(item.example)}</div>
-          ${item.exampleZh ? '<div class="example-zh">' + escHtml(item.exampleZh) + '</div>' : ''}
-        </div>
-      `;
+      exampleHtml =
+        '<div class="example-block">' +
+        (item.source ? '<div class="example-source">' + escHtml(item.source) + '</div>' : '') +
+        '<div class="example-en">' + escHtml(item.example) + '</div>' +
+        (item.exampleZh ? '<div class="example-zh">' + escHtml(item.exampleZh) + '</div>' : '') +
+        '</div>';
     }
 
     if (currentMode === 'en2zh') {
-      cardBack.innerHTML = `
-        <div class="word-zh">${escHtml(item.zh)}</div>
-        <div class="word-pos">${escHtml(item.pos)}</div>
-        ${speakerHtml}
-        ${exampleHtml}
-      `;
+      cardBack.innerHTML =
+        '<div class="word-zh">' + escHtml(item.zh) + '</div>' +
+        '<div class="word-pos">' + escHtml(item.pos) + '</div>' +
+        speakerHtml + exampleHtml;
     } else {
-      cardBack.innerHTML = `
-        <div class="word-en">${escHtml(item.word)}</div>
-        <div class="word-pos">${escHtml(item.pos)}</div>
-        ${speakerHtml}
-        ${exampleHtml}
-      `;
+      cardBack.innerHTML =
+        '<div class="word-en">' + escHtml(item.word) + '</div>' +
+        '<div class="word-pos">' + escHtml(item.pos) + '</div>' +
+        speakerHtml + exampleHtml;
     }
   }
 
   function renderPracticeFront(item) {
-    cardFront.innerHTML = `
-      <div class="practice-sentence">${escHtml(item.en)}</div>
-      <div class="tap-hint">点击卡片查看翻译</div>
-    `;
+    cardFront.innerHTML =
+      '<div class="practice-sentence">' + escHtml(item.en) + '</div>' +
+      '<div class="tap-hint">点击卡片查看翻译</div>';
   }
 
   function renderPracticeBack(item) {
-    let zhHtml = item.zh;
-    // Highlight words
-    const highlightedWords = item.words || [];
-    highlightedWords.forEach(w => {
-      const regex = new RegExp('(' + escapeRegex(w) + ')', 'gi');
+    var zhHtml = escHtml(item.zh);
+    var highlightedWords = item.words || [];
+    for (var i = 0; i < highlightedWords.length; i++) {
+      var w = highlightedWords[i];
+      var regex = new RegExp('(' + escapeRegex(w) + ')', 'gi');
       zhHtml = zhHtml.replace(regex, '<span class="hw">$1</span>');
-    });
-    cardBack.innerHTML = `
-      <div class="practice-zh">${zhHtml}</div>
-      <div class="example-en" style="margin-top:20px;font-size:15px;">${escHtml(item.en)}</div>
-    `;
+    }
+    cardBack.innerHTML =
+      '<div class="practice-zh">' + zhHtml + '</div>' +
+      '<div class="example-en" style="margin-top:20px;font-size:15px;">' + escHtml(item.en) + '</div>';
   }
 
   function escHtml(s) {
-    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   }
   function escAttr(s) {
-    return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   }
   function escapeRegex(s) {
     return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -462,14 +482,14 @@ html, body {
 
     // Play pronunciation for word modes after animation
     if (currentMode !== 'practice' && shuffled.length > 0) {
-      const item = shuffled[index];
-      setTimeout(() => playWord(item.word), 300);
+      var item = shuffled[index];
+      setTimeout(function() { playWord(item.word); }, 300);
     }
   }
 
   // --- Navigation ---
   function goTo(dir) {
-    const newIndex = index + dir;
+    var newIndex = index + dir;
     if (newIndex < 0 || newIndex >= shuffled.length) return;
     index = newIndex;
     render();
@@ -479,20 +499,24 @@ html, body {
   function playWord(word) {
     if (!word) return;
     try {
-      const audio = new Audio('https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(word) + '&type=1');
-      const timeout = setTimeout(() => {
+      var audio = new Audio();
+      audio.preload = 'auto';
+      audio.src = 'https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(word) + '&type=1';
+      var timeout = setTimeout(function() {
         audio.pause();
+        audio = null;
         fallback2(word);
       }, 3000);
       audio.onerror = function() {
         clearTimeout(timeout);
-        audio.pause();
+        audio = null;
         fallback2(word);
       };
       audio.oncanplaythrough = function() {
         clearTimeout(timeout);
         audio.play().catch(function() {
           clearTimeout(timeout);
+          audio = null;
           fallback2(word);
         });
       };
@@ -504,20 +528,24 @@ html, body {
 
   function fallback2(word) {
     try {
-      var audio2 = new Audio('https://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=' + encodeURIComponent(word));
+      var audio2 = new Audio();
+      audio2.preload = 'auto';
+      audio2.src = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=' + encodeURIComponent(word);
       var timeout2 = setTimeout(function() {
         audio2.pause();
+        audio2 = null;
         fallback3(word);
       }, 3000);
       audio2.onerror = function() {
         clearTimeout(timeout2);
-        audio2.pause();
+        audio2 = null;
         fallback3(word);
       };
       audio2.oncanplaythrough = function() {
         clearTimeout(timeout2);
         audio2.play().catch(function() {
           clearTimeout(timeout2);
+          audio2 = null;
           fallback3(word);
         });
       };
@@ -536,42 +564,29 @@ html, body {
     }
   }
 
-  // --- Event binding (mobile-safe) ---
-  function bindClick(el, handler) {
-    var lastTap = 0;
-    var wrapped = function(e) {
-      var now = Date.now();
-      if (now - lastTap < 300) return;
-      lastTap = now;
-      handler(e);
-    };
-    el.addEventListener('click', wrapped);
-    el.addEventListener('touchend', wrapped);
-  }
+  // --- Event binding: use click only (mobile-safe with touch-action: manipulation) ---
+  // The CSS touch-action: manipulation on all buttons prevents 300ms delay.
+  // We do NOT bind touchend separately - that causes double-firing on mobile.
 
   // Card click -> reveal
-  bindClick(card, function(e) {
+  card.addEventListener('click', function(e) {
     if (e.target.closest('.speaker-btn')) return;
     reveal();
   });
 
-  // Speaker buttons (stopPropagation)
+  // Speaker buttons (delegation)
   document.addEventListener('click', function(e) {
     var btn = e.target.closest('.speaker-btn');
     if (!btn) return;
     e.stopPropagation();
+    e.preventDefault();
     var word = btn.getAttribute('data-word');
     if (word) playWord(word);
   });
-  document.addEventListener('touchend', function(e) {
-    var btn = e.target.closest('.speaker-btn');
-    if (!btn) return;
-    e.stopPropagation();
-  });
 
   // Navigation
-  bindClick(prevBtn, function() { goTo(-1); });
-  bindClick(nextBtn, function() { goTo(1); });
+  prevBtn.addEventListener('click', function() { goTo(-1); });
+  nextBtn.addEventListener('click', function() { goTo(1); });
 
   // Keyboard
   document.addEventListener('keydown', function(e) {
@@ -581,7 +596,7 @@ html, body {
 
   // Mode switching
   modeBtns.forEach(function(btn) {
-    bindClick(btn, function() {
+    btn.addEventListener('click', function() {
       modeBtns.forEach(function(b) { b.classList.remove('active'); });
       btn.classList.add('active');
       currentMode = btn.getAttribute('data-mode');
@@ -629,6 +644,9 @@ html, body {
       navigator.serviceWorker.register('sw.js').catch(function() {});
     });
   }
+
+  // --- Window resize sync ---
+  window.addEventListener('resize', syncCardHeight);
 
   // --- Start ---
   initMode();
