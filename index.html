@@ -1,1928 +1,587 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>四级高频词汇 · 速记卡片</title>
-<style>
-  :root {
-    --bg: #f5f3f0;
-    --card-bg: #ffffff;
-    --text: #2c2c2c;
-    --sub: #8c8c8c;
-    --accent: #5b7f95;
-    --accent-light: #e8f0f5;
-    --border: #e8e4df;
-    --shadow: 0 2px 16px rgba(0,0,0,0.06);
-    --font-cn: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    --font-en: "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
-    --radius: 16px;
-    --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { height: 100%; -webkit-tap-highlight-color: transparent; }
-  body {
-    font-family: var(--font-cn);
-    background: var(--bg);
-    color: var(--text);
-    display: flex; flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
-    min-height: 100dvh;
-    padding: 16px;
-    user-select: none;
-    -webkit-user-select: none;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>CET-4 高频词闪卡</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-light: #818cf8;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --radius: 16px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+      --font-en: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-cn: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: var(--font-cn);
+      background: var(--bg);
+      color: var(--text);
+      display: flex; flex-direction: column;
+      max-width: 480px; margin: 0 auto;
+      padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+    }
+    .header {
+      text-align: center;
+      padding: 12px 0 8px;
+      flex-shrink: 0;
+    }
+    .header h2 {
+      font-size: 18px; font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 1px;
+    }
+    .progress {
+      font-size: 13px; color: var(--text-light);
+      margin-top: 4px;
+    }
 
-  /* ====== Header ====== */
-  .header {
-    width: 100%; max-width: 480px;
-    text-align: center; padding: 24px 0 8px;
-  }
-  .header h1 {
-    font-size: 22px; font-weight: 600; letter-spacing: 0.5px;
-  }
-  .header .sub {
-    font-size: 13px; color: var(--sub); margin-top: 4px;
-  }
+    /* Mode bar */
+    .mode-bar {
+      display: flex; gap: 6px;
+      padding: 8px 0;
+      flex-shrink: 0;
+    }
+    .mode-btn {
+      flex: 1; padding: 8px 4px;
+      border: 2px solid #e2e8f0; border-radius: 10px;
+      background: #fff; color: var(--text-light);
+      font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+      font-family: var(--font-cn);
+      touch-action: manipulation;
+    }
+    .mode-btn:active { transform: scale(0.96); }
+    .mode-btn.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #eef2ff;
+    }
 
-  /* ====== Mode Toggle ====== */
-  .mode-bar {
-    display: flex; gap: 0;
-    background: var(--card-bg);
-    border-radius: 24px;
-    box-shadow: var(--shadow);
-    overflow: hidden;
-    margin: 8px 0 20px;
-    width: 100%; max-width: 480px;
-  }
-  .mode-bar button {
-    flex: 1; padding: 12px 16px;
-    border: none; background: transparent;
-    font-size: 14px; font-family: var(--font-cn);
-    font-weight: 500; color: var(--sub); cursor: pointer;
-    transition: var(--transition);
-    white-space: nowrap; letter-spacing: 0.3px;
-  }
-  .mode-bar button.active {
-    background: var(--accent); color: #fff;
-    border-radius: 24px;
-  }
+    /* Card */
+    .card-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0;
+      min-height: 0;
+    }
+    .card {
+      width: 100%;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 40px 24px 32px;
+      display: flex; flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s, box-shadow 0.2s;
+      min-height: 260px;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .card:active {
+      transform: scale(0.985);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    }
+    .card.fade-in {
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
 
-  /* ====== Progress ====== */
-  .progress {
-    width: 100%; max-width: 480px;
-    display: flex; justify-content: space-between;
-    align-items: center; margin-bottom: 16px;
-    font-size: 13px; color: var(--sub);
-  }
-  .progress-bar-wrap {
-    flex: 1; height: 4px; background: var(--border);
-    border-radius: 2px; margin: 0 12px; overflow: hidden;
-  }
-  .progress-bar-inner {
-    height: 100%; background: var(--accent); border-radius: 2px;
-    transition: width 0.4s ease;
-  }
+    /* Word display */
+    .word-en {
+      font-family: var(--font-en);
+      font-size: 38px; font-weight: 800;
+      color: var(--primary);
+      text-align: center;
+      word-break: break-word;
+      line-height: 1.2;
+    }
+    .word-pos {
+      display: inline-block;
+      background: #eef2ff;
+      color: var(--primary);
+      font-size: 13px; font-weight: 600;
+      padding: 3px 12px;
+      border-radius: 20px;
+    }
+    .word-meaning {
+      font-size: 20px; font-weight: 700;
+      color: var(--text);
+      text-align: center;
+      line-height: 1.5;
+    }
+    .speaker-icon {
+      font-size: 28px;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 50%;
+      transition: background 0.2s;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .speaker-icon:active { background: #eef2ff; }
 
-  /* ====== Card ====== */
-  .card-container {
-    width: 100%; max-width: 480px;
-    flex: 1; display: flex; align-items: center; justify-content: center;
-  }
-  .card {
-    width: 100%;
-    background: var(--card-bg);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 48px 28px 36px;
-    display: flex; flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    cursor: pointer;
-    touch-action: manipulation;
-    transition: transform var(--transition), box-shadow var(--transition);
-    min-height: 280px;
-    justify-content: center;
-  }
-  .card:active { transform: scale(0.985); }
+    /* Example sentence */
+    .example-section {
+      width: 100%;
+      text-align: left;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .example-section.show { display: flex; }
+    .example-label {
+      font-size: 12px; font-weight: 600;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .example-en {
+      font-family: var(--font-en);
+      font-size: 15px; font-style: italic;
+      color: #334155; line-height: 1.6;
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border-left: 3px solid var(--primary-light);
+    }
+    .example-zh {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.6;
+      padding: 0 4px;
+    }
+    .example-source {
+      font-size: 11px;
+      color: #94a3b8;
+      text-align: right;
+    }
 
-  .card .pos-tag {
-    font-size: 13px; font-family: var(--font-en);
-    color: var(--accent); background: var(--accent-light);
-    padding: 4px 14px; border-radius: 12px;
-    letter-spacing: 0.5px;
-  }
+    /* Practice mode */
+    .practice-sentence {
+      width: 100%;
+      font-family: var(--font-en);
+      font-size: 15px; line-height: 1.8;
+      color: #334155;
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 12px;
+      display: none;
+      text-align: left;
+    }
+    .practice-sentence.show { display: block; }
+    .practice-word-target {
+      background: #fef3c7;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      color: #92400e;
+    }
+    .practice-translation {
+      width: 100%;
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.6;
+      display: none;
+      padding: 0 4px;
+      text-align: left;
+    }
+    .practice-translation.show { display: block; }
+    .practice-words-section {
+      width: 100%;
+      display: none;
+      flex-wrap: wrap; gap: 8px;
+      justify-content: center;
+    }
+    .practice-words-section.show { display: flex; }
+    .practice-word-tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #fef3e2; border: 1px solid #f5c67a;
+      border-radius: 12px; padding: 6px 12px;
+      font-size: 13px; font-family: var(--font-en);
+      color: #8b6914; font-weight: 500;
+    }
+    .practice-word-tag .pw-meaning {
+      font-family: var(--font-cn); font-size: 12px;
+    }
 
-  .card .main-word {
-    font-size: 36px; font-weight: 700; font-family: var(--font-en);
-    letter-spacing: 1px; text-align: center; line-height: 1.3;
-    color: var(--text);
-  }
+    .reveal-hint {
+      font-size: 13px;
+      color: #94a3b8;
+      text-align: center;
+      padding-top: 8px;
+    }
 
-  .card .meaning {
-    font-size: 22px; color: var(--accent); text-align: center;
-    line-height: 1.5; font-family: var(--font-cn);
-    padding: 0 8px;
-  }
+    /* Actions */
+    .actions {
+      display: flex; gap: 10px;
+      padding: 10px 0 16px;
+      flex-shrink: 0;
+    }
+    .btn {
+      flex: 1; padding: 12px 8px;
+      border: none; border-radius: 12px;
+      font-size: 14px; font-weight: 700;
+      cursor: pointer; transition: all 0.2s;
+      font-family: var(--font-cn);
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+    .btn-reset { background: #f1f5f9; color: var(--text-light); }
+    .btn-prev { background: var(--primary-light); color: #fff; }
+    .btn-next { background: var(--primary); color: #fff; }
 
-  .card .example-sentence {
-    font-size: 14px; color: #555; text-align: center;
-    line-height: 1.6; font-family: var(--font-en);
-    font-style: italic; padding: 0 8px;
-    margin-top: 4px; max-width: 100%;
-  }
-
-  .card .example-source {
-    font-size: 11px; color: #aaa; text-align: center;
-    margin-top: 2px; letter-spacing: 0.3px;
-  }
-
-  .card .example-zh {
-    font-size: 14px; color: #666; text-align: center;
-    line-height: 1.6; font-family: var(--font-cn);
-    padding: 0 8px; margin-top: 2px;
-  }
-
-  .card .reveal-hint {
-    font-size: 13px; color: var(--sub);
-    margin-top: 8px;
-    letter-spacing: 0.5px;
-  }
-
-  /* Practice mode */
-  .card .practice-sentence {
-    font-size: 18px; font-family: var(--font-en);
-    color: var(--text); text-align: center;
-    line-height: 1.7; padding: 0 4px;
-  }
-  .card .practice-translation {
-    font-size: 16px; color: var(--accent); text-align: center;
-    line-height: 1.6; font-family: var(--font-cn);
-    padding: 0 8px; margin-top: 8px;
-  }
-  .practice-words-section {
-    width: 100%; border-top: 1px solid var(--border);
-    padding-top: 12px; margin-top: 8px;
-  }
-  .practice-words-label {
-    font-size: 12px; color: var(--sub); text-align: center;
-    margin-bottom: 8px; letter-spacing: 0.5px;
-  }
-  .practice-word-tags {
-    display: flex; flex-wrap: wrap; gap: 8px;
-    justify-content: center;
-  }
-  .practice-word-tag {
-    display: inline-flex; align-items: center; gap: 4px;
-    background: #fef3e2; border: 1px solid #f5c67a;
-    border-radius: 12px; padding: 6px 12px;
-    font-size: 13px; font-family: var(--font-en);
-    color: #8b6914; font-weight: 500;
-  }
-  .practice-word-tag .pw-meaning {
-    font-family: var(--font-cn); font-size: 12px;
-    color: #a0843c; font-weight: 400;
-  }
-
-  /* ====== Actions ====== */
-  .actions {
-    width: 100%; max-width: 480px;
-    display: flex; gap: 10px; padding: 20px 0 32px;
-  }
-  .btn {
-    flex: 1; padding: 14px 12px;
-    border: none; border-radius: var(--radius);
-    font-size: 14px; font-family: var(--font-cn); font-weight: 600;
-    cursor: pointer; letter-spacing: 0.5px;
-    transition: var(--transition); white-space: nowrap;
-  }
-  .btn-next {
-    background: var(--accent); color: #fff; flex: 1.2;
-  }
-  .btn-next:active { opacity: 0.8; }
-  .btn-reset {
-    background: var(--card-bg); color: var(--sub);
-    box-shadow: var(--shadow); font-weight: 500; flex: 0.8;
-  }
-  .btn-reset:active { background: var(--border); }
-  .btn-prev {
-    background: var(--card-bg); color: var(--accent);
-    box-shadow: var(--shadow); font-weight: 600; flex: 0.8;
-  }
-  .btn-prev:active { background: var(--border); }
-  .btn:disabled { opacity: 0.4; pointer-events: none; }
-
-  /* Speaker icon */
-  .speaker-icon {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 32px; height: 32px; border-radius: 50%;
-    background: var(--accent-light); cursor: pointer;
-    transition: var(--transition); margin-left: 8px;
-    font-size: 16px; flex-shrink: 0;
-  }
-  .speaker-icon:active { background: var(--accent); transform: scale(0.9); }
-  .speaker-icon.playing { background: var(--accent); animation: pulse 0.6s ease infinite; }
-  @keyframes pulse {
-    0%,100% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-  }
-
-  /* ====== Shake on wrong attempts ====== */
-  @keyframes shake {
-    0%,100% { transform: translateX(0); }
-    20% { transform: translateX(-6px); }
-    40% { transform: translateX(6px); }
-    60% { transform: translateX(-4px); }
-    80% { transform: translateX(4px); }
-  }
-  .shake { animation: shake 0.4s ease; }
-
-  /* ====== Fade in ====== */
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .fade-in { animation: fadeIn 0.3s ease; }
-
-  /* ====== Done state ====== */
-  .done-container {
-    width: 100%; max-width: 480px; flex: 1;
-    display: flex; flex-direction: column; align-items: center;
-    justify-content: center; gap: 20px;
-  }
-  .done-icon { font-size: 56px; }
-  .done-title { font-size: 22px; font-weight: 600; }
-  .done-stats { font-size: 15px; color: var(--sub); text-align: center; line-height: 1.8; }
-
-  @media (max-width: 360px) {
-    .card { padding: 36px 20px 28px; min-height: 240px; }
-    .card .main-word { font-size: 28px; }
-    .card .meaning { font-size: 18px; }
-  }
-</style>
+    /* Keyboard hint */
+    .kbd-hint {
+      text-align: center;
+      font-size: 11px; color: #cbd5e1;
+      padding-bottom: 4px;
+      flex-shrink: 0;
+    }
+  </style>
 </head>
 <body>
 
-<div class="header">
-  <h1>四级高频词汇</h1>
-  <div class="sub">CET-4 High-Frequency · 700 词</div>
-</div>
-
-<div class="mode-bar">
-  <button id="mode-en2cn" class="active">📖 看英文，识中文</button>
-  <button id="mode-cn2en">✍️ 看中文，识英文</button>
-  <button id="mode-practice">📝 练习模式</button>
-</div>
-
-<div class="progress">
-  <span id="progress-text">1 / 700</span>
-  <div class="progress-bar-wrap"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
-  <span id="progress-pct">0%</span>
-</div>
-
-<audio id="audio-player" style="display:none" preload="auto"></audio>
-
-<div class="card-container">
-  <div class="card fade-in" id="card" onclick="reveal()" ontouchend="reveal()">
-    <span class="pos-tag" id="pos-tag">n.</span>
-    <span class="main-word" id="main-word">abandon</span>
-    <span class="speaker-icon" id="speaker-icon" onclick="event.stopPropagation();playCurrentWord()" ontouchend="event.stopPropagation();playCurrentWord()" title="播放发音">🔊</span>
-    <span class="practice-sentence" id="practice-sentence-section"><span id="practice-sentence"></span></span>
-    <span class="practice-translation" id="practice-translation-section" style="display:none"><span id="practice-translation"></span></span>
-    <span class="meaning" id="meaning" style="display:none">放弃，抛弃</span>
-    <span class="example-sentence" id="example-sentence" style="display:none"></span>
-    <span class="example-zh" id="example-zh" style="display:none"></span>
-    <span class="example-source" id="example-source" style="display:none"></span>
-    <div class="practice-words-section" id="practice-words-section" style="display:none">
-      <div class="practice-words-label">本句四级词汇：</div>
-      <div class="practice-word-tags" id="practice-word-tags"></div>
-    </div>
-    <span class="reveal-hint" id="reveal-hint">轻触卡片查看答案</span>
+  <div class="header">
+    <h2>CET-4 高频词</h2>
+    <div class="progress" id="progress">0 / 0</div>
   </div>
-</div>
 
-<div class="actions">
-  <button class="btn btn-reset" onclick="resetDeck()">🔄 重新开始</button>
-  <button class="btn btn-prev" id="btn-prev" onclick="prevWord()" disabled>← 上一词</button>
-  <button class="btn btn-next" id="btn-next" onclick="nextWord()">下一词 →</button>
-</div>
+  <div class="mode-bar">
+    <button class="mode-btn active" data-mode="en2cn" id="mode-en2cn">看英识中</button>
+    <button class="mode-btn" data-mode="cn2en" id="mode-cn2en">看中识英</button>
+    <button class="mode-btn" data-mode="practice" id="mode-practice">练习模式</button>
+  </div>
 
-<script src="practice_data.js"></script>
-<script>
-// ========== WORD DATA ==========
-const rawWords = [
-  "alter v. 改变，改动，变更|She had to alter her clothes after losing weight.|牛津高阶英汉双解词典 (第9版)|减肥后她不得不改衣服。",
-  "burst vi.,n. 突然发生，爆裂|The door burst open and the children rushed in.|柯林斯COBUILD高阶英汉双解词典|门突然打开，孩子们冲了进来。",
-  "dispose vi. 除掉；处置；解决；处理(of)|We need to dispose of these old newspapers.|历年四级真题 阅读|我们需要处理掉这些旧报纸。",
-  "blast n. 爆炸；气流 vi. 炸，炸掉|A blast of cold air hit us as we opened the door.|柯林斯COBUILD高阶英汉双解词典|我们开门时，一股冷气扑面而来。",
-  "consume v. 消耗，耗尽|The fire quickly consumed the wooden building.|历年四级真题 阅读|大火迅速吞噬了木制建筑。",
-  "split v. 劈开；割裂；分裂 a.裂开的|The teacher split the class into four groups.|牛津高阶英汉双解词典 (第9版)|老师把班级分成了四个小组。",
-  "spit v. 吐（唾液等）；唾弃|It is considered rude to spit in public.|朗文当代高级英语辞典|在公共场合吐痰被认为是不礼貌的。",
-  "spill v. 溢出，溅出，倒出|Be careful not to spill the coffee on the carpet.|朗文当代高级英语辞典|小心别把咖啡洒在地毯上。",
-  "slip v. 滑动，滑落；忽略|He slipped on the icy sidewalk and fell.|历年四级真题 听力|他在结冰的人行道上滑倒了。",
-  "slide v. 滑动，滑落 n. 滑动；滑面；幻灯片|The children love to slide down the hill in winter.|柯林斯COBUILD高阶英汉双解词典|冬天孩子们喜欢从山坡上滑下来。",
-  "bacteria n. 细菌|Some bacteria can cause serious diseases.|历年四级真题 阅读|有些细菌能引起严重的疾病。",
-  "breed n. 种，品种 v. 繁殖，产仔|Rabbits breed very quickly in warm weather.|牛津高阶英汉双解词典 (第9版)|兔子在温暖的天气里繁殖得非常快。",
-  "budget n. 预算 v. 编预算，作安排|The government has announced cuts in the defense budget.|历年四级真题 阅读|政府已宣布削减国防预算。",
-  "candidate n. 候选人|Each candidate was interviewed by the manager.|柯林斯COBUILD高阶英汉双解词典|每位候选人都接受了经理的面试。",
-  "campus n. 校园|Most students live on campus during the school year.|历年四级真题 听力|大多数学年期间学生住在校园里。",
-  "liberal a. 慷慨的；丰富的；自由的|She is known for her liberal views on education.|牛津高阶英汉双解词典 (第9版)|她以对教育的开明观点而闻名。",
-  "transform v. 转变，变革；变换|The old factory has been transformed into an art gallery.|历年四级真题 阅读|旧工厂已被改造成艺术画廊。",
-  "transmit v. 传播，播送；传递|The satellite will transmit signals back to Earth.|柯林斯COBUILD高阶英汉双解词典|卫星将向地球发回信号。",
-  "transplant v. 移植|The patient needs a heart transplant operation.|朗文当代高级英语辞典|病人需要做心脏移植手术。",
-  "transport vt. 运输，运送 n. 运输，运输工具|Public transport is the best way to get around the city.|历年四级真题 听力|公共交通是在城市里出行最好的方式。",
-  "shift v. 转移；转动；转变|There has been a major shift in public opinion.|历年四级真题 阅读|公众舆论发生了重大转变。",
-  "vary v. 变化，改变；使多样化|Prices vary widely from store to store.|牛津高阶英汉双解词典 (第9版)|不同商店的价格差异很大。",
-  "vanish vi. 消灭，不见|The thief vanished into the crowd before the police arrived.|牛津高阶英汉双解词典 (第9版)|小偷在警察到达前消失在人群中。",
-  "swallow v. 吞下，咽下 n. 燕子|He swallowed the pill with a glass of water.|牛津高阶英汉双解词典 (第9版)|他就着一杯水吞下了药片。",
-  "suspicion n. 怀疑，疑心|His strange behavior aroused the suspicion of the guards.|牛津高阶英汉双解词典 (第9版)|他的奇怪行为引起了警卫的怀疑。",
-  "suspicious a. 怀疑的，可疑的|The police became suspicious when they saw the broken window.|历年四级真题 阅读|警察看到破碎的窗户时起了疑心。",
-  "mild a. 温暖的，暖和的；温柔的，味淡的|We have had a very mild winter this year.|牛津高阶英汉双解词典 (第9版)|今年冬天我们过得很暖和。",
-  "tender a. 温柔的；脆弱的|The meat was so tender it almost fell apart.|柯林斯COBUILD高阶英汉双解词典|肉嫩得几乎要散开了。",
-  "nuisance n. 损害，妨害，讨厌（的人或事物）|The noise from the construction site is a real nuisance.|朗文当代高级英语辞典|工地的噪音真是烦人。",
-  "insignificant a. 无意义的，无足轻重的；无价值的|The difference between the two results is insignificant.|历年四级真题 阅读|两个结果的差异微不足道。",
-  "accelerate vt. 加速，促进|The car accelerated smoothly down the highway.|柯林斯COBUILD高阶英汉双解词典|汽车在高速公路上平稳加速。",
-  "absolute a. 绝对的，无条件的；完全的|I have absolute confidence in her ability to succeed.|牛津高阶英汉双解词典 (第9版)|我对她成功的能力有绝对的信心。",
-  "boundary n. 分界线，边界|The river forms the boundary between the two countries.|历年四级真题 阅读|这条河流构成了两国的边界。",
-  "brake n. 刹车，制动器 v. 刹住（车）|She hit the brake suddenly to avoid the dog.|朗文当代高级英语辞典|她突然踩刹车以避开那条狗。",
-  "catalog n. 目录（册） v. 编目|You can order the books from our online catalog.|牛津高阶英汉双解词典 (第9版)|你可以从我们的在线目录订购这些书。",
-  "vague a. 模糊的，不明确的|He gave only a vague description of the suspect.|历年四级真题 阅读|他对嫌疑人的描述很模糊。",
-  "vain n. 徒劳，白费|All their efforts to save the child were in vain.|新概念英语 (第3册)|他们为救孩子所做的所有努力都白费了。",
-  "extinct a. 绝灭的，熄灭的|Many species of animals are now extinct.|历年四级真题 阅读|许多动物物种现在已经灭绝了。",
-  "extraordinary a. 不平常的，特别的，非凡的|She has shown extraordinary courage in facing the disease.|柯林斯COBUILD高阶英汉双解词典|她在面对疾病时展现了非凡的勇气。",
-  "extreme a. 极度的，极端的 n. 极端，过分|Extreme weather conditions have caused many accidents.|历年四级真题 阅读|极端天气条件造成了许多事故。",
-  "agent n. 代理人，代理商；动因，原因|The travel agent arranged our flights and hotels.|朗文当代高级英语辞典|旅行社为我们安排了航班和酒店。",
-  "alcohol n. 含酒精的饮料，酒精|The doctor advised him to avoid alcohol completely.|历年四级真题 听力|医生建议他彻底戒酒。",
-  "appeal n./vi. 呼吁，恳求|The charity made an appeal for donations.|柯林斯COBUILD高阶英汉双解词典|慈善机构发出了捐款呼吁。",
-  "appreciate vt. 重视，赏识，欣赏|I really appreciate all the help you have given me.|历年四级真题 听力|我真心感谢你给我的所有帮助。",
-  "approve v. 赞成，同意，批准|The committee has approved the new building plan.|牛津高阶英汉双解词典 (第9版)|委员会已批准了新的建筑方案。",
-  "stimulate vt. 刺激，激励|The exhibition is designed to stimulate children's interest in science.|历年四级真题 阅读|这个展览旨在激发孩子们对科学的兴趣。",
-  "acquire vt. 取得，获得；学到|She has acquired a good knowledge of English.|柯林斯COBUILD高阶英汉双解词典|她已经掌握了很好的英语知识。",
-  "accomplish vt. 完成，到达；实行|We have accomplished all the goals we set for this year.|牛津高阶英汉双解词典 (第9版)|我们已经完成了今年设定的所有目标。",
-  "network n. 网状物；广播网，电视网；网络|Social networks have changed the way we communicate.|历年四级真题 阅读|社交网络改变了我们交流的方式。",
-  "tide n. 潮汐；潮流|The tide is coming in; we should move our towels.|朗文当代高级英语辞典|涨潮了，我们该把毛巾移开了。",
-  "tidy a. 整洁的，整齐的|She always keeps her desk very tidy.|历年四级真题 听力|她总是把桌子保持得很整洁。",
-  "trace vt. 追踪，找到 n. 痕迹，踪迹|The police were unable to trace the missing person.|柯林斯COBUILD高阶英汉双解词典|警察无法追踪到失踪人员。",
-  "torture n./vt. 拷打，折磨|The prisoners were subjected to physical torture.|牛津高阶英汉双解词典 (第9版)|囚犯遭受了肉体折磨。",
-  "wander vi. 漫游，闲逛|I like to wander around the old part of the city.|朗文当代高级英语辞典|我喜欢在老城区闲逛。",
-  "wax n. 蜡|The floor has been polished with wax.|柯林斯COBUILD高阶英汉双解词典|地板已经打了蜡。",
-  "weave v. 织，编|She learned to weave cloth from her grandmother.|牛津高阶英汉双解词典 (第9版)|她从祖母那里学会了织布。",
-  "preserve v. 保护，保存，保持，维持|We must preserve these old buildings for future generations.|历年四级真题 阅读|我们必须为后代保护这些老建筑。",
-  "highlight vt. 强调，突出|The report highlights the major problems facing the industry.|历年四级真题 阅读|报告强调了该行业面临的主要问题。",
-  "hence ad. 因此，所以；今后，从此|He was born in the 1950s, hence his traditional views.|柯林斯COBUILD高阶英汉双解词典|他出生于20世纪50年代，因此有着传统的观念。",
-  "herd n. 兽群，牧群|A herd of cattle was grazing in the field.|朗文当代高级英语辞典|一群牛在田野里吃草。",
-  "abuse v. 滥用，虐待；谩骂|The politician was accused of abusing his power.|历年四级真题 阅读|这位政治家被指控滥用职权。",
-  "academic a. 学术的；高等院校的；研究院的|She has published many academic papers on the subject.|柯林斯COBUILD高阶英汉双解词典|她在这个课题上发表了许多学术论文。",
-  "academy n. （高等）专科院校；学会|He was accepted into the military academy last year.|牛津高阶英汉双解词典 (第9版)|他去年被军事院校录取了。",
-  "battery n. 电池（组）|My phone battery only lasts about four hours now.|历年四级真题 听力|我的手机电池现在只能持续大约四个小时。",
-  "barrier n. 障碍；棚栏|Language is often a barrier to understanding other cultures.|历年四级真题 阅读|语言通常是理解其他文化的障碍。",
-  "cargo n. （船、飞机等装载的）货物|The ship was carrying a cargo of oil to Japan.|朗文当代高级英语辞典|这艘船将一批石油运往日本。",
-  "career n. 生涯，职业|She decided to give up her career and start a family.|历年四级真题 听力|她决定放弃自己的事业，组建一个家庭。",
-  "vessel n. 船舶；容器，器皿；血管|A fishing vessel was reported missing in the storm.|柯林斯COBUILD高阶英汉双解词典|据报道，一艘渔船在风暴中失踪。",
-  "vertical a. 垂直的|The cliff was almost vertical and impossible to climb.|牛津高阶英汉双解词典 (第9版)|悬崖几乎是垂直的，无法攀爬。",
-  "oblige v. 迫使，责成；使感激|The law obliges companies to pay a minimum wage.|柯林斯COBUILD高阶英汉双解词典|法律要求公司支付最低工资。",
-  "obscure a. 阴暗，模糊|The origin of the custom is obscure.|历年四级真题 阅读|习俗的起源是模糊的。",
-  "extent n. 程度，范围，大小，限度|To what extent does pollution affect our health?|历年四级真题 阅读|污染在多大程度上影响我们的健康？",
-  "exterior n. 外部，外表 a. 外部的，外表的|The exterior of the building needs painting.|牛津高阶英汉双解词典 (第9版)|建筑物的外部需要粉刷。",
-  "external a. 外部的，外表的，外面的|The external walls of the house are made of stone.|朗文当代高级英语辞典|房子的外墙由石头制成。",
-  "petrol n. 汽油|The price of petrol has gone up again this month.|历年四级真题 听力|本月汽油价格再次上涨。",
-  "petroleum n. 石油|Petroleum is still the world's main source of energy.|历年四级真题 阅读|石油仍然是世界上的主要能源。",
-  "delay vt./n. 推迟，延误，耽搁|There was a two-hour delay due to bad weather.|历年四级真题 听力|由于天气不好，延误了两个小时。",
-  "decay vi. 腐烂，腐朽|Too much sugar will cause tooth decay.|朗文当代高级英语辞典|糖分过多会导致蛀牙。",
-  "decent a. 像样的，体面的|Everyone deserves a decent standard of living.|柯林斯COBUILD高阶英汉双解词典|每个人都应该得到体面的生活水平。",
-  "route n. 路；路线；航线|What is the best route from the airport to the city center?|朗文当代高级英语辞典|从机场到市中心的最佳路线是什么？",
-  "ruin v. 毁坏，破坏 n. 毁灭，[pl.]废墟|The earthquake ruined thousands of homes.|柯林斯COBUILD高阶英汉双解词典|地震摧毁了成千上万的房屋。",
-  "sake n. 缘故，理由|For the sake of your health, you should stop smoking.|历年四级真题 阅读|为了您的健康，您应该戒烟。",
-  "satellite n. 卫星|The satellite was launched into space last week.|柯林斯COBUILD高阶英汉双解词典|这颗卫星上周发射到太空。",
-  "scale n. 大小，规模；等级；刻度|The company plans to expand its operations on a large scale.|历年四级真题 阅读|该公司计划大规模扩展业务。",
-  "temple n. 庙宇|The ancient temple attracts thousands of tourists every year.|朗文当代高级英语辞典|这座古老的寺庙每年吸引成千上万的游客。",
-  "tedious a. 乏味道，单调的|The work was tedious and repetitive.|历年四级真题 阅读|这项工作繁琐而重复。",
-  "tend vi. 易于，趋向|People tend to eat more when they are stressed.|历年四级真题 阅读|人们在压力下往往会吃得更多。",
-  "tendency n. 趋向，趋势|There is a growing tendency to work from home.|柯林斯COBUILD高阶英汉双解词典|人们越来越倾向于在家工作。",
-  "ultimate a. 极端的，最大的，最终的 n. 极端|Our ultimate goal is to find a cure for the disease.|牛津高阶英汉双解词典 (第9版)|我们的最终目标是找到治愈这种疾病的方法。",
-  "undergo v. 经历，遭受|The company will undergo a major reorganization next year.|历年四级真题 阅读|该公司明年将进行重大重组。",
-  "abundant a. 丰富的，充裕的，大量的|The region has abundant natural resources.|历年四级真题 阅读|该地区拥有丰富的自然资源。",
-  "adopt v. 收养；采用；采纳|They decided to adopt a child from China.|柯林斯COBUILD高阶英汉双解词典|他们决定从中国收养一个孩子。",
-  "adapt vi. 适应，适合；改编，改写 vt. 使适应|It took him a while to adapt to the new environment.|历年四级真题 阅读|他花了一段时间才适应新的环境。",
-  "bachelor n. 学士，学士学位；单身汉|He has a bachelor's degree in computer science.|历年四级真题 听力|他拥有计算机科学学士学位。",
-  "casual a. 偶然的，碰巧的；临时的；非正式的|The interview was quite casual and relaxed.|朗文当代高级英语辞典|采访很随意，很轻松。",
-  "trap n. 陷阱，圈套 v. 设陷阱捕捉|The mouse was caught in a trap.|柯林斯COBUILD高阶英汉双解词典|老鼠被困在一个陷阱里。",
-  "vacant a. 空的，未占用的|The apartment has been vacant for six months.|牛津高阶英汉双解词典 (第9版)|公寓已空置六个月。",
-  "vacuum n. 真空，真空吸尘器|You should vacuum the carpet before the guests arrive.|朗文当代高级英语辞典|您应该在房客抵达前为地毯吸尘。",
-  "oral a. 口头的，口述的，口的|We will have an oral examination next week.|历年四级真题 听力|我们将在下周进行口试。",
-  "optics n. （单、复数同形）光学|Optics is the study of light and vision.|牛津高阶英汉双解词典 (第9版)|光学是对光和视觉的研究。",
-  "organ n. 器官，风琴|The heart is a vital organ of the body.|朗文当代高级英语辞典|心脏是身体的重要器官。",
-  "excess n. 过分，过量，过剩|Excess sugar in the diet can lead to health problems.|历年四级真题 阅读|饮食中过量的糖会导致健康问题。",
-  "expel v. 驱逐，开除，赶出|Two students were expelled from the school for cheating.|柯林斯COBUILD高阶英汉双解词典|两名学生因作弊被学校开除。",
-  "expend v. 消费|A great deal of time and energy has been expended on the project.|牛津高阶英汉双解词典 (第9版)|在这个项目上花费了大量的时间和精力。",
-  "expenditure n. 支出，消费；经费|Government expenditure on health has increased.|历年四级真题 阅读|政府在卫生方面的支出有所增加。",
-  "expense n. 开销，费用|The expense of traveling by air is quite high.|朗文当代高级英语辞典|乘飞机旅行的费用相当高。",
-  "expensive a. 花钱多的；价格高贵的|This restaurant is too expensive for students.|历年四级真题 听力|这家餐厅对学生来说太贵了。",
-  "expand v. 扩大，扩张；展开，膨胀|The company plans to expand its business into Asia.|历年四级真题 阅读|该公司计划将业务扩展到亚洲。",
-  "expansion n. 扩大，扩充；发展，膨胀|The expansion of the airport will create many jobs.|柯林斯COBUILD高阶英汉双解词典|机场的扩建将创造许多就业机会。",
-  "private a. 私人的，个人的|This is private property; you cannot enter without permission.|牛津高阶英汉双解词典 (第9版)|这是私人财产；未经许可，您不得进入。",
-  "individual a. 个别的，单独的 n. 个人，个体|Each individual has the right to express their opinion.|历年四级真题 阅读|每个人都有权表达自己的意见。",
-  "personal a. 个人的，私人的；亲自的|My personal opinion is that we should accept the offer.|朗文当代高级英语辞典|我个人认为，我们应该接受这个提议。",
-  "personnel n. [总称]人员，员工；人事部门|All personnel are required to attend the meeting.|历年四级真题 听力|所有人员都必须参加会议。",
-  "grant vt. 授予，同意，准予|The university granted her a scholarship to study abroad.|柯林斯COBUILD高阶英汉双解词典|大学授予她出国留学的奖学金。",
-  "grand a. 宏伟大，壮丽的，重大的|They live in a grand house overlooking the lake.|牛津高阶英汉双解词典 (第9版)|他们住在一栋俯瞰湖泊的大房子里。",
-  "invade v. 侵入，侵略，侵袭|The enemy troops invaded the country at dawn.|朗文当代高级英语辞典|黎明时分，敌军入侵了该国。",
-  "acid n. 酸，酸性物质 a. 酸的；尖刻的|Lemon juice contains citric acid.|历年四级真题 阅读|柠檬汁含有柠檬酸。",
-  "acknowledge v. 承认；致谢|He acknowledged that he had made a mistake.|柯林斯COBUILD高阶英汉双解词典|他承认自己犯了一个错误。",
-  "balcony n. 阳台|We had breakfast on the balcony with a sea view.|朗文当代高级英语辞典|我们在阳台上享用海景早餐。",
-  "calculate vt. 计算，核算|Can you calculate the total cost for me?|牛津高阶英汉双解词典 (第9版)|你能帮我计算一下总费用吗？",
-  "calendar n. 日历，月历|I have marked the date on my calendar.|朗文当代高级英语辞典|我已经在日历上标记了日期。",
-  "optimistic a. 乐观|She remains optimistic about the future despite the difficulties.|历年四级真题 阅读|尽管存在困难，她仍然对未来持乐观态度。",
-  "optional a. 可以任选的，非强制的|Attendance at the lecture is optional, not required.|柯林斯COBUILD高阶英汉双解词典|参加讲座是可选的，不是必需的。",
-  "outstanding a. 杰出的，突出的，显著的|He received an award for his outstanding performance.|历年四级真题 阅读|他因其出色的表现而获得奖项。",
-  "export n. 出口（物） v. 出口，输出|China exports many goods to countries around the world.|历年四级真题 阅读|中国向世界各国出口了许多商品。",
-  "import n. 进口（物） v. 进口，输入|The country imports most of its oil from the Middle East.|柯林斯COBUILD高阶英汉双解词典|该国大部分石油是从中东进口的。",
-  "impose vt. 把...加强；采用，利用|The government has imposed a ban on smoking in public places.|历年四级真题 阅读|政府已禁止在公共场所吸烟。",
-  "religion n. 宗教，宗教信仰|Everyone should have the freedom to practice their own religion.|历年四级真题 阅读|每个人都应该有信奉自己宗教的自由。",
-  "religious a. 宗教的|She is deeply religious and goes to church every Sunday.|牛津高阶英汉双解词典 (第9版)|她非常虔诚，每个星期天都去教堂。",
-  "victim n. 牺牲品，受害者|The victim of the accident was taken to the hospital.|朗文当代高级英语辞典|事故的受害者被送往医院。",
-  "video n. 电视，视频 a. 电视的，录像的|They made a video of the wedding ceremony.|历年四级真题 听力|他们拍摄了婚礼的视频。",
-  "videotape n. 录像磁带 v. 把...录在录像带上|The lecture was recorded on videotape.|牛津高阶英汉双解词典 (第9版)|讲座录制在录像带上。",
-  "offend v. 冒犯，触犯|I hope I didn't offend you with my comments.|历年四级真题 听力|我希望我没有因为我的评论而冒犯你。",
-  "bother v. 打搅，麻烦|Don't bother me while I'm working.|朗文当代高级英语辞典|我工作的时候不要打扰我。",
-  "interfere v. 干涉，干扰，妨碍|I never let personal feelings interfere with my work.|历年四级真题 阅读|我从不让个人感受干扰我的工作。",
-  "internal a. 内部的，国内的|The company is conducting an internal investigation.|柯林斯COBUILD高阶英汉双解词典|公司正在进行内部调查。",
-  "beforehand ad. 预先，事先|I wish I had known about the test beforehand.|朗文当代高级英语辞典|我真希望我事先就知道这个测试。",
-  "racial a. 人种的种族的|Racial discrimination is illegal in most countries.|历年四级真题 阅读|种族歧视在大多数国家都是非法的。",
-  "radiation n. 放射物，辐射|The workers were exposed to high levels of radiation.|历年四级真题 阅读|工人们暴露于高水平的辐射中。",
-  "radical a. 根本的；激进的|The proposal involves some radical changes to the system.|柯林斯COBUILD高阶英汉双解词典|该提案涉及对系统的一些根本性变革。",
-  "range n. 幅度，范围 v. （在某范围内）变动|The store offers a wide range of products.|历年四级真题 听力|这家商店提供各种各样的产品。",
-  "wonder n. 惊奇，奇迹 v. 想知道，对...感到疑惑|I wonder if you could help me with this problem.|历年四级真题 听力|我想知道你是否能帮我解决这个问题。",
-  "isolate vt. 使隔离，使孤立|The village was isolated by the heavy snow.|牛津高阶英汉双解词典 (第9版)|村子被大雪隔离了。",
-  "issue n. 问题，争论点；发行，（报刊）一期|Climate change is one of the most important issues of our time.|历年四级真题 阅读|气候变化是我们这个时代最重要的问题之一。",
-  "hollow a. 空的，中空的，空虚道|The tree trunk was completely hollow inside.|朗文当代高级英语辞典|这树干里面是空的。",
-  "hook n. 钩 vt. 钩住|She hung her coat on the hook behind the door.|牛津高阶英汉双解词典 (第9版)|她把外套挂在门后的挂钩上。",
-  "adequate a. 适当地；足够|The food supply is not adequate to meet the needs of the population.|历年四级真题 阅读|粮食供应不足以满足人口的需求。",
-  "adhere vi. 粘附，附着；遵守，坚持|You must adhere to the rules of the school.|柯林斯COBUILD高阶英汉双解词典|您必须遵守学校的规则。",
-  "ban vt. 取缔，禁止|Smoking has been banned in all public buildings.|历年四级真题 阅读|所有公共建筑物均禁止吸烟。",
-  "capture vt. 俘虏，捕获|The photograph captured the children's happy expressions.|牛津高阶英汉双解词典 (第9版)|这张照片捕捉到了孩子们的快乐表情。",
-  "valid a. 有效的，有根据的；正当的|Your passport must be valid for at least six months.|朗文当代高级英语辞典|护照有效期至少六个月",
-  "valley n. 山谷，峡谷|The village is situated in a beautiful green valley.|柯林斯COBUILD高阶英汉双解词典|村庄坐落在一个美丽的绿色山谷中。",
-  "consistent a. 坚固定；一致的，始终如一的|His actions are not consistent with his words.|历年四级真题 阅读|他的行为与他的话不一致。",
-  "continuous a. 继续的，连续（不断）的|The continuous rain has caused serious flooding.|牛津高阶英汉双解词典 (第9版)|持续的降雨造成了严重的洪水。",
-  "continual a. 不断地，频繁的|She was tired of the continual interruptions during her work.|朗文当代高级英语辞典|她厌倦了工作中不断被打断。",
-  "explode v. 爆炸；爆发；激增|The bomb exploded in a busy market.|柯林斯COBUILD高阶英汉双解词典|炸弹在一个繁忙的市场里爆炸了。",
-  "exploit v. 剥削；利用，开采|The company was accused of exploiting child labor.|历年四级真题 阅读|该公司被指控剥削童工。",
-  "explore v. 勘探|The children love to explore the woods near their house.|牛津高阶英汉双解词典 (第9版)|孩子们喜欢探索家附近的树林。",
-  "explosion n. 爆炸；爆发；激增|The explosion destroyed several buildings in the area.|朗文当代高级英语辞典|爆炸摧毁了该地区的几座建筑物。",
-  "explosive a. 爆炸的；极易引起争论的|Hydrogen is a highly explosive gas.|柯林斯COBUILD高阶英汉双解词典|氢气是一种极具爆炸性的气体。",
-  "remote a. 遥远的，偏僻的|They live in a remote village in the mountains.|历年四级真题 阅读|他们住在山上的一个偏远村庄。",
-  "removal n. 除去，消除|The removal of the old furniture took several hours.|牛津高阶英汉双解词典 (第9版)|拆除旧家具花了几个小时。",
-  "render vt. 使得，致使|The accident rendered him unable to work for months.|历年四级真题 阅读|那次事故使他几个月无法工作。",
-  "precaution n. 预防，防备，警惕|As a precaution, the building was evacuated immediately.|朗文当代高级英语辞典|作为预防措施，大楼立即疏散。",
-  "idle a. 懒散的，无所事事的|The factory machines stood idle for three months.|柯林斯COBUILD高阶英汉双解词典|工厂机器闲置了三个月。",
-  "identify vt. 认出，鉴定|Can you identify the man in this photograph?|牛津高阶英汉双解词典 (第9版)|你能认出这张照片里的人吗？",
-  "identity n. 身份；个性，特性|The identity of the thief is still unknown.|历年四级真题 阅读|小偷的身份仍然不明。",
-  "poverty n. 贫穷|Millions of people around the world live in poverty.|历年四级真题 阅读|全世界有数百万人生活在贫困之中。",
-  "resistant a. (to)抵抗的，抗...的，耐...的|This type of plant is resistant to cold weather.|柯林斯COBUILD高阶英汉双解词典|这种植物能抵御寒冷的天气。",
-  "resolve vt. 解决；决定，决意|We must find a way to resolve these problems before it's too late.|历年四级真题 阅读|我们必须在为时已晚之前找到解决这些问题的方法。",
-  "barrel n. 桶|They stored the wine in oak barrels.|朗文当代高级英语辞典|他们将葡萄酒储存在橡木桶中。",
-  "bargain n. 便宜货 vi. 讨价还价|I got this jacket at a real bargain price.|历年四级真题 听力|我以低廉的价格买了这件夹克。",
-  "coarse a. 粗的，粗糙的，粗劣的|The fabric was coarse and uncomfortable against the skin.|牛津高阶英汉双解词典 (第9版)|面料粗糙，对皮肤不舒服。",
-  "coach n. 教练；长途公共汽车|The basketball coach trained the team for the tournament.|朗文当代高级英语辞典|篮球教练为比赛训练了球队。",
-  "code n. 准则，法规，密码|Each product has a special code printed on the package.|柯林斯COBUILD高阶英汉双解词典|每种产品的包装上都印有特殊代码。",
-  "coil n. 线圈 v. 卷，盘绕|He coiled the rope neatly before putting it away.|牛津高阶英汉双解词典 (第9版)|他把绳子卷得整整齐齐，然后把它收起来。",
-  "adult n. 成年人|The movie is suitable for both adults and children.|朗文当代高级英语辞典|这部电影适合成人和儿童观看。",
-  "advertise v. 为...做广告|The company plans to advertise its new product on television.|历年四级真题 阅读|该公司计划在电视上宣传其新产品。",
-  "advertisement n. 广告|He found his job through an advertisement in the newspaper.|历年四级真题 听力|他通过报纸上的广告找到了工作。",
-  "agency n. 代理商，经销商|She works for a travel agency in the city center.|朗文当代高级英语辞典|她在市中心的一家旅行社工作。",
-  "focus v. （使）聚集 n. 焦点，中心，聚焦|We need to focus on the main issues of the project.|历年四级真题 听力|我们需要关注项目的主要问题。",
-  "forbid vt. 不许，禁止|Smoking is strictly forbidden in this building.|牛津高阶英汉双解词典 (第9版)|大楼内严禁吸烟。",
-  "debate n./v. 辩论，争论|There has been a heated debate about the new education policy.|历年四级真题 阅读|关于新教育政策的争论一直很激烈。",
-  "debt n. 欠债|The company is millions of dollars in debt.|柯林斯COBUILD高阶英汉双解词典|这家公司负债数百万美元。",
-  "decade n. 十年|The city has changed greatly over the past decade.|历年四级真题 阅读|在过去的十年里，这座城市发生了巨大的变化。",
-  "enclose vt. 围住；把...装入信封|Please enclose a recent photograph with your application.|牛津高阶英汉双解词典 (第9版)|请在申请表中附上最近的照片。",
-  "encounter vt./n. 遭遇，遭到|We encountered a lot of difficulties during the project.|历年四级真题 阅读|我们在项目过程中遇到了很多困难。",
-  "globe n. 地球，世界；地球仪|The news spread quickly across the globe.|朗文当代高级英语辞典|消息迅速传遍全球。",
-  "global a. 全球的；总的|Global warming is a serious threat to the environment.|历年四级真题 阅读|全球变暖是对环境的严重威胁。",
-  "scan vt. 细看；扫描；浏览|I quickly scanned the newspaper for interesting articles.|柯林斯COBUILD高阶英汉双解词典|我迅速浏览了报纸，寻找有趣的文章。",
-  "scandal n. 丑事，丑闻|The scandal damaged the company's reputation.|历年四级真题 阅读|这起丑闻损害了公司的声誉。",
-  "significance n. 意义；重要性|This discovery is of great significance to medical research.|历年四级真题 阅读|这一发现对医学研究具有重要意义。",
-  "subsequent a. 随后的，后来的|In subsequent years, the business continued to grow.|牛津高阶英汉双解词典 (第9版)|在随后的几年里，业务继续增长。",
-  "virtue n. 美德，优点|Patience is a virtue that every teacher needs.|新概念英语 (第3册)|耐心是每个老师都需要的美德。",
-  "virtual a. 实际上的，事实上的|The website offers a virtual tour of the museum.|柯林斯COBUILD高阶英汉双解词典|该网站提供博物馆的虚拟之旅。",
-  "orient vt. 使适应，使朝向 n. 东方|The course is designed to orient new employees to the company.|牛津高阶英汉双解词典 (第9版)|本课程旨在引导新员工加入公司。",
-  "portion n. 一部分|A large portion of the budget was spent on advertising.|历年四级真题 阅读|预算的很大一部分用于广告。",
-  "target n. 目标，靶子 vt. 瞄准|The company has set ambitious sales targets for this year.|历年四级真题 阅读|该公司为今年设定了雄心勃勃的销售目标。",
-  "portable a. 手提式的|I need a portable computer for my business trips.|朗文当代高级英语辞典|我需要一台便携式电脑来出差。",
-  "decline v. 拒绝，谢绝；下降|The number of students enrolling has declined in recent years.|历年四级真题 阅读|近年来，入学人数有所下降。",
-  "illusion n. 错觉|The mirrors in the room create an illusion of space.|牛津高阶英汉双解词典 (第9版)|房间里的镜子营造出空间的错觉。",
-  "likelihood n. 可能，可能性|There is little likelihood of rain today.|柯林斯COBUILD高阶英汉双解词典|今天几乎没有下雨的可能性。",
-  "stripe n. 条纹|The zebra has black and white stripes.|朗文当代高级英语辞典|斑马有黑白条纹。",
-  "emphasize vt. 强调，着重|The teacher emphasized the importance of regular practice.|历年四级真题 听力|老师强调了定期练习的重要性。",
-  "emotion n. 情感，感情|She showed no emotion when she heard the news.|柯林斯COBUILD高阶英汉双解词典|听到这个消息，她毫无感情。",
-  "emotional a. 感情的，情绪（上）的|She is very emotional and cries easily.|朗文当代高级英语辞典|她非常情绪化，容易哭泣。",
-  "awful a. 极坏的，威严的，可怕的|The weather was awful; it rained the whole week.|历年四级真题 听力|天气很糟糕，下了整整一周的雨。",
-  "awkward a. 笨拙的，棘手的|There was an awkward silence during the conversation.|牛津高阶英汉双解词典 (第9版)|谈话中出现了尴尬的沉默。",
-  "clue n. 线索，提示|The police have found an important clue in the case.|朗文当代高级英语辞典|警方在这起案件中找到了一条重要线索。",
-  "collision n. 碰撞，冲突|Three people were injured in the collision between a car and a bus.|柯林斯COBUILD高阶英汉双解词典|一辆汽车与一辆公共汽车相撞，造成三人受伤。",
-  "device n. 装置，设备|This device can measure the temperature and humidity.|历年四级真题 阅读|该设备可以测量温度和湿度。",
-  "devise vt. 发明，策划，想出|We need to devise a new strategy for marketing.|牛津高阶英汉双解词典 (第9版)|我们需要制定新的营销策略。",
-  "inevitable a. 不可避免的|Some degree of change is inevitable in any society.|历年四级真题 阅读|在任何社会中，某种程度的变化都是不可避免的。",
-  "naval a. 海军的|He served as a naval officer for twenty years.|柯林斯COBUILD高阶英汉双解词典|他曾担任海军军官20年。",
-  "navigation n. 航行|The ship's navigation system failed during the storm.|朗文当代高级英语辞典|风暴期间，船舶的导航系统出现故障。",
-  "necessity n. 必需品；必要性|Clean water is a basic necessity of life.|历年四级真题 阅读|干净的水是生活的基本必需品。",
-  "previous a. 先，前，以前的|She has two children from a previous marriage.|牛津高阶英汉双解词典 (第9版)|她和前夫有两个孩子。",
-  "provision n. [pl.]给养，口粮；准备，设备，装置|The government is responsible for the provision of public services.|历年四级真题 阅读|政府负责提供公共服务。",
-  "pursue vt. 追逐；追求；从事，进行|She decided to pursue a career in medicine.|历年四级真题 阅读|她决定从事医学事业。",
-  "stale a. 不新鲜的，陈腐的|The bread has gone stale; we should buy a new loaf.|朗文当代高级英语辞典|面包已经不新鲜了，我们应该买一个新的面包。",
-  "substitute n. 代用品 vt. 代替|You can use honey as a substitute for sugar in this recipe.|柯林斯COBUILD高阶英汉双解词典|在这个食谱中，您可以使用蜂蜜作为糖的替代品。",
-  "deserve vt. 应受，应得，值得|You deserve a rest after all that hard work.|历年四级真题 听力|辛苦劳累那么久，你该休息一下了。",
-  "discrimination n. 歧视；辨别力|The law forbids discrimination based on gender or race.|历年四级真题 阅读|法律禁止基于性别或种族的歧视。",
-  "professional a. 职业的，专门的|She is a professional photographer with years of experience.|柯林斯COBUILD高阶英汉双解词典|她是一位拥有多年经验的专业摄影师。",
-  "secure a. 安全的，可靠的|Make sure all the windows are secure before you leave.|牛津高阶英汉双解词典 (第9版)|离开前，请确保所有窗户都安全无虞。",
-  "security n. 安全，保障|Airport security has been increased since the incident.|历年四级真题 阅读|自事件发生以来，机场安全得到了加强。",
-  "scratch v./n. 抓，搔，扒|The cat scratched me when I tried to pick it up.|朗文当代高级英语辞典|当我试图把它捡起来时，猫抓伤了我。",
-  "talent n. 才能，天资；人才|She has a natural talent for music.|历年四级真题 阅读|她天生就有音乐天赋。",
-  "insurance n. 保险，保险费|You should take out travel insurance before the trip.|历年四级真题 听力|您应该在行程开始前购买旅行保险。",
-  "insure vt. 给...保险，保证，确保|We insured the house against fire and flood.|柯林斯COBUILD高阶英汉双解词典|我们为这栋房子投保了火灾和洪水保险。",
-  "nevertheless ad. 仍然，然而，不过|The weather was cold; nevertheless, we enjoyed the trip.|历年四级真题 阅读|天气很冷，尽管如此，我们还是很享受这次旅行。",
-  "neutral a. 中立的，中性的|Switzerland remained neutral during both world wars.|牛津高阶英汉双解词典 (第9版)|瑞士在两次世界大战期间都保持中立。",
-  "spot n. 地点；斑点 vt. 认出，发现；玷污|I spotted a friend in the crowd at the concert.|朗文当代高级英语辞典|我在音乐会上在人群中看到了一个朋友。",
-  "spray v. 喷，（使）溅散|She sprayed perfume on her wrist before the party.|柯林斯COBUILD高阶英汉双解词典|聚会前，她在手腕上喷了香水。",
-  "medium a. 中等的，适中的 n. 媒介物，新闻媒介|Television is still the most popular medium for advertising.|历年四级真题 阅读|电视仍然是最受欢迎的广告媒体。",
-  "media n. 新闻传媒|The media play an important role in modern society.|历年四级真题 阅读|媒体在现代社会中发挥着重要作用。",
-  "auxiliary a. 辅助的，备用的|The hospital has an auxiliary power supply for emergencies.|牛津高阶英汉双解词典 (第9版)|医院有急救辅助电源。",
-  "automatic a. 自动的|The doors open automatically when you approach them.|朗文当代高级英语辞典|当您接近它们时，门会自动打开。",
-  "compete vi. 竞争，比赛|Several companies are competing for the contract.|历年四级真题 阅读|为得到那项合同，几家公司正在竞争。",
-  "competent a. 有能力的，能胜任的|She is a competent lawyer with ten years of experience.|柯林斯COBUILD高阶英汉双解词典|她是一位有十年经验的合格律师。",
-  "competition n. 竞争，比赛|The competition for university places is very intense.|历年四级真题 阅读|大学学位的竞争非常激烈。",
-  "distribute vt. 分发|The teacher distributed the test papers to the students.|牛津高阶英汉双解词典 (第9版)|老师把试卷分发给学生。",
-  "disturb vt. 打搅，妨碍|Please do not disturb the patients during rest hours.|朗文当代高级英语辞典|请勿在休息时间打扰患者。",
-  "infer v. 推论，推断|From her smile, I inferred that she was pleased with the result.|历年四级真题 阅读|从她的笑容中，我推断她对结果很满意。",
-  "integrate v. (into，with)（使）成为一体，（使）合并|The new students quickly integrated into the school community.|柯林斯COBUILD高阶英汉双解词典|新生很快融入了学校社区。",
-  "moist a. 潮湿|The soil in the garden should be kept moist but not wet.|牛津高阶英汉双解词典 (第9版)|花园里的土壤应保持潮湿，但不要潮湿。",
-  "moisture n. 潮湿|Plants absorb moisture from the air.|朗文当代高级英语辞典|植物从空气中吸收水分。",
-  "promote vt. 促进；提升|The company promotes healthy eating among its employees.|历年四级真题 阅读|该公司在员工中推广健康饮食。",
-  "region n. 地区；范围；幅度|This region is famous for its wine production.|柯林斯COBUILD高阶英汉双解词典|该地区以其葡萄酒生产而闻名。",
-  "register v./n. 登记，注册|All visitors must register at the front desk.|历年四级真题 听力|所有访客都必须在前台登记。",
-  "stable a. 稳定的|The patient's condition is now stable.|牛津高阶英汉双解词典 (第9版)|患者病情现已稳定。",
-  "sophisticated a. 老于世故的，老练的；很复杂的|The new software is highly sophisticated and easy to use.|历年四级真题 阅读|新软件非常复杂，易于使用。",
-  "splendid a. 极好的，壮丽的，辉煌的|We had a splendid view of the mountains from our hotel room.|朗文当代高级英语辞典|从酒店房间可以看到壮丽的山景。",
-  "cancel vt. 取消，废除|The flight was canceled due to bad weather.|历年四级真题 听力|由于天气恶劣，航班被取消。",
-  "variable a. 易变的，可变的|The weather in this region is highly variable.|柯林斯COBUILD高阶英汉双解词典|该地区的天气变化很大。",
-  "prospect n. 前景，前途；景象|The prospect of finding a new job excited her.|历年四级真题 阅读|找到新工作的前景让她很兴奋。",
-  "prosperity n. 兴旺，繁荣|The country enjoyed a period of economic prosperity.|历年四级真题 阅读|该国经历了一段经济繁荣时期。",
-  "aspect n. 方面；朝向；面貌|This is one of the most important aspects of the problem.|牛津高阶英汉双解词典 (第9版)|这是问题最重要的方面之一。",
-  "cope vi. (with)（成功地）应付，处理|She has learned to cope with stress through exercise.|历年四级真题 阅读|她学会了通过锻炼来应对压力。",
-  "core n. 果心，核心|The core of the problem is lack of communication.|柯林斯COBUILD高阶英汉双解词典|问题的核心是缺乏沟通。",
-  "maintain vt. 维持，保持；坚持，主张|It is important to maintain a healthy diet.|历年四级真题 阅读|保持健康的饮食非常重要。",
-  "mainland n. 大陆|The island is connected to the mainland by a bridge.|朗文当代高级英语辞典|该岛通过桥梁与大陆相连。",
-  "discipline n. 纪律；惩罚；学科|Learning a musical instrument requires discipline.|新概念英语 (第3册)|学习乐器需要纪律。",
-  "domestic a. 本国的，国内的；家用的；家庭的|Domestic violence is a serious social problem.|历年四级真题 阅读|59. 在挪威，家庭暴力是一个严重的社会问题。",
-  "constant a. 不变的，恒定的 n. 常数|The constant noise from the traffic kept me awake all night.|牛津高阶英汉双解词典 (第9版)|车流不断的噪音让我整晚都睡不着。",
-  "cliff n. 悬崖，峭壁|The path runs along the edge of a steep cliff.|朗文当代高级英语辞典|小径沿着陡峭的悬崖边延伸。",
-  "authority n. 权威；当局|Only the manager has the authority to sign the contract.|历年四级真题 阅读|只有经理有权签署合同。",
-  "audio a. 听觉|The audio quality of this recording is very poor.|柯林斯COBUILD高阶英汉双解词典|这段录音的音质很差。",
-  "attitude n. 态度|A positive attitude is essential for success.|历年四级真题 阅读|积极的态度对成功至关重要。",
-  "community n. 社区，社会|The new hospital will serve the entire community.|历年四级真题 听力|新医院将为整个社区提供服务。",
-  "commit vt. 犯（错误，罪行等），干（坏事等）|He was found guilty of committing a serious crime.|历年四级真题 阅读|他被判犯有严重罪行。",
-  "comment n./vt. 评论|She refused to comment on the rumors about her marriage.|朗文当代高级英语辞典|她拒绝对有关婚姻的谣言发表评论。",
-  "distinguish vt. 区分，辨别|It is hard to distinguish between the two colors in poor light.|牛津高阶英汉双解词典 (第9版)|在光线较差的情况下很难区分这两种颜色。",
-  "distress n. 痛苦，悲伤 vt. 使痛苦|The child was in obvious distress after the accident.|柯林斯COBUILD高阶英汉双解词典|事故发生后，孩子明显感到痛苦。",
-  "facility n. [pl.] 设备，设施；便利，方便|The hotel has excellent sports facilities.|历年四级真题 听力|酒店拥有一流的体育设施。",
-  "faculty n. 能力，技能；系，学科，学院；全体教员|She has the faculty of making friends easily.|牛津高阶英汉双解词典 (第9版)|她有轻松交朋友的能力。",
-  "mixture n. 混合，混合物|The city is a fascinating mixture of old and new.|朗文当代高级英语辞典|这座城市是新旧的迷人混合体。",
-  "mood n. 心情，情绪；语气|I'm not in the mood to go out tonight.|历年四级真题 听力|我今晚真的没心情出门。",
-  "moral a. 道德上的，有道德的|Parents are responsible for their children's moral education.|柯林斯COBUILD高阶英汉双解词典|父母对子女的道德教育负责。",
-  "prominent a. 突出的|She is a prominent figure in the world of fashion.|历年四级真题 阅读|她是时尚界的杰出人物。",
-  "substance n. 物质；实质|Gold is a valuable substance used in jewelry.|牛津高阶英汉双解词典 (第9版)|黄金是珠宝中使用的一种有价值的物质。",
-  "substantial a. 可观的；牢固的；实质的|We need a substantial improvement in performance.|柯林斯COBUILD高阶英汉双解词典|我们需要大幅提高绩效。",
-  "prompt vt. 促使 a. 敏捷的，及时的|His speech prompted a heated discussion among the audience.|柯林斯COBUILD高阶英汉双解词典|他的演讲引起了听众的热烈讨论。",
-  "vivid a. 生动的|She gave a vivid description of her trip to Africa.|历年四级真题 阅读|她生动地描述了她的非洲之行。",
-  "vocabulary n. 词汇（量）；词汇表|Reading is a good way to expand your vocabulary.|历年四级真题 阅读|阅读是扩展词汇量的好方法。",
-  "venture n. 风险投资，风险项目 v. 冒险；取于|The two companies have formed a joint venture.|牛津高阶英汉双解词典 (第9版)|两家公司已经组建了一家合资企业。",
-  "version n. 版本，译本；说法|The new version of the software is much easier to use.|柯林斯COBUILD高阶英汉双解词典|新版本的软件更易于使用。",
-  "waist n. 腰，腰部|She wore a belt around her waist.|朗文当代高级英语辞典|她腰上系着一条腰带。",
-  "weld v./n. 焊接|The two pieces of metal were welded together.|牛津高阶英汉双解词典 (第9版)|两块金属焊接在一起。",
-  "yawn vi. 打哈欠|He yawned and stretched his arms above his head.|柯林斯COBUILD高阶英汉双解词典|他打了个哈欠，双臂高举过头顶。",
-  "yield vi. (to)屈服于；让出，放弃 n. 产量|This year's harvest yielded a good crop of wheat.|历年四级真题 阅读|今年收获的小麦产量很好。",
-  "zone n. 地区，区域|This is a no-parking zone.|朗文当代高级英语辞典|此区域禁止停车。",
-  "strategy n. 战略，策略|The company has developed a new marketing strategy.|历年四级真题 阅读|公司制定了新的营销策略。",
-  "strategic a. 战略（上）的，关键的|The bridge is of strategic importance to the region.|柯林斯COBUILD高阶英汉双解词典|这座桥梁对该地区具有战略重要性。",
-  "tense a. 紧张的 v. 拉紧 n. 时态|The atmosphere in the room was very tense.|牛津高阶英汉双解词典 (第9版)|房间里的气氛非常紧张。",
-  "tension n. 紧张（状态），张力|The tension between the two countries has increased.|历年四级真题 阅读|两国之间的紧张关系加剧。",
-  "avenue n. 林荫道，大街|They walked along the tree-lined avenue.|朗文当代高级英语辞典|他们沿着绿树成荫的大道走着。",
-  "available a. 现成可用的；可得到的|Is this book available in the library?|历年四级真题 听力|图书馆里有这本书吗？",
-  "comparable a. (with，to)可比较的，类似的|The two cars are comparable in price and performance.|柯林斯COBUILD高阶英汉双解词典|这两款车在价格和性能上具有可比性。",
-  "comparative a. 比较的，相对的|She is studying comparative literature at university.|牛津高阶英汉双解词典 (第9版)|她正在大学学习比较文学。",
-  "dash vi. 猛冲，飞奔|He made a dash for the door when the bell rang.|朗文当代高级英语辞典|门铃响了，他冲向门口。",
-  "data n. 数据，资料|The data was collected from over 1,000 participants.|历年四级真题 阅读|这些数据是从1000多名参与者那里收集的。",
-  "dive vi. 跳水，潜水|The swimmer dived into the pool with perfect form.|柯林斯COBUILD高阶英汉双解词典|游泳者以完美的身体潜入游泳池。",
-  "diverse a. 不同的，多种多样的|New York is one of the most culturally diverse cities in the world.|历年四级真题 阅读|纽约是世界上文化最多元化的城市之一。",
-  "entitle vt. 给...权利，给...资格|This ticket entitles you to a free drink.|牛津高阶英汉双解词典 (第9版)|这张门票可让您免费享用一杯饮品。",
-  "regulate vt. 管理，调节|The government needs to regulate the banking industry more strictly.|历年四级真题 阅读|政府需要更加严格地监管银行业。",
-  "release vt./n. 释放，排放；解释解脱|The prisoner was released after serving ten years.|柯林斯COBUILD高阶英汉双解词典|这名囚犯服刑十年后获释。",
-  "exaggerate v. 夸大，夸张|Don't exaggerate; it wasn't that bad.|历年四级真题 听力|别夸张了，没那么糟糕。",
-  "evil a. 邪恶的，坏的|In the story, the good prince fights against the evil king.|朗文当代高级英语辞典|在故事中，善良的王子与邪恶的国王作战。",
-  "shrink vi. 起皱，收缩；退缩|The sweater shrank when I washed it in hot water.|牛津高阶英汉双解词典 (第9版)|当我在热水中洗毛衣时，毛衣收缩了。",
-  "subtract v. 减（去）|If you subtract 10 from 25, you get 15.|柯林斯COBUILD高阶英汉双解词典|如果从25减去10 ，则得到15。",
-  "suburb n. 市郊|Many families moved to the suburbs for a quieter life.|历年四级真题 阅读|许多家庭搬到了郊区，过上了更安静的生活。",
-  "subway n. 地铁|I take the subway to work every day.|历年四级真题 听力|我每天都乘坐地铁上班。",
-  "survey n./vt. 调查，勘测|According to a recent survey, most people support the new law.|历年四级真题 阅读|根据最近的一项调查，大多数人支持新法律。",
-  "wealthy a. 富裕的|He came from a wealthy family but chose a simple life.|朗文当代高级英语辞典|他来自一个富裕的家庭，但选择了简单的生活。",
-  "adjust v. 调整，调节|It took me a few days to adjust to the time difference.|历年四级真题 听力|我花了几天时间才适应时差。",
-  "attach vt. 系，贴；使附属|Please attach a copy of your passport to the application form.|牛津高阶英汉双解词典 (第9版)|请将您的护照复印件附在申请表上。",
-  "profit n. 利润，益处；v. 有益于，有利于|The company made a huge profit last year.|历年四级真题 阅读|该公司去年实现了巨额利润。",
-  "profitable a. 有利可图的|The restaurant is highly profitable and always busy.|柯林斯COBUILD高阶英汉双解词典|这家餐厅利润丰厚，总是很繁忙。",
-  "slope n. 斜坡，斜面|The children love to ski down the gentle slope.|朗文当代高级英语辞典|孩子们喜欢在平缓的斜坡上滑雪。",
-  "reinforce vt. 增强，加强|The experience reinforced my belief in the importance of education.|历年四级真题 阅读|这次经历强化了我对教育重要性的信念。",
-  "reject vt. 拒绝|His application was rejected because he lacked experience.|牛津高阶英汉双解词典 (第9版)|他的申请被驳回，因为他缺乏经验。",
-  "fatal a. 致命的；重大的|The driver suffered fatal injuries in the crash.|柯林斯COBUILD高阶英汉双解词典|司机在车祸中受了重伤。",
-  "fate n. 命运|She wondered what fate had in store for her.|朗文当代高级英语辞典|她想知道命运会给她带来什么。",
-  "humble a. 谦逊的；谦虚的|He came from a humble background but became very successful.|历年四级真题 阅读|他来自卑微的背景，但变得非常成功。",
-  "illegal a. 不合法的，非法的|It is illegal to drive without a license.|历年四级真题 阅读|无证驾驶属于违法行为。",
-  "award vt. 授予，判给 n. 奖品，奖金|She won an award for her outstanding contribution to science.|历年四级真题 阅读|她因对科学的杰出贡献而获得奖项。",
-  "aware a. 意识到|Are you aware of the risks involved in this investment?|朗文当代高级英语辞典|您是否意识到这项投资所涉及的风险？",
-  "column n. 柱，圆柱；栏，专栏|She writes a weekly column for the local newspaper.|柯林斯COBUILD高阶英汉双解词典|她为当地报纸撰写每周专栏。",
-  "comedy n. 喜剧|We watched a comedy show and laughed all evening.|朗文当代高级英语辞典|我们看了一场喜剧表演，笑了一整晚。",
-  "dumb a. 哑的；沉默的|She was born deaf and dumb.|牛津高阶英汉双解词典 (第9版)|她天生又聋又哑。",
-  "dump vt. 倾卸，倾倒|They dumped the waste into the river, causing serious pollution.|历年四级真题 阅读|他们将废物倾倒入河中，造成严重污染。",
-  "deaf a. 聋的；不愿听的|He has been deaf since birth.|朗文当代高级英语辞典|他从出生起就失聪了。",
-  "decorate vt. 装饰，装璜|We decorated the room with flowers and balloons for the party.|柯林斯COBUILD高阶英汉双解词典|我们为派对用鲜花和气球装饰了房间。",
-  "principal a. 最重要的 n. 负责人，校长|The principal reason for the delay was a lack of funding.|历年四级真题 阅读|拖延的主要原因是缺乏资金。",
-  "principle n. 原则，原理|He refused to compromise his principles for money.|新概念英语 (第4册)|他拒绝妥协他的金钱原则。",
-  "prior a. 优先的，在前的|You must get permission prior to entering the building.|牛津高阶英汉双解词典 (第9版)|您必须在进入大楼前获得许可。",
-  "priority n. 优先，重点|Education should be a top priority for the government.|历年四级真题 阅读|教育应该是政府的首要任务。",
-  "prohibit vt. 禁止，不准|Smoking is prohibited in all public places in this city.|历年四级真题 阅读|本市所有公共场所均禁止吸烟。",
-  "remarkable a. 值得注意的，异常的，非凡的|She has made remarkable progress in her studies.|柯林斯COBUILD高阶英汉双解词典|她在学习上取得了显著的进步。",
-  "remedy n./vt. 补救，医治，治疗|There is no simple remedy for unemployment.|牛津高阶英汉双解词典 (第9版)|失业问题没有简单的解决办法。",
-  "repetition n. 重复，反复|Repetition is the key to learning a new language.|新概念英语 (第3册)|重复是学习一门新语言的关键。",
-  "vain a. 徒劳的，无效的|All their efforts to save the child were in vain.|新概念英语 (第3册)|他们为救孩子所做的所有努力都白费了。",
-  "undertake vt. 承担，着手做；同意，答应|The company has undertaken a major restructuring program.|历年四级真题 阅读|公司实施了重大重组计划。",
-  "unique a. 唯一的，独特的|Each person's fingerprints are unique.|朗文当代高级英语辞典|每个人的指纹都是独一无二的。",
-  "obstacle n. 障碍（物），妨碍|The biggest obstacle to success is often fear of failure.|新概念英语 (第3册)|成功的最大障碍往往是害怕失败。",
-  "odd a. 奇特的，古怪的；奇数的|It seems odd that he didn't tell us about the meeting.|柯林斯COBUILD高阶英汉双解词典|奇怪的是，他没有告诉我们会议的事情。",
-  "omit vt. 省略|You can omit the last paragraph of the essay.|牛津高阶英汉双解词典 (第9版)|您可以省略文章的最后一段。",
-  "opponent n. 敌手，对手|He defeated his opponent in the final round of the competition.|朗文当代高级英语辞典|他在最后一轮比赛中击败了对手。",
-  "opportunity n. 机会，时机|This is a wonderful opportunity to gain experience abroad.|历年四级真题 听力|这是在国外获得经验的绝佳机会。",
-  "orchestra n. 管弦乐队|The orchestra will perform a concert in the park tonight.|柯林斯COBUILD高阶英汉双解词典|乐团今晚将在公园举办一场音乐会。",
-  "semester n. 学期；半年|The new semester starts in September.|历年四级真题 听力|新学期从9月开始。",
-  "semiconductor n. 半导体|Semiconductors are essential components in modern electronics.|牛津高阶英汉双解词典 (第9版)|半导体是现代电子产品中必不可少的组件。",
-  "seminar n. 研讨会|The professor will hold a seminar on climate change next week.|历年四级真题 听力|这位教授将于下周举行一次关于气候变化的研讨会。",
-  "terminal a. 末端的，极限的 n. 终点|We met at the bus terminal before the trip.|朗文当代高级英语辞典|行程开始前，我们在巴士总站见面。",
-  "territory n. 领土|The explorers mapped out unknown territory.|柯林斯COBUILD高阶英汉双解词典|探险家们绘制出了未知的领域。",
-  "approximate a. 大概的，大约 v. 近似|The approximate cost of the project is $2 million.|牛津高阶英汉双解词典 (第9版)|该项目的成本约为200万$。",
-  "arbitrary a. 随意的，未断的|The rules seemed arbitrary and unfair to the students.|柯林斯COBUILD高阶英汉双解词典|这些规则对学生来说似乎是武断和不公平的。",
-  "architect n. 建筑师|The famous architect designed the museum building.|朗文当代高级英语辞典|这位著名的建筑师设计了这座博物馆建筑。",
-  "architecture n. 建筑学|The city is famous for its ancient architecture.|历年四级真题 阅读|这座城市以其古老的建筑而闻名。",
-  "biology n. 生物学|She is studying biology at university.|朗文当代高级英语辞典|她在大学学习生物学。",
-  "geography n. 地理（学）|He has a good knowledge of world geography.|柯林斯COBUILD高阶英汉双解词典|他对世界地理有很好的了解。",
-  "geology n. 地质学|Geology is the study of the Earth's structure and history.|牛津高阶英汉双解词典 (第9版)|地质学是对地球结构和历史的研究。",
-  "geometry n. 几何（学）|Geometry was his favorite subject in high school.|朗文当代高级英语辞典|几何是他高中最喜欢的科目。",
-  "arithmetic n. 算术|Children learn basic arithmetic in elementary school.|牛津高阶英汉双解词典 (第9版)|孩子们在小学学习基本算术。",
-  "algebra n. 代数|Algebra is a branch of mathematics that uses symbols and letters.|柯林斯COBUILD高阶英汉双解词典|代数是使用符号和字母的数学分支。",
-  "entertainment n. 娱乐；招待，款待|The city offers a wide range of entertainment for tourists.|历年四级真题 阅读|这座城市为游客提供各种娱乐活动。",
-  "enthusiasm n. 热情，热心|She showed great enthusiasm for the project from the start.|牛津高阶英汉双解词典 (第9版)|她从一开始就对项目表现出极大的热情。",
-  "entry n. 进入，入口处；参赛的人（或物）|The sign at the entry said 'No Admittance'.|朗文当代高级英语辞典|入口处的标志上写着“禁止入内”。",
-  "environment n. 环境|We all have a responsibility to protect the environment.|历年四级真题 阅读|我们都有责任保护环境。",
-  "episode n. 插曲，片段|The final episode of the series will be shown next week.|柯林斯COBUILD高阶英汉双解词典|该系列的最后一集将于下周播出。",
-  "equation n. 方程（式）|The mathematician solved the complex equation in minutes.|牛津高阶英汉双解词典 (第9版)|数学家在几分钟内解决了复杂的方程式。",
-  "restrain vt. 阻止，抑制|She could barely restrain her anger when she heard the news.|历年四级真题 阅读|听到这个消息，她几乎无法抑制自己的愤怒。",
-  "restraint n. 抑制，限制|He showed great restraint by not responding to the insults.|柯林斯COBUILD高阶英汉双解词典|他表现出极大的克制，没有回应侮辱。",
-  "resume v. （中断后）重新开始|After the lunch break, we resumed our meeting.|牛津高阶英汉双解词典 (第9版)|午休后，我们继续开会。",
-  "severe a. 严重的|The region suffered severe drought last summer.|历年四级真题 阅读|去年夏天，该地区遭受了严重干旱。",
-  "sexual a. 性的|The law protects employees from sexual harassment.|柯林斯COBUILD高阶英汉双解词典|法律保护员工免受性骚扰。",
-  "simplicity n. 简单；朴素|The beauty of the design lies in its simplicity.|新概念英语 (第3册)|设计的美妙之处在于其简单性。",
-  "simplify vt. 简化|The instructions have been simplified for children to understand.|牛津高阶英汉双解词典 (第9版)|说明已简化，便于儿童理解。",
-  "sorrow n. 悲哀，悲痛|She expressed her deep sorrow at the loss of her friend.|朗文当代高级英语辞典|她对失去朋友深表悲痛。",
-  "stuff n. 原料，材料 vt. 填进，塞满|I have so much stuff in my bag that I can barely carry it.|历年四级真题 听力|我的包里有很多东西，我几乎拿不动。",
-  "temporary a. 暂时的，临时的|This is only a temporary solution to the problem.|历年四级真题 阅读|这只是问题的临时解决方案。",
-  "temptation n. 诱惑，引诱|He couldn't resist the temptation to eat another piece of cake.|柯林斯COBUILD高阶英汉双解词典|他忍不住想再吃一块蛋糕。",
-  "terror n. 恐怖|The people lived in terror during the war.|朗文当代高级英语辞典|战争期间，人民生活在恐怖之中。",
-  "thrust v. 挤，推，插|He thrust his hands into his pockets and walked away.|牛津高阶英汉双解词典 (第9版)|他把手伸进口袋，走开了。",
-  "treaty n. 条约，协定|The two countries signed a peace treaty yesterday.|历年四级真题 阅读|两国昨天签署了一项和平条约。",
-  "arise vi. 产生，出现，发生；起身|A number of problems arose during the construction.|柯林斯COBUILD高阶英汉双解词典|施工过程中出现了一些问题。",
-  "arouse vt. 引起，激起；唤醒|The speech aroused strong emotions among the audience.|牛津高阶英汉双解词典 (第9版)|演讲激起了听众的强烈情绪。",
-  "burden n. 重担，负荷|The heavy burden of debt forced the company to close.|历年四级真题 阅读|沉重的债务负担迫使公司倒闭。",
-  "bureau n. 局，办事处|She works at the information bureau in the city center.|朗文当代高级英语辞典|她在市中心的信息局工作。",
-  "marvelous a. 奇迹般的，惊人的|We had a marvelous time at the beach last weekend.|柯林斯COBUILD高阶英汉双解词典|上周末，我们在海滩度过了美好的时光。",
-  "massive a. 大的，大量的，大块的|The earthquake caused massive destruction in the city.|历年四级真题 阅读|地震对这座城市造成了巨大的破坏。",
-  "mature a. 成熟的|She is very mature for her age.|朗文当代高级英语辞典|简年龄不大，却很成熟。",
-  "maximum a. 最高的，最大的|The maximum speed on this highway is 120 kilometers per hour.|历年四级真题 阅读|这条高速公路的最高时速为120公里。",
-  "minimum a. 最低的，最小的|The minimum wage has been increased this year.|历年四级真题 阅读|今年提高了最低工资标准。",
-  "nonsense n. 胡说，冒失的行动|Don't talk nonsense; you know that's not true.|柯林斯COBUILD高阶英汉双解词典|别胡说八道，你知道那不是真的。",
-  "nuclear a. 核子的，核能的|The country is developing its nuclear energy program.|历年四级真题 阅读|该国正在发展其核能计划。",
-  "nucleus n. 核|The nucleus of an atom contains protons and neutrons.|牛津高阶英汉双解词典 (第9版)|原子核包含质子和中子。",
-  "retail n./v./ad. 零售|The retail price of the product is $49.99.|朗文当代高级英语辞典|该产品的零售价为$ 49.99。",
-  "retain vt. 保留，保持|It is difficult to retain good employees in a competitive market.|历年四级真题 阅读|在竞争激烈的市场中很难留住优秀的员工。",
-  "restrict vt. 限制，约束|The new law restricts the sale of alcohol to minors.|历年四级真题 阅读|新法律限制向未成年人出售酒类。",
-  "sponsor n. 发起者，主办者 vt. 发起，主办，资助|The event was sponsored by several local businesses.|柯林斯COBUILD高阶英汉双解词典|该活动由几家当地企业赞助。",
-  "spur n./vt. 刺激，激励|The new tax policy is designed to spur economic growth.|历年四级真题 阅读|新的税收政策旨在刺激经济增长。",
-  "triumph n. 胜利，成功|The team returned home in triumph after winning the championship.|牛津高阶英汉双解词典 (第9版)|球队在赢得冠军后胜利地回到了家中。",
-  "tuition n. 学费|Many students have to work part-time to pay their tuition.|历年四级真题 听力|许多学生不得不从事兼职工作以支付学费。",
-  "twist vt. 使缠绕；转动；扭歪|He twisted the cap off the bottle and took a drink.|朗文当代高级英语辞典|他把瓶盖从瓶子上拧下来，喝了一杯。",
-  "undergraduate n. 大学肄业生|She is an undergraduate student majoring in psychology.|历年四级真题 听力|她是心理学专业的本科生。",
-  "universal a. 普遍的，通用的；宇宙的|Music is often described as a universal language.|新概念英语 (第3册)|音乐通常被描述为一种通用语言。",
-  "universe n. 宇宙|Scientists are still trying to understand the origins of the universe.|历年四级真题 阅读|科学家们仍在努力了解宇宙的起源。",
-  "via prep. 经由，经过，通过|You can reach the hotel via the underground tunnel.|朗文当代高级英语辞典|您可以通过地下隧道到达酒店。",
-  "vibrate v. 振动，摇摆|The phone vibrated in his pocket, but he didn't hear it.|柯林斯COBUILD高阶英汉双解词典|手机在他的口袋里震动，但他没有听到。",
-  "virus n. 病毒|The computer virus infected thousands of machines worldwide.|历年四级真题 阅读|计算机病毒感染了全球数千台机器。",
-  "voluntary a. 自愿的|She does voluntary work at the local hospital every weekend.|柯林斯COBUILD高阶英汉双解词典|她每个周末都在当地医院做志愿者工作。",
-  "volunteer n. 志愿者 v. 自愿（做）|Many volunteers helped clean up after the flood.|历年四级真题 阅读|洪水过后，许多志愿者帮助清理。",
-  "vote v. 选举 n. 选票|Every citizen has the right to vote in the election.|历年四级真题 阅读|每个公民都有在选举中投票的权利。",
-  "wagon n. 四轮马车，铁路货车|The children climbed onto the wagon for a ride.|朗文当代高级英语辞典|孩子们爬上马车兜风。",
-  "appoint vt. 任命，委派|The board has appointed a new chief executive.|柯林斯COBUILD高阶英汉双解词典|董事会任命了新的首席执行官。",
-  "approach v. 靠近，接近 n. 途径，方式|As we approached the airport, the plane began to descend.|牛津高阶英汉双解词典 (第9版)|当我们接近机场时，飞机开始下降。",
-  "appropriate a. 适当的|Is this movie appropriate for children?|历年四级真题 听力|这部电影适合儿童观看吗？",
-  "bunch n. 群，伙；束，串|She bought a bunch of flowers for her mother.|朗文当代高级英语辞典|她给母亲买了一束花。",
-  "bundle n. 捆，包，束 vt. 收集，归拢|He carried a bundle of clothes under his arm.|柯林斯COBUILD高阶英汉双解词典|他胳膊下夹着一捆衣服。",
-  "ceremony n. 典礼，仪式|The opening ceremony of the Olympic Games was spectacular.|历年四级真题 阅读|奥运会的开幕式非常壮观。",
-  "chaos n. 混乱，紊乱|The sudden storm caused chaos on the roads.|牛津高阶英汉双解词典 (第9版)|突如其来的暴风雨在路上造成了混乱。",
-  "discount n. （价格）折扣|Students can get a 10% discount at this store.|历年四级真题 听力|学生可以在这家商店享受10%的折扣。",
-  "display n./vt. 陈列，展览|The artist's work will be on display at the gallery until June.|柯林斯COBUILD高阶英汉双解词典|艺术家的作品将在画廊展出至6月。",
-  "equivalent a. 相等的 n. 相等物|One mile is equivalent to about 1.6 kilometers.|牛津高阶英汉双解词典 (第9版)|一英里相当于1.6公里左右。",
-  "erect a. 竖直的 v. 建造，竖立|They plan to erect a statue in the center of the square.|朗文当代高级英语辞典|他们计划在广场的中心竖立一座雕像。",
-  "fax n./vt. 传真|Please fax the documents to our office by Friday.|柯林斯COBUILD高阶英汉双解词典|请在周五前将文件传真到我们的办公室。",
-  "fertile a. 肥沃的；多产的|The soil in this region is very fertile and good for farming.|历年四级真题 阅读|这个地区的土壤非常肥沃，适合耕作。",
-  "fertilizer n. 肥料|Farmers use fertilizer to help crops grow faster.|朗文当代高级英语辞典|农民使用肥料来帮助作物更快地生长。",
-  "grateful a. 感激的|I am very grateful for all the support I received.|历年四级真题 听力|非常感谢所有的支持。",
-  "gratitude n. 感激|She expressed her gratitude to everyone who helped her.|牛津高阶英汉双解词典 (第9版)|她对所有帮助她的人表示感谢。",
-  "horror n. 恐怖|They watched in horror as the building collapsed.|朗文当代高级英语辞典|他们惊恐地看着大楼倒塌。",
-  "horrible a. 可怕的|The food at that restaurant was horrible.|历年四级真题 听力|那家餐厅的食物太糟糕了。",
-  "Internet n. 国际互联网，因特网|Understanding the Internet is essential for students.|柯林斯COBUILD高阶英汉双解词典|了解互联网对学生至关重要。",
-  "interpret v. 翻译，解释|Can you interpret this poem for me?|柯林斯COBUILD高阶英汉双解词典|你能为我解释一下这首诗吗？",
-  "interpretation n. 解释，说明|His interpretation of the data was quite different from mine.|牛津高阶英汉双解词典 (第9版)|他对这些数据的解读与我的截然不同。",
-  "jungle n. 丛林，密林|The explorer got lost in the dense jungle.|朗文当代高级英语辞典|探险家在茂密的丛林中迷路了。",
-  "knot n. 结 vt. 把...打成结|He tied a knot in the rope to make it secure.|柯林斯COBUILD高阶英汉双解词典|他在绳子上打了一个结，以确保绳子的安全。",
-  "leak v. 漏，渗出|Water was leaking from the pipe under the sink.|牛津高阶英汉双解词典 (第9版)|水从水槽下面的管子里漏出来了。",
-  "lean vi. 倾斜，倚，靠|She leaned against the wall, waiting for the bus.|朗文当代高级英语辞典|她靠在墙上，等着公交车。",
-  "leap vi. 跳跃|The cat leaped over the fence and ran away.|柯林斯COBUILD高阶英汉双解词典|猫跳过篱笆，跑开了。",
-  "modify vt. 修改|We need to modify the design to meet the new requirements.|历年四级真题 阅读|我们需要修改设计以满足新的要求。",
-  "nylon n. 尼龙|This jacket is made of nylon, so it's waterproof.|朗文当代高级英语辞典|这件夹克由尼龙制成，所以它是防水的。",
-  "onion n. 洋葱|She chopped the onion finely and added it to the soup.|柯林斯COBUILD高阶英汉双解词典|她把洋葱切碎，加到汤里。",
-  "powder n. 粉末|She put some baby powder on the baby's skin.|朗文当代高级英语辞典|她在婴儿的皮肤上涂了一些婴儿爽身粉。",
-  "applicable a. 可应用的，适当的|The discount is applicable to all products in the store.|牛津高阶英汉双解词典 (第9版)|折扣适用于商店中的所有产品。",
-  "applicant n. 申请人|Over 200 applicants applied for the position.|历年四级真题 阅读|超过200名申请人申请了该职位。",
-  "breadth n. 宽度|The breadth of his knowledge is truly impressive.|柯林斯COBUILD高阶英汉双解词典|他的知识广度确实令人印象深刻。",
-  "conservation n. 保存，保护|Wildlife conservation is vital for maintaining biodiversity.|历年四级真题 阅读|野生动物保护对于维护生物多样性至关重要。",
-  "conservative a. 保守的|He is very conservative in his political views.|牛津高阶英汉双解词典 (第9版)|他的政治观点非常保守。",
-  "parallel n. 平行线；可相比拟的事物|The road runs parallel to the river for several miles.|朗文当代高级英语辞典|这条路与河流平行数英里。",
-  "passion n. 激情，热情|She has a passion for painting and spends hours in her studio.|新概念英语 (第3册)|她对绘画充满热情，并在她的工作室度过了几个小时。",
-  "passive a. 被动的，消极的|He is too passive; he never takes the initiative.|柯林斯COBUILD高阶英汉双解词典|他太被动了，从不主动。",
-  "pat v./n. 轻拍，轻打|She gave the dog a gentle pat on the head.|朗文当代高级英语辞典|她轻轻地拍了拍狗的头。",
-  "peak n. 山峰，顶点|The mountain peak was covered with snow all year round.|牛津高阶英汉双解词典 (第9版)|山峰常年被雪覆盖。",
-  "phenomenon n. 现象|Climate change is a global phenomenon that affects everyone.|历年四级真题 阅读|气候变化是一种影响每个人的全球现象。",
-  "reluctant a. 不情愿的，勉强的|He was reluctant to leave the party so early.|柯林斯COBUILD高阶英汉双解词典|他不愿意这么早就离开派对。",
-  "rely vi. (on，upon)依赖，指望|You can rely on her to keep the secret.|牛津高阶英汉双解词典 (第9版)|你可以依靠她来保守秘密。",
-  "relevant a. 有关的，切题的|Please provide only information that is relevant to the case.|历年四级真题 阅读|请仅提供与个案相关的信息。",
-  "reliable a. 可靠的|She is one of the most reliable people I know.|朗文当代高级英语辞典|她是我认识的最可靠的人之一。",
-  "relief n. 轻松，宽慰；减轻|It was a great relief to hear that everyone was safe.|历年四级真题 阅读|听到每个人都平安无事，我感到非常欣慰。",
-  "reputation n. 名气，声誉|The restaurant has a reputation for excellent service.|柯林斯COBUILD高阶英汉双解词典|这家餐厅以出色的服务而闻名。",
-  "rescue vt./n. 营救|The firefighters rescued three people from the burning building.|历年四级真题 阅读|消防队员从着火的建筑物中救出了三人。",
-  "triangle n. 三角（形）|The teacher drew a triangle on the blackboard.|朗文当代高级英语辞典|老师在黑板上画了一个三角形。",
-  "sequence n. 连续；顺序|The events happened in a strange sequence.|柯林斯COBUILD高阶英汉双解词典|事件发生的顺序很奇怪。",
-  "shallow a. 浅的|The water is quite shallow here; you can walk across.|牛津高阶英汉双解词典 (第9版)|这里的水很浅，您可以步行穿过。",
-  "shiver vi/n. 发抖|She shivered with cold as the wind picked up.|朗文当代高级英语辞典|她冷得浑身发抖，风越来越大。",
-  "shrug v./n. 耸肩|He just shrugged his shoulders and said nothing.|柯林斯COBUILD高阶英汉双解词典|他只是耸了耸肩，什么也没说。",
-  "signature n. 签名|You need to put your signature at the bottom of the form.|牛津高阶英汉双解词典 (第9版)|您需要在表格底部签名。",
-  "sincere a. 诚挚的，真诚的|Please accept my sincere apologies for the mistake.|历年四级真题 写作|请接受我对这个错误的诚挚道歉。",
-  "utility n. 功用，效用|The utility of this new software is limited.|柯林斯COBUILD高阶英汉双解词典|这种新软件的实用性是有限的。",
-  "utilise vt. 利用|We should utilise all available resources to solve this problem.|历年四级真题 阅读|我们应该利用所有可用的资源来解决这个问题。",
-  "utter vt. 说出 a. 完全的，彻底的|She didn't utter a single word during the entire meeting.|牛津高阶英汉双解词典 (第9版)|在整个会议期间，她一句话也没说。",
-  "variation n. 变化，变动|There is considerable variation in prices between different stores.|历年四级真题 阅读|不同商店之间的价格差异很大。",
-  "vehicle n. 交通工具，车辆|The streets were crowded with vehicles during rush hour.|朗文当代高级英语辞典|高峰时段，街道上挤满了车辆。",
-  "applause n. 鼓掌，掌声|The singer received loud applause from the audience.|柯林斯COBUILD高阶英汉双解词典|这位歌手受到了观众的热烈掌声。",
-  "appliance n. 器具，器械|The store sells a wide range of electrical appliances.|牛津高阶英汉双解词典 (第9版)|这家商店出售各种各样的电器。",
-  "consent n. 准许，同意 vi (to)准许，同意|You need your parents' consent to go on the school trip.|朗文当代高级英语辞典|您需要征得父母的同意才能参加学校旅行。",
-  "conquer vt. 征服|The athlete finally conquered her fear of public speaking.|新概念英语 (第3册)|这位运动员终于克服了她对公开演讲的恐惧。",
-  "defect n. 缺点，缺陷|The product was recalled due to a manufacturing defect.|柯林斯COBUILD高阶英汉双解词典|该产品因制造缺陷而被召回。",
-  "delicate a. 易碎的；娇弱的；精美的|Be careful with that vase; it is very delicate.|朗文当代高级英语辞典|小心那个花瓶，非常精致。",
-  "evolve v. 演变|The company has evolved from a small shop into a global brand.|历年四级真题 阅读|该公司已从一家小商店发展成为一个全球品牌。",
-  "evolution n. 演变，进化|Darwin's theory of evolution changed the way we understand life.|历年四级真题 阅读|达尔文的进化论改变了我们理解生命的方式。",
-  "frown v./n. 皱眉|She frowned when she saw the mess in the kitchen.|柯林斯COBUILD高阶英汉双解词典|看到厨房里乱七八糟的东西，她皱着眉头。",
-  "frustrate vt. 使沮丧|The lack of progress frustrated the research team.|牛津高阶英汉双解词典 (第9版)|缺乏进展使研究团队感到沮丧。",
-  "guarantee vt./n. 保证|We guarantee that you will be satisfied with our product.|历年四级真题 听力|我们保证您会对我们的产品感到满意。",
-  "guilty a. 内疚的；有罪的|The jury found him guilty of the crime.|朗文当代高级英语辞典|陪审团认定他有罪。",
-  "jealous a. 妒忌的|She felt jealous when her friend got the promotion.|柯林斯COBUILD高阶英汉双解词典|当她的朋友获得晋升时，她感到嫉妒。",
-  "jeans n. 牛仔裤|He always wears jeans and a T-shirt to work.|朗文当代高级英语辞典|他总是穿着牛仔裤和T恤去上班。",
-  "liquor n. 酒，烈性酒|The store is not allowed to sell liquor to anyone under 21.|牛津高阶英汉双解词典 (第9版)|商店不允许向21岁以下的任何人出售酒类。",
-  "liter/litre n. 升|She wrote a book about the liter/litre in ancient times.|柯林斯COBUILD高阶英汉双解词典|她写了一本关于古代公升/升的书。",
-  "modest a. 谦虚道|Despite his success, he remains modest about his achievements.|新概念英语 (第3册)|尽管他取得了成功，但他对自己的成就仍然保持谦虚。",
-  "molecule n. 分子|A water molecule consists of two hydrogen atoms and one oxygen atom.|历年四级真题 阅读|水分子由两个氢原子和一个氧原子组成。",
-  "orbit n. 轨道 v. （绕...）作轨道运行|The satellite was placed into orbit around the Earth.|柯林斯COBUILD高阶英汉双解词典|这颗卫星被送入环绕地球的轨道。",
-  "participate v. (in)参与，参加|All students are encouraged to participate in the discussion.|历年四级真题 听力|鼓励所有学生参加讨论。",
-  "particle n. 微粒|Dust particles were floating in the sunlight.|牛津高阶英汉双解词典 (第9版)|尘埃粒子在阳光下漂浮。",
-  "particularly ad. 特别，尤其|I am not particularly interested in sports.|朗文当代高级英语辞典|我对体育不是特别感兴趣。",
-  "respond vi. 回答，答复；反应|She didn't respond to my text message for hours.|历年四级真题 听力|她几个小时没有回复我的短信。",
-  "response n. 回答，答复；反应|I'm writing in response to your advertisement.|历年四级真题 写作|此次致函是为了回复您的广告。",
-  "sensible a. 明智的|It would be sensible to save some money for emergencies.|柯林斯COBUILD高阶英汉双解词典|为紧急情况节省一些钱是明智的。",
-  "sensitive a. 敏感到，灵敏的|Her skin is very sensitive to sunlight.|牛津高阶英汉双解词典 (第9版)|她的皮肤对阳光非常敏感。",
-  "tremble vi. 颤抖|His hands were trembling with fear before the interview.|朗文当代高级英语辞典|面试前，他的手因恐惧而颤抖。",
-  "tremendous a. 巨大的；精彩的|The project required a tremendous amount of effort and time.|历年四级真题 阅读|这个项目需要付出巨大的努力和时间。",
-  "trend n. 趋向，倾向|There is a growing trend towards online shopping.|历年四级真题 阅读|网上购物的趋势越来越明显。",
-  "trial n. 审讯；试验|The new drug is currently undergoing clinical trials.|柯林斯COBUILD高阶英汉双解词典|这种新药正在进行临床试验。",
-  "apparent a. 显然的，明白的|It soon became apparent that something was wrong.|历年四级真题 阅读|很快就发现有些不对劲。",
-  "appetite n. 胃口；欲望|I seem to have lost my appetite since I got sick.|朗文当代高级英语辞典|我好像生病后就没胃口了。",
-  "deposit n. 存款，定金 v.存放，储蓄|You need to pay a deposit when you rent the apartment.|历年四级真题 听力|出租公寓时，您需要支付押金。",
-  "deputy n. 副职，代表|The deputy manager will be in charge while the boss is away.|柯林斯COBUILD高阶英汉双解词典|副经理在老板不在的时候负责。",
-  "derive vt. 取得，得到；(from)起源于|Many English words are derived from Latin.|牛津高阶英汉双解词典 (第9版)|英语很多词源出于拉丁文和希腊文。",
-  "descend v. 下来，下降|The plane began to descend towards the airport.|朗文当代高级英语辞典|飞机开始向机场方向下降。",
-  "missile n. 导弹|The country tested a new long-range missile.|柯林斯COBUILD高阶英汉双解词典|该国测试了一种新的远程导弹。",
-  "mission n. 使命；代表团|The astronauts completed their mission successfully.|历年四级真题 阅读|宇航员成功完成了他们的任务。",
-  "mist n. 薄雾|The mountains were hidden behind a thick mist.|牛津高阶英汉双解词典 (第9版)|群山隐藏在浓雾之中。",
-  "noticeable a. 显而易见到|There has been a noticeable improvement in his work recently.|柯林斯COBUILD高阶英汉双解词典|他的工作最近有了明显的改善。",
-  "notify vt. 通知，告知|Please notify us if you change your address.|朗文当代高级英语辞典|如果您更改了地址，请通知我们。",
-  "notion n. 概念；意图，想法|I had no notion of what he was talking about.|牛津高阶英汉双解词典 (第9版)|我不知道他在说什么。",
-  "resemble vt. 像，类似于|The young girl closely resembles her mother.|柯林斯COBUILD高阶英汉双解词典|这个小女孩很像她的母亲。",
-  "reveal vt. 揭露|The investigation revealed several serious problems.|历年四级真题 阅读|调查发现了几个严重的问题。",
-  "revenue n. 收入，岁入；税收|Tax revenue is the main source of income for the government.|历年四级真题 阅读|税收是政府的主要收入来源。",
-  "shelter n. 掩蔽处；住所|We took shelter from the rain under a large tree.|朗文当代高级英语辞典|我们在一棵大树下避雨。",
-  "shield n. 防护物，盾 vt. 保护，防护|The sunglasses shielded his eyes from the bright sun.|牛津高阶英汉双解词典 (第9版)|太阳镜遮住了他的眼睛，挡住了阳光。",
-  "vital a. 重要的；致命的，生命的|Regular exercise is vital for maintaining good health.|历年四级真题 阅读|定期锻炼对保持身体健康至关重要。",
-  "vitally ad. 极度，非常；致命地|It is vitally important that we find a solution quickly.|柯林斯COBUILD高阶英汉双解词典|我们必须迅速找到解决方案，这一点至关重要。",
-  "urban a. 城市的|Urban areas are becoming more crowded as populations grow.|历年四级真题 阅读|随着人口的增长，城市地区变得越来越拥挤。",
-  "urge vt. 鼓励，激励|I urge you to reconsider your decision.|牛津高阶英汉双解词典 (第9版)|我敦促您重新考虑您的决定。",
-  "urgent a. 急迫的，紧急得|There is an urgent need for blood donors.|朗文当代高级英语辞典|迫切需要献血者。",
-  "usage n. 使用，用法|The usage of mobile phones has increased dramatically.|历年四级真题 阅读|手机的使用量急剧增加。",
-  "violence n. 强力，暴力|The movie contains scenes of violence that may disturb children.|柯林斯COBUILD高阶英汉双解词典|这部电影包含可能打扰儿童的暴力场景。",
-  "violent a. 强暴的|He has a violent temper and gets angry very quickly.|牛津高阶英汉双解词典 (第9版)|他脾气暴躁，很快就生气了。",
-  "violet a. 紫色的|She wore a beautiful violet dress to the party.|朗文当代高级英语辞典|她穿着一件漂亮的紫色连衣裙去参加聚会。",
-  "weed n. 杂草，野草|The garden was full of weeds and needed attention.|柯林斯COBUILD高阶英汉双解词典|花园里到处都是杂草，需要注意。",
-  "welfare n. 福利|The government has introduced new welfare programs for the poor.|历年四级真题 阅读|政府为穷人推出了新的福利计划。",
-  "whatsoever ad. （用于否定句）任何|There is no evidence whatsoever to support his claim.|牛津高阶英汉双解词典 (第9版)|没有任何证据支持他的说法。",
-  "whereas conj. 然而，但是，尽管|He likes coffee, whereas she prefers tea.|历年四级真题 阅读|他喜欢喝咖啡，而她更喜欢喝茶。",
-  "essential a. 必不可少的；本质的|Water is essential for all forms of life.|历年四级真题 阅读|水对所有形式的生命都是必不可少的。",
-  "estimate n./vt. 估计，估量|It is estimated that over a million people attended the event.|历年四级真题 阅读|据估计，超过一百万人参加了此次活动。",
-  "evaluate vt. 评估，评价|We need to evaluate the costs and benefits of each option.|柯林斯COBUILD高阶英汉双解词典|我们需要评估每个选项的成本和收益。",
-  "exceed vt. 超过，越出|The final cost should not exceed $50,000.|牛津高阶英汉双解词典 (第9版)|最终费用不应超过$ 50,000。",
-  "exceedingly ad. 非常，极其|The test was exceedingly difficult and many students failed.|朗文当代高级英语辞典|考试非常困难，很多学生都失败了。",
-  "exclaim v. 呼喊，大声说|'What a beautiful view!' she exclaimed when she reached the top.|柯林斯COBUILD高阶英汉双解词典|“多么美丽的景色！”当她到达山顶时，她喊道。",
-  "exclude vt. 把...排斥在外，不包括|The price excludes tax and delivery charges.|牛津高阶英汉双解词典 (第9版)|价格不含税费和派送费。",
-  "exclusive a. 读有的，排他的|The interview was exclusive to this newspaper.|朗文当代高级英语辞典|这次采访是本报独家进行的。",
-  "excursion n. 远足|The school organized an excursion to the science museum.|柯林斯COBUILD高阶英汉双解词典|学校组织了一次科学博物馆之旅。",
-  "flash vi. 闪光，闪耀|Lightning flashed across the dark sky.|牛津高阶英汉双解词典 (第9版)|闪电掠过漆黑的天空。",
-  "flee vi. 逃走|Thousands of people fled the war zone.|历年四级真题 阅读|成千上万的人逃离战区。",
-  "flexible a. 易弯曲的|We need a more flexible approach to solve this problem.|柯林斯COBUILD高阶英汉双解词典|我们需要更灵活的方法来解决这个问题。",
-  "flock n. 羊群，（鸟兽等）一群；一伙人|A flock of birds flew over the lake at sunset.|朗文当代高级英语辞典|日落时分，一群鸟飞过湖面。",
-  "hardware n. 五金器具|You can buy all the hardware you need at this store.|牛津高阶英汉双解词典 (第9版)|您可以在这家商店购买所需的所有硬件。",
-  "harmony n. 和谐，融洽|The two communities live together in perfect harmony.|新概念英语 (第4册)|这两个社区完美和谐地生活在一起。",
-  "haste n. 急速，急忙|In his haste to leave, he forgot his keys on the table.|柯林斯COBUILD高阶英汉双解词典|他匆忙离开，把钥匙忘在桌子上了。",
-  "hatred n. 憎恶，憎恨|The war created deep hatred between the two sides.|朗文当代高级英语辞典|这场战争在双方之间造成了深深的仇恨。",
-  "incident n. 事件，事变|The police are investigating the incident that occurred last night.|历年四级真题 阅读|警方正在调查昨晚发生的事件。",
-  "index n. 索引，标志|You can look up the topic in the index at the back of the book.|牛津高阶英汉双解词典 (第9版)|您可以在本书后面的索引中查找主题。",
-  "infant n. 婴儿|The infant was sleeping peacefully in the crib.|柯林斯COBUILD高阶英汉双解词典|婴儿在婴儿床上安然入睡。",
-  "infect v. 传染|The virus can infect both humans and animals.|历年四级真题 阅读|这种病毒可以感染人类和动物。",
-  "inferior a. 劣等的，次的，下级的|The cheaper brand is inferior in quality to the original.|牛津高阶英汉双解词典 (第9版)|较便宜的品牌在质量上不如原来的。",
-  "infinite a. 无限的|The universe seems to be infinite in size.|新概念英语 (第4册)|宇宙似乎是无限的。",
-  "ingredient n. 组成部分|The main ingredient of this dish is fresh fish.|朗文当代高级英语辞典|这道菜的主要成分是新鲜的鱼。",
-  "inhabitant n. 居民|The original inhabitants of the island were forced to leave.|柯林斯COBUILD高阶英汉双解词典|岛上的原住民被迫离开。",
-  "jail n. 监狱|He spent three years in jail for robbery.|牛津高阶英汉双解词典 (第9版)|他因抢劫罪入狱三年。",
-  "jam n. 果酱；拥挤，堵塞|We got stuck in a traffic jam on the way to the airport.|历年四级真题 听力|我们在去机场的路上遇到了交通堵塞。",
-  "jewel n. 宝石|She wore a necklace decorated with precious jewels.|朗文当代高级英语辞典|她戴着一条饰有珍贵珠宝的项链。",
-  "joint a. 连接的；共同的|The two companies have formed a joint venture.|柯林斯COBUILD高阶英汉双解词典|两家公司已经组建了一家合资企业。",
-  "junior a. 年少的；资历较浅的|He is a junior doctor at the local hospital.|牛津高阶英汉双解词典 (第9版)|他是当地医院的初级医生。",
-  "laser n. 激光|The surgeon used a laser to perform the delicate operation.|历年四级真题 阅读|外科医生使用激光进行精细手术。",
-  "launch vt. 发动，发起|The company plans to launch its new product next month.|历年四级真题 阅读|该公司计划在下个月推出新产品。",
-  "luxury n. 奢侈；奢侈品|They enjoyed the luxury of a five-star hotel on their honeymoon.|朗文当代高级英语辞典|他们在度蜜月时享受了五星级酒店的奢华。",
-  "magnet n. 磁铁，磁体|The magnet attracted all the metal objects nearby.|牛津高阶英汉双解词典 (第9版)|磁铁吸引了附近所有的金属物体。",
-  "male a. 男性的，雄的|The male bird has brighter feathers than the female.|柯林斯COBUILD高阶英汉双解词典|雄鸟的羽毛比雌鸟明亮。",
-  "female a. 女性的，雌的|She is the first female president of the country.|历年四级真题 阅读|她是该国第一位女总统。",
-  "manual a. 用手的，手工做的 n. 手册|You should read the manual before using the machine.|朗文当代高级英语辞典|在使用机器之前，您应该阅读手册。",
-  "manufacture vt./n. 制造，加工|The company manufactures cars for export.|柯林斯COBUILD高阶英汉双解词典|该公司生产用于出口的汽车。",
-  "marine a. 海的；海产的|Marine life is threatened by pollution and overfishing.|历年四级真题 阅读|海洋生物受到污染和过度捕捞的威胁。",
-  "mutual a. 相互的|The agreement was reached through mutual understanding.|牛津高阶英汉双解词典 (第9版)|该协议是通过相互理解达成的。",
-  "naked a. 裸露的|The baby was naked after his bath.|朗文当代高级英语辞典|婴儿洗澡后赤身裸体。",
-  "negative a. 否定的，消极的|The drug was withdrawn because of its negative side effects.|历年四级真题 阅读|该药物因其负面副作用而被撤销。",
-  "neglect vt. 忽视，忽略|The building has been neglected for years and needs repair.|柯林斯COBUILD高阶英汉双解词典|这栋建筑多年来一直被忽视，需要维修。",
-  "origin n. 起源，出身|Scientists are still studying the origin of the universe.|历年四级真题 阅读|科学家们仍在研究宇宙的起源。",
-  "oval a. 椭圆形的 n. 椭圆形|She has an oval face with large brown eyes.|朗文当代高级英语辞典|她有一张椭圆形的脸，棕色的大眼睛。",
-  "outset n. 开始，开端|You should have told me the truth at the outset.|牛津高阶英汉双解词典 (第9版)|你一开始就应该告诉我真相。",
-  "presumably ad. 大概，可能|The meeting is presumably going to last about two hours.|柯林斯COBUILD高阶英汉双解词典|会议大概会持续两个小时左右。",
-  "prevail vi. 流行，盛行|Justice will prevail in the end.|新概念英语 (第4册)|正义最终会占上风。",
-  "quit v. 停止|He quit his job to start his own business.|历年四级真题 听力|他辞去了工作，开始了自己的事业。",
-  "quotation n. 引文，引语|The essay began with a quotation from Shakespeare.|牛津高阶英汉双解词典 (第9版)|这篇文章一开始就引用了莎士比亚的一句话。",
-  "recreation n. 娱乐活动|The park provides excellent recreation facilities for children.|朗文当代高级英语辞典|公园为儿童提供了一流的娱乐设施。",
-  "recruit vt. 招募，吸收（新成员）|The army is trying to recruit more young soldiers.|柯林斯COBUILD高阶英汉双解词典|军队正试图招募更多的年轻士兵。",
-  "rival n. 竞争对手，敌手|The two companies have been rivals for many years.|历年四级真题 阅读|这两家公司多年来一直是竞争对手。",
-  "shuttle n. 梭子；航天飞机|A shuttle bus runs between the hotel and the airport.|朗文当代高级英语辞典|酒店和机场之间有穿梭巴士。",
-  "skim vt. 搬（去），掠过；浏览|I skimmed through the report before the meeting.|柯林斯COBUILD高阶英汉双解词典|我在会前浏览了报告。",
-  "sketch n. 草图；梗概|She drew a quick sketch of the old church.|牛津高阶英汉双解词典 (第9版)|她画了一幅老教堂的草图。",
-  "slender a. 苗条的，修长的|She was tall and slender, with long dark hair.|朗文当代高级英语辞典|她又高又瘦，长着黑色的长发。",
-  "theme n. 主题|The theme of this year's conference is innovation.|历年四级真题 阅读|今年会议的主题是创新。",
-  "textile n. 纺织品|The textile industry is one of the oldest in the world.|柯林斯COBUILD高阶英汉双解词典|纺织业是世界上最古老的产业之一。",
-  "tropical a. 热带的，炎热的|They spent their holiday on a tropical island.|牛津高阶英汉双解词典 (第9版)|他们在一个热带岛屿度过了他们的假期。",
-  "kneel vi. 跪|She knelt down to tie the child's shoelaces.|朗文当代高级英语辞典|她跪下来给孩子系鞋带。",
-  "label n. 标签|Make sure to read the label before taking the medicine.|柯林斯COBUILD高阶英汉双解词典|服药前请务必阅读标签。",
-  "merchant n. 商人|The merchant sold his goods at the local market.|牛津高阶英汉双解词典 (第9版)|商人在当地市场上出售他的商品。",
-  "mere a. 仅仅的，只不过的；纯粹的|She was a mere child when the war started.|朗文当代高级英语辞典|战争开始时，她还只是个孩子。",
-  "nuisance n. 令人讨厌的东西（或人）|The noise from the construction site is a real nuisance.|朗文当代高级英语辞典|工地的噪音真是烦人。",
-  "numerous a. 众多的，许多的|She has received numerous awards for her research.|柯林斯COBUILD高阶英汉双解词典|她的研究获得了无数奖项。",
-  "parade n. 游行 v. 列队行进|There was a big parade to celebrate the national holiday.|朗文当代高级英语辞典|有一场盛大的游行来庆祝国庆节。",
-  "pants [pl.] n. 长裤；内裤|He bought a new pair of pants for the interview.|牛津高阶英汉双解词典 (第9版)|他为面试买了一条新裤子。",
-  "partial a. 部分的|The project was only a partial success.|柯林斯COBUILD高阶英汉双解词典|那个研究课题只取得了部分成功。",
-  "passport n. 护照|You need a valid passport to travel abroad.|历年四级真题 听力|您需要持有效护照才能出国旅行。",
-  "prescribe vt. 开药，吩咐采用...疗法|The doctor prescribed some medicine for my cough.|朗文当代高级英语辞典|医生给我开了一些治咳嗽的药。",
-  "primitive a. 原始的，早期的|Primitive tools made of stone were found at the site.|柯林斯COBUILD高阶英汉双解词典|现场发现了用石头制成的原始工具。",
-  "ridge n. 脊，山脊，埂|The house was built on a ridge with a view of the valley.|牛津高阶英汉双解词典 (第9版)|这栋房子建在一个山脊上，可以欣赏到山谷的美景。",
-  "ridiculous a. 可笑的，荒漠的|It is ridiculous to think that money can buy happiness.|朗文当代高级英语辞典|认为金钱可以买到幸福是荒谬的。",
-  "rigid a. 严格的；僵硬的|The school has rigid rules about uniform.|柯林斯COBUILD高阶英汉双解词典|学校对制服有严格的规定。",
-  "withstand vt. 经受，承受|The bridge is designed to withstand strong earthquakes.|历年四级真题 阅读|这座桥旨在抵御强烈地震。",
-  "witness n. 目击者；证据 vt. 注意到；证明|Several witnesses saw the accident and called the police.|牛津高阶英汉双解词典 (第9版)|几名目击者看到事故并报警。",
-  "withdraw v. 收回，撤销|He withdrew all his money from the bank.|朗文当代高级英语辞典|他从银行取出所有的钱。",
-  "slippery a. 滑的|The road was slippery after the rain.|柯林斯COBUILD高阶英汉双解词典|下雨后路很滑。",
-  "smash vt. 粉碎，打烂|The vase fell off the table and smashed into pieces.|牛津高阶英汉双解词典 (第9版)|花瓶从桌子上掉下来，摔成了碎片。",
-  "snap n./vt. 折断，拉断；快照|He snapped the pencil in two with his hands.|朗文当代高级英语辞典|他用手把铅笔劈成两半。",
-  "software n. 软件|You need to update the software to the latest version.|历年四级真题 阅读|您需要将软件更新到最新版本。",
-  "solar a. 太阳的|Solar energy is becoming increasingly popular worldwide.|历年四级真题 阅读|太阳能在全球范围内越来越受欢迎。",
-  "lunar a. 月的，月球的|The Chinese celebrate the Lunar New Year with family gatherings.|柯林斯COBUILD高阶英汉双解词典|中国人通过家庭聚会庆祝农历新年。",
-  "submerge vi. 潜入水中|The submarine slowly submerged beneath the surface.|牛津高阶英汉双解词典 (第9版)|潜艇慢慢淹没在水下。",
-  "submit vi. (to)屈服，听从|You must submit your application before the deadline.|历年四级真题 听力|您必须在截止日期前提交申请。",
-  "timber n. 木材，原木|The house is built from local timber.|朗文当代高级英语辞典|这栋房子是用当地木材建造的。",
-  "tissue n. 组织；薄纱，手巾纸|She used a tissue to wipe away her tears.|柯林斯COBUILD高阶英汉双解词典|她用纸巾擦去眼泪。",
-  "title n. 题目，标题|What is the title of the book you are reading?|牛津高阶英汉双解词典 (第9版)|您正在阅读的书的标题是什么？",
-  "tone n. 语气，音调|Please don't speak to me in that tone of voice.|朗文当代高级英语辞典|请不要用那种语气跟我说话。",
-  "drift vi. 漂，漂流|The boat drifted slowly towards the shore.|柯林斯COBUILD高阶英汉双解词典|船慢慢向岸边漂去。",
-  "drip n. 滴|Water was dripping from the tap all night.|牛津高阶英汉双解词典 (第9版)|水龙头整晚都在滴水。",
-  "durable a. 耐用的，持久的|This bag is made of durable material that will last for years.|历年四级真题 阅读|这款包由耐用材料制成，经久耐用。",
-  "duration n. 持续，持续期间|The course has a duration of three months.|柯林斯COBUILD高阶英汉双解词典|课程为期三个月。",
-  "dusk n. 黄昏，薄暮|The park closes at dusk every day.|朗文当代高级英语辞典|公园每天黄昏关闭。",
-  "leather n. 皮革|She bought a beautiful leather handbag.|牛津高阶英汉双解词典 (第9版)|她买了一个漂亮的皮手提包。",
-  "legislation n. 法律，法规；立法|New legislation has been introduced to protect the environment.|历年四级真题 阅读|引入了新的立法来保护环境。",
-  "leisure n. 闲暇；悠闲|What do you like to do in your leisure time?|历年四级真题 听力|您在业余时间喜欢做什么？",
-  "loose a. 松的，宽松的|This shirt is too loose; I need a smaller size.|朗文当代高级英语辞典|这件衬衫太宽松了；我需要更小的尺寸。",
-  "loosen v. 解开，放松|He loosened his tie after the long meeting.|柯林斯COBUILD高阶英汉双解词典|长时间的会议结束后，他松开了领带。",
-  "earnest a. 认真的，诚挚的|He made an earnest effort to improve his grades.|牛津高阶英汉双解词典 (第9版)|他竭尽全力提高成绩。",
-  "earthquake n. 地震|The earthquake measured 7.5 on the Richter scale.|历年四级真题 阅读|这次地震的震级为里氏7.5级。",
-  "echo n. 回音，回声|Her voice echoed through the empty hall.|朗文当代高级英语辞典|她的声音在空荡荡的大厅里回响。",
-  "elaborate a. 精心设计的，复杂的|The plan was very elaborate and took months to prepare.|柯林斯COBUILD高阶英汉双解词典|这个计划非常精细，花了几个月的时间来准备。",
-  "elastic n. 橡皮圈（带） a. 有弹性的|The waistband is made of elastic material.|牛津高阶英汉双解词典 (第9版)|腰带由弹性材料制成。",
-  "elbow n. 肘|He accidentally hit his elbow on the door frame.|朗文当代高级英语辞典|他不小心把胳膊肘撞到了门框上。",
-  "electron n. 电子|An electron is a tiny particle with a negative charge.|历年四级真题 阅读|电子是一种带负电荷的微小粒子。",
-  "volcano n. 火山|The volcano erupted after being dormant for centuries.|柯林斯COBUILD高阶英汉双解词典|火山在休眠了几个世纪后爆发。",
-  "volume n. 卷，册；体积，容量|Could you turn down the volume on the TV?|历年四级真题 听力|你能把电视的音量调小点吗？",
-  "fatigue n. 疲劳，劳累|She was suffering from extreme fatigue after the long journey.|牛津高阶英汉双解词典 (第9版)|长途跋涉后，她极度疲劳。",
-  "faulty a. 有错误的，有缺点的|The machine broke down because of a faulty part.|朗文当代高级英语辞典|机器因故障部件而发生故障。",
-  "favorable a. 称赞道；有利的，顺利的|The weather conditions were favorable for sailing.|柯林斯COBUILD高阶英汉双解词典|天气条件有利于航行。",
-  "favorite a. 特别受喜欢的 n. 喜爱的人或物|Pizza is my favorite food.|朗文当代高级英语辞典|披萨是我最喜欢的食物。",
-  "gallery n. 画廊|We visited an art gallery in the city center.|牛津高阶英汉双解词典 (第9版)|我们参观了市中心的一家艺术画廊。",
-  "gallon n. 加仑|A gallon is equal to about 3.78 liters.|柯林斯COBUILD高阶英汉双解词典|一加仑约等于3.78升。",
-  "gap n. 间隔，差距|There is a growing gap between the rich and the poor.|历年四级真题 阅读|贫富差距日益扩大。",
-  "garbage n. 垃圾，废物|Please take out the garbage before you leave.|朗文当代高级英语辞典|请在离开前清理垃圾。",
-  "gaze v. 凝视，注视|She gazed out of the window, lost in thought.|柯林斯COBUILD高阶英汉双解词典|她凝视着窗外，陷入沉思。",
-  "gear n. 齿轮，传动装置|You should change to a lower gear when going uphill.|牛津高阶英汉双解词典 (第9版)|上坡时，您应该换到较低的档位。",
-  "gene n. 基因|Genes determine many of our physical characteristics.|历年四级真题 阅读|基因决定了我们的许多身体特征。",
-  "lest conj. 唯恐，免得|She spoke quietly lest she should wake the baby.|新概念英语 (第3册)|她轻声说道，以免吵醒宝宝。",
-  "liable a. 可能的，大概的； (to)易于...的|The area is liable to flooding during the rainy season.|柯林斯COBUILD高阶英汉双解词典|该地区在雨季容易发生洪水。",
-  "liberty n. 自由|Everyone should have the liberty to express their opinions.|新概念英语 (第4册)|每个人都应该有表达自己意见的自由。",
-  "license n. 许可证，执照|You need a license to drive a car.|朗文当代高级英语辞典|您需要驾驶执照才能开车。",
-  "motivate vt. 激励，激发|A good teacher can motivate students to learn.|历年四级真题 阅读|一个好的老师可以激励学生学习。",
-  "motive n. 动机，目的|The police are trying to establish a motive for the crime.|柯林斯COBUILD高阶英汉双解词典|警方正试图确定犯罪的动机。",
-  "generate vt. 生成，产生（光、热、电等）|Wind turbines generate electricity for the local community.|历年四级真题 阅读|风轮机为当地社区发电。",
-  "genius n. 天才，天赋|Einstein was a mathematical genius.|新概念英语 (第4册)|爱因斯坦是个数学天才。",
-  "genuine a. 真的，真诚的|Is this a genuine Picasso painting?|牛津高阶英汉双解词典 (第9版)|这是一幅真正的毕加索画作吗？",
-  "gasoline n. 汽油|The price of gasoline has risen sharply this month.|历年四级真题 听力|本月汽油价格大幅上涨。",
-  "germ n. 微生物，细菌|Wash your hands to avoid spreading germs.|朗文当代高级英语辞典|请洗手，以免传播细菌。",
-  "gesture n. 姿势，手势|He made a gesture of impatience with his hand.|柯林斯COBUILD高阶英汉双解词典|他用手做了一个不耐烦的姿势。",
-  "giant a. 巨大的 n. 巨人，巨物|The company is a giant in the technology industry.|历年四级真题 阅读|该公司是科技行业的巨头。",
-  "glimpse n. 一瞥，一看|I caught a glimpse of her as she walked past the window.|牛津高阶英汉双解词典 (第9版)|当她走过窗户时，我瞥见了她。",
-  "glory n. 光荣，荣誉|The team returned home covered in glory after winning the cup.|朗文当代高级英语辞典|队伍在赢得奖杯后满怀荣耀地回到了家中。",
-  "glorious a. 光荣的，极好的|We had a glorious day at the seaside.|柯林斯COBUILD高阶英汉双解词典|我们在海边度过了美好的一天。",
-  "golf n. 高尔夫球运动|He plays golf every weekend at the local club.|牛津高阶英汉双解词典 (第9版)|他每个周末都在当地俱乐部打高尔夫球。",
-  "hydrogen n. 氢|Hydrogen is the lightest element in the universe.|历年四级真题 阅读|氢是宇宙中最轻的元素。",
-  "oxygen n. 氧|Plants produce oxygen through photosynthesis.|历年四级真题 阅读|植物通过光合作用产生氧气。",
-  "hostile a. 敌对的，敌意大|The two countries maintain hostile relations.|柯林斯COBUILD高阶英汉双解词典|两国保持着敌对关系。",
-  "household n. 家庭，户|The average household spends about 30% of its income on housing.|历年四级真题 阅读|普通家庭将其收入的约30 ％用于住房。",
-  "holy a. 神圣地，圣洁的|Jerusalem is a holy city for three major religions.|牛津高阶英汉双解词典 (第9版)|耶路撒冷是三大宗教的圣城。",
-  "hint n. 暗示，示意|She gave me a hint about what to expect at the interview.|朗文当代高级英语辞典|她给了我一个关于面试时会发生什么的提示。",
-  "hesitate v. 犹豫|Don't hesitate to ask if you have any questions.|历年四级真题 听力|如果您有任何疑问，请随时联系我们。",
-  "horizon n. 地平线；眼界，见识|We could see a ship on the horizon.|柯林斯COBUILD高阶英汉双解词典|我们能看见地平线上有一艘船。",
-  "horizontal a. 地平的，水平的|Draw a horizontal line across the middle of the page.|牛津高阶英汉双解词典 (第9版)|在页面中间画一条水平线。",
-  "horn n. 号角；警报器；角|The driver sounded his horn to warn the pedestrians.|朗文当代高级英语辞典|司机按喇叭警告行人。",
-  "hostility n. 敌意，敌对|There was open hostility between the two groups.|柯林斯COBUILD高阶英汉双解词典|两人之间存在着公开的敌意。",
-  "humble a. 谦逊的；地位低下的|He came from a humble background but became very successful.|历年四级真题 阅读|他来自卑微的背景，但变得非常成功。",
-  "humor n. 幽默，诙谐|She has a great sense of humor and always makes us laugh.|历年四级真题 听力|她很有幽默感，总是让我们发笑。",
-  "hunt v./n. 打猎；搜寻|Lions hunt in groups to catch their prey.|牛津高阶英汉双解词典 (第9版)|狮子们成群结队地捕猎猎物。",
-  "ideal a. 理想的；观念的|This house would be ideal for a large family.|朗文当代高级英语辞典|这栋房子非常适合大家庭入住。",
-  "identical a. 相同的，同一的|The two brothers look almost identical.|柯林斯COBUILD高阶英汉双解词典|两兄弟看上去几乎一模一样。",
-  "ignorance n. 无知，愚昧|His ignorance of basic facts was quite shocking.|牛津高阶英汉双解词典 (第9版)|他对基本事实的无知令人震惊。",
-  "illustrate vt. 阐明，说明|The diagram illustrates the structure of the human heart.|历年四级真题 阅读|该图说明了人类心脏的结构。",
-  "imitate vt. 模仿，仿效|Children often imitate the behavior of their parents.|朗文当代高级英语辞典|孩子们经常模仿父母的行为。",
-  "immense a. 巨大的|The project requires an immense amount of work.|柯林斯COBUILD高阶英汉双解词典|这个项目需要大量的工作。",
-  "impact n./v. 影响，冲击|Technology has had a huge impact on modern society.|历年四级真题 阅读|技术对现代社会产生了巨大的影响。",
-  "implement vt. 实施，执行|The government plans to implement the new policy next year.|历年四级真题 阅读|政府计划明年实施新政策。",
-  "implication n. 含义，暗示|What are the implications of this discovery for medical science?|牛津高阶英汉双解词典 (第9版)|这一发现对医学科学有何影响？",
-  "imply vt. 暗示，含意|Are you implying that I am lying?|朗文当代高级英语辞典|你是在暗示我在撒谎吗？",
-  "impression n. 印象，印记|My first impression of the city was very positive.|历年四级真题 听力|我对这座城市的第一印象非常积极。",
-  "incline v. 倾斜；倾向于|I incline to the view that we should wait before deciding.|柯林斯COBUILD高阶英汉双解词典|我倾向于这样的观点，即我们应该在决定之前等待。",
-  "incredible a. 难以置信的|It is incredible that he survived the accident.|朗文当代高级英语辞典|令人难以置信的是，他在事故中幸免于难。",
-  "independence n. 独立，自主|The country gained its independence in 1947.|历年四级真题 阅读|该国于1947年获得独立。",
-  "indicate vt. 指示，表明|The latest figures indicate a rise in unemployment.|历年四级真题 阅读|最新数据显示失业率上升。",
-  "indispensable a. 必不可少的|Good communication is indispensable for any successful team.|柯林斯COBUILD高阶英汉双解词典|良好的沟通对于任何成功的团队都是不可或缺的。",
-  "induce vt. 引起；引诱|The medicine may induce drowsiness, so do not drive.|牛津高阶英汉双解词典 (第9版)|药物可能会导致嗜睡，因此请勿开车。",
-  "influence n./v. 影响|Her parents had a great influence on her career choice.|历年四级真题 阅读|她的父母对她的职业选择有很大的影响。",
-  "inform vt. 通知|Please inform us of any changes to your schedule.|朗文当代高级英语辞典|如果您的日程安排有任何变动，请告知我们。",
-  "inherit vt. 继承|She inherited a large fortune from her grandfather.|柯林斯COBUILD高阶英汉双解词典|她从祖父那里继承了一大笔财产。",
-  "initial a. 最初的|My initial reaction was one of surprise.|牛津高阶英汉双解词典 (第9版)|我最初的反应是惊讶。",
-  "initiative n. 主动性，倡议|He took the initiative to organize the charity event.|朗文当代高级英语辞典|他主动组织了慈善活动。",
-  "innocent a. 无辜的，天真的|The court found him innocent of all charges.|历年四级真题 阅读|法院认定他对所有指控均无罪。",
-  "input n. 输入|We need your input on the new design.|柯林斯COBUILD高阶英汉双解词典|我们需要您对新设计的意见。",
-  "inquire v. 询问，打听|I called the station to inquire about the train schedule.|牛津高阶英汉双解词典 (第9版)|我打电话给车站询问火车时刻表。",
-  "insert vt. 插入|Insert the card into the machine and enter your PIN.|朗文当代高级英语辞典|将卡插入机器并输入您的PIN。",
-  "inspect vt. 检查，视察|The health inspector came to inspect the restaurant.|柯林斯COBUILD高阶英汉双解词典|卫生检查员来到餐厅视察。",
-  "inspire vt. 鼓舞，给...灵感|Her story inspired many young people to follow their dreams.|历年四级真题 阅读|她的故事激励了许多年轻人追随自己的梦想。",
-  "install vt. 安装|We need to install the new software on all computers.|朗文当代高级英语辞典|我们需要在所有计算机上安装新软件。",
-  "instance n. 例子，实例|In many instances, the problem can be solved with simple changes.|柯林斯COBUILD高阶英汉双解词典|在许多情况下，这个问题可以通过简单的改变来解决。",
-  "instinct n. 本能，直觉|Birds build nests by instinct, not by learning.|新概念英语 (第4册)|鸟类靠本能筑巢，而不是靠学习。",
-  "institute n. 学院，研究所|She works at a research institute in Beijing.|牛津高阶英汉双解词典 (第9版)|她在北京的一家研究机构工作。",
-  "institution n. 机构；制度|Marriage is a social institution that has existed for centuries.|历年四级真题 阅读|婚姻是一种已经存在了几个世纪的社会制度。",
-  "instrument n. 仪器，工具|The piano is a complex musical instrument.|朗文当代高级英语辞典|钢琴是一种复杂的乐器。",
-  "insult vt. 侮辱|He felt deeply insulted by her rude remarks.|柯林斯COBUILD高阶英汉双解词典|她的无礼言论深深地侮辱了他。",
-  "intellectual a. 智力的 n. 知识分子|The university is a center of intellectual activity.|历年四级真题 阅读|大学是智力活动的中心。",
-  "intelligence n. 智力；情报|Artificial intelligence is changing the world rapidly.|历年四级真题 阅读|人工智能正在迅速改变世界。",
-  "intense a. 强烈的，热烈的|The competition for the scholarship was intense.|柯林斯COBUILD高阶英汉双解词典|奖学金的竞争非常激烈。",
-  "interaction n. 相互作用|Social interaction is important for children's development.|牛津高阶英汉双解词典 (第9版)|社交互动对儿童的发展很重要。",
-  "intermediate a. 中间的，中级的|This course is designed for intermediate-level students.|朗文当代高级英语辞典|本课程专为中级学生设计。",
-  "interval n. 间隔，间距|There was a short interval between the two lectures.|柯林斯COBUILD高阶英汉双解词典|两次讲座间隔时间很短。",
-  "intimate a. 亲密的|They have been intimate friends since childhood.|牛津高阶英汉双解词典 (第9版)|他们从小就是亲密的朋友。",
-  "investigate v. 调查|The police are investigating the cause of the fire.|历年四级真题 阅读|警方正在调查起火原因。",
-  "investment n. 投资|Foreign investment has boosted the local economy.|历年四级真题 阅读|外国投资提振了当地经济。",
-  "invisible a. 看不见的|The gas is invisible but highly dangerous.|朗文当代高级英语辞典|气体是隐形的，但非常危险。",
-  "involve vt. 包含，牵涉|The job involves a lot of travel.|历年四级真题 听力|这项工作涉及大量的旅行。",
-  "isolated a. 隔离的，孤立的|The small village was isolated from the rest of the world.|柯林斯COBUILD高阶英汉双解词典|这个小村庄与世隔绝。",
-  "journal n. 杂志，期刊|She published her research in a medical journal.|牛津高阶英汉双解词典 (第9版)|她的研究发表在医学期刊上。",
-  "jury n. 陪审团|The jury took three hours to reach a verdict.|朗文当代高级英语辞典|陪审团花了三个小时才做出判决。",
-  "justify vt. 证明...正当|How can you justify spending so much money on a car?|柯林斯COBUILD高阶英汉双解词典|你怎么能证明花这么多钱买车是合理的？",
-  "keen a. 渴望的；敏锐的|She is keen to learn more about Chinese culture.|牛津高阶英汉双解词典 (第9版)|她渴望更多地了解中国文化。",
-  "kindergarten n. 幼儿园|Most children start kindergarten at the age of five.|朗文当代高级英语辞典|大多数孩子从五岁开始上幼儿园。",
-  "kitchen n. 厨房|She spends most of her time in the kitchen cooking.|柯林斯COBUILD高阶英汉双解词典|她大部分时间都在厨房做饭。",
-  "lag v. 落后|Some developing countries are lagging behind in technology.|历年四级真题 阅读|一些发展中国家在技术上落后。",
-  "landscape n. 风景，景色|The landscape of the Scottish Highlands is breathtaking.|牛津高阶英汉双解词典 (第9版)|苏格兰高地的风景令人叹为观止。",
-  "lane n. 小路，车道|The car turned into a narrow country lane.|朗文当代高级英语辞典|这辆车变成了一条狭窄的乡村小路。",
-  "latter a. 后者的|The latter part of the book is more interesting.|柯林斯COBUILD高阶英汉双解词典|这本书的后半部分更有趣。",
-  "laundry n. 洗衣店，洗衣房|Could you put the laundry in the washing machine?|朗文当代高级英语辞典|您可以把衣服放在洗衣机里吗？",
-  "layer n. 层|A thick layer of snow covered the ground.|牛津高阶英汉双解词典 (第9版)|一层厚厚的雪覆盖着地面。",
-  "layout n. 布局，安排|The layout of the building is very confusing.|柯林斯COBUILD高阶英汉双解词典|大楼的布局非常混乱。",
-  "leadership n. 领导能力|Good leadership is essential for any organization.|历年四级真题 阅读|良好的领导力对任何组织都至关重要。",
-  "leading a. 领先的，主要的|She is one of the leading experts in her field.|朗文当代高级英语辞典|她是该领域的领先专家之一。",
-  "league n. 联盟，社团|Their team is at the top of the league.|柯林斯COBUILD高阶英汉双解词典|他们的球队在联赛中名列前茅。",
-  "legislation n. 立法，法规|New legislation has been introduced to protect the environment.|历年四级真题 阅读|引入了新的立法来保护环境。",
-  "liberal a. 自由的，开明的|She is known for her liberal views on education.|牛津高阶英汉双解词典 (第9版)|她以对教育的开明观点而闻名。",
-  "limitation n. 限制，局限|We all have our limitations; no one is perfect.|新概念英语 (第4册)|我们都有自己的局限性；没有人是完美的。",
-  "link v./n. 连接，联系|There is a strong link between smoking and lung cancer.|历年四级真题 阅读|吸烟与肺癌之间有着密切的联系。",
-  "liquid n. 液体|Water is a liquid at room temperature.|牛津高阶英汉双解词典 (第9版)|水在室温下是液体。",
-  "literary a. 文学的|She won a prize for her literary work.|朗文当代高级英语辞典|她的文学作品获得了奖项。",
-  "literature n. 文学，文献|He is studying English literature at university.|历年四级真题 听力|他在大学学习英国文学。",
-  "loan n. 贷款，借出|The bank refused to give them a loan.|柯林斯COBUILD高阶英汉双解词典|银行拒绝给他们贷款。",
-  "locate vt. 位于，找到|The hotel is located in the center of the city.|朗文当代高级英语辞典|酒店位于市中心。",
-  "location n. 位置，场所|The location of the new school has not yet been decided.|牛津高阶英汉双解词典 (第9版)|新学校的地点尚未确定。",
-  "log n. 原木，日志|He kept a log of his travels around the world.|柯林斯COBUILD高阶英汉双解词典|他记录了环游世界的旅程。",
-  "logic n. 逻辑|There is no logic in his argument.|朗文当代高级英语辞典|他的论点没有逻辑。",
-  "logical a. 逻辑的|It is logical to assume that prices will rise.|牛津高阶英汉双解词典 (第9版)|假设价格会上涨是合乎逻辑的。",
-  "loyal a. 忠诚的|She has been a loyal friend for many years.|柯林斯COBUILD高阶英汉双解词典|她多年来一直是忠实的朋友。",
-  "lump n. 块，肿块|He felt a lump in his throat as he said goodbye.|朗文当代高级英语辞典|说再见时，他感到喉咙里有一个肿块。",
-  "lung n. 肺|Smoking can cause serious damage to the lungs.|历年四级真题 阅读|吸烟会对肺部造成严重损害。",
-  "machinery n. 机械，机器|The factory has installed new machinery to increase production.|柯林斯COBUILD高阶英汉双解词典|工厂安装了新机器来增加产量。",
-  "magic n. 魔法，魔力|The children were amazed by the magician's magic tricks.|牛津高阶英汉双解词典 (第9版)|魔法师的魔术让孩子们大吃一惊。",
-  "maintain vt. 维持，保养|It is important to maintain a healthy diet.|历年四级真题 阅读|保持健康的饮食非常重要。",
-  "management n. 管理|Effective time management is key to success.|历年四级真题 阅读|有效的时间管理是成功的关键。",
-  "mankind n. 人类|Space exploration is one of mankind's greatest achievements.|新概念英语 (第4册)|太空探索是人类最伟大的成就之一。",
-  "margin n. 边缘，利润|The company's profit margin has increased this year.|历年四级真题 阅读|该公司今年的利润率有所增加。",
-  "marvelous a. 极好的|We had a marvelous time at the beach last weekend.|柯林斯COBUILD高阶英汉双解词典|上周末，我们在海滩度过了美好的时光。",
-  "mask n. 面具，口罩|The doctor wore a mask during the operation.|朗文当代高级英语辞典|医生在手术过程中戴着口罩。",
-  "mate n. 伙伴，配偶|He is my best mate; we have known each other for years.|柯林斯COBUILD高阶英汉双解词典|他是我最好的伴侣；我们认识多年了。",
-  "mayor n. 市长|The mayor announced plans for a new public park.|牛津高阶英汉双解词典 (第9版)|市长宣布了新公园的计划。",
-  "means n. 方法，手段|Education is the best means of fighting poverty.|历年四级真题 阅读|教育是消除贫困的最佳手段。",
-  "mechanic n. 技工，机械师|The mechanic fixed the engine in just one hour.|朗文当代高级英语辞典|机械师只用了一个小时就修好了发动机。",
-  "mechanical a. 机械的|The mechanical parts of the clock need regular maintenance.|柯林斯COBUILD高阶英汉双解词典|时钟的机械部件需要定期维护。",
-  "mechanism n. 机制，机械装置|The mechanism of the lock is very simple.|牛津高阶英汉双解词典 (第9版)|锁的机制非常简单。",
-  "memorial a. 纪念的 n. 纪念碑|A memorial service was held for the victims of the disaster.|朗文当代高级英语辞典|为灾难受害者举行了追悼会。",
-  "mental a. 精神的，心理的|Mental health is just as important as physical health.|历年四级真题 阅读|心理健康与身体健康同样重要。",
-  "mention vt. 提到，说起|She mentioned that she might be late for the meeting.|历年四级真题 听力|她说她可能会迟到。",
-  "mercy n. 仁慈，宽恕|The prisoners begged for mercy.|柯林斯COBUILD高阶英汉双解词典|囚犯们乞求怜悯。",
-  "mess n. 混乱，脏乱|His room is always in a mess.|朗文当代高级英语辞典|他的房间总是一团糟。",
-  "military a. 军事的|He spent five years in the military.|牛津高阶英汉双解词典 (第9版)|他在军队服役了五年。",
-  "mill n. 磨坊，工厂|The old cotton mill has been turned into apartments.|柯林斯COBUILD高阶英汉双解词典|旧的棉纺厂已经变成了公寓。",
-  "mineral n. 矿物|This region is rich in mineral resources.|历年四级真题 阅读|该地区矿产资源丰富。",
-  "minister n. 部长，大臣|The prime minister will visit the city next week.|朗文当代高级英语辞典|总理将于下周访问该市。",
-  "ministry n. （政府的）部|She works for the Ministry of Education.|牛津高阶英汉双解词典 (第9版)|她在教育部工作。",
-  "minor a. 较小的，次要的|He had a minor accident on his way to work.|柯林斯COBUILD高阶英汉双解词典|他在上班的路上发生了一起小事故。",
-  "minority n. 少数，少数民族|Only a small minority of students chose to study abroad.|历年四级真题 阅读|只有一小部分学生选择出国留学。",
-  "miracle n. 奇迹|It is a miracle that no one was hurt in the crash.|朗文当代高级英语辞典|在撞车事故中没有人受伤，这是一个奇迹。",
-  "miserable a. 痛苦的，悲惨的|The weather was miserable; it rained the whole day.|柯林斯COBUILD高阶英汉双解词典|天气很糟糕，下了一整天的雨。",
-  "mislead vt. 误导|The advertisement was designed to mislead consumers.|历年四级真题 阅读|该广告旨在误导消费者。",
-  "missile n. 导弹|The country tested a new long-range missile.|柯林斯COBUILD高阶英汉双解词典|该国测试了一种新的远程导弹。",
-  "mission n. 使命，任务|The astronauts completed their mission successfully.|历年四级真题 阅读|宇航员成功完成了他们的任务。",
-  "mode n. 模式，方式|The phone has a silent mode for meetings.|牛津高阶英汉双解词典 (第9版)|手机的会议模式为静音。",
-  "moderate a. 适度的，温和的|Moderate exercise is good for your health.|朗文当代高级英语辞典|适度运动对您的健康有益。",
-  "monitor n. 显示器，监视器 v. 监控|The patient's heart rate is being monitored closely.|柯林斯COBUILD高阶英汉双解词典|正在密切监测患者的心率。",
-  "monument n. 纪念碑|The monument was built to honor the war heroes.|牛津高阶英汉双解词典 (第9版)|这座纪念碑是为了纪念战争英雄而建造的。",
-  "morality n. 道德|The book questions traditional morality.|历年四级真题 阅读|这本书对传统道德提出了质疑。",
-  "moreover ad. 而且，此外|The price is reasonable; moreover, the quality is excellent.|柯林斯COBUILD高阶英汉双解词典|价格合理，而且质量优良。",
-  "mount vt. 登上，安装|He mounted his horse and rode away.|朗文当代高级英语辞典|他骑上马走了。",
-  "multiply v. 乘，增加|Rabbits multiply very quickly.|牛津高阶英汉双解词典 (第9版)|兔子繁殖得非常快。",
-  "muscle n. 肌肉|He has been working out and has developed strong muscles.|朗文当代高级英语辞典|他一直在锻炼，并发展出强壮的肌肉。",
-  "mysterious a. 神秘的|A mysterious woman in black appeared at the door.|柯林斯COBUILD高阶英汉双解词典|一个神秘的黑衣女子出现在门口。",
-  "mystery n. 神秘|The cause of the fire remains a mystery.|牛津高阶英汉双解词典 (第9版)|起火原因仍然是个谜。",
-  "narrow a. 狭窄的|The road becomes very narrow after the bridge.|朗文当代高级英语辞典|桥后道路变得非常狭窄。",
-  "nationality n. 国籍|People of all nationalities are welcome to apply.|柯林斯COBUILD高阶英汉双解词典|欢迎各国公民申请。",
-  "naturally ad. 自然地|Plants grow naturally in this warm climate.|牛津高阶英汉双解词典 (第9版)|植物在这种温暖的气候中自然生长。",
-  "navy n. 海军|He joined the navy when he was eighteen.|朗文当代高级英语辞典|他十八岁时加入了海军。",
-  "nearby a. 附近的|We walked to a nearby restaurant for lunch.|历年四级真题 听力|我们步行到附近的餐厅吃午饭。",
-  "necessity n. 必要性，必需品|Clean water is a basic necessity of life.|历年四级真题 阅读|干净的水是生活的基本必需品。",
-  "negotiate v. 谈判，协商|The two sides are negotiating a peace agreement.|柯林斯COBUILD高阶英汉双解词典|双方正在就和平协议进行谈判。",
-  "nerve n. 神经，勇气|It takes a lot of nerve to speak in front of a large audience.|牛津高阶英汉双解词典 (第9版)|在一大群观众面前说话需要很大的勇气。",
-  "nightmare n. 噩梦|I had a terrible nightmare last night.|朗文当代高级英语辞典|我昨晚上做了一个可怕的噩梦......",
-  "noble a. 高尚的，贵族的|He comes from a noble family with a long history.|柯林斯COBUILD高阶英汉双解词典|他来自一个有着悠久历史的贵族家庭。",
-  "noticeable a. 显而易见的|There has been a noticeable improvement in his work recently.|柯林斯COBUILD高阶英汉双解词典|他的工作最近有了明显的改善。",
-  "notion n. 概念，观念|I had no notion of what he was talking about.|牛津高阶英汉双解词典 (第9版)|我不知道他在说什么。",
-  "novel n. 小说 a. 新奇的|She has written three novels so far.|牛津高阶英汉双解词典 (第9版)|到目前为止，她已经写了三部小说。",
-  "numerous a. 许多的|She has received numerous awards for her research.|柯林斯COBUILD高阶英汉双解词典|她的研究获得了无数奖项。",
-  "nursery n. 托儿所|The baby is in the nursery with the other children.|朗文当代高级英语辞典|婴儿和其他孩子一起在托儿所。",
-  "objection n. 反对，异议|Does anyone have any objection to the plan?|柯林斯COBUILD高阶英汉双解词典|有人对该计划有异议吗？",
-  "objective n. 目标 a. 客观的|Our main objective is to reduce costs by 20%.|历年四级真题 阅读|我们的主要目标是降低20%的成本。",
-  "obligation n. 义务，责任|You have a legal obligation to pay your taxes.|牛津高阶英汉双解词典 (第9版)|您有法律义务缴纳税款。",
-  "observation n. 观察，监视|The patient is being kept under observation.|朗文当代高级英语辞典|患者正在接受观察。",
-  "observe vt. 观察，遵守|Scientists have observed changes in the climate over the years.|历年四级真题 阅读|多年来，科学家们观察到了气候的变化。",
-  "occupation n. 职业，占领|Please state your name and occupation on the form.|柯林斯COBUILD高阶英汉双解词典|请在表格上填写您的姓名和职业。",
-  "occupy vt. 占据，使忙碌|The children occupied themselves with games.|牛津高阶英汉双解词典 (第9版)|孩子们忙着玩游戏。",
-  "offense n. 犯罪，冒犯|His comments caused great offense to the audience.|朗文当代高级英语辞典|他的言论给观众带来了极大的冒犯。",
-  "offensive a. 冒犯的，进攻的|The advertisement was considered offensive to women.|柯林斯COBUILD高阶英汉双解词典|这则广告被认为是对女性的冒犯。",
-  "opponent n. 对手|He defeated his opponent in the final round of the competition.|朗文当代高级英语辞典|他在最后一轮比赛中击败了对手。",
-  "opportunity n. 机会|This is a wonderful opportunity to gain experience abroad.|历年四级真题 听力|这是在国外获得经验的绝佳机会。",
-  "oppose vt. 反对|Many local residents oppose the construction of the new airport.|历年四级真题 阅读|许多当地居民反对建造新机场。",
-  "optimistic a. 乐观的|She remains optimistic about the future despite the difficulties.|历年四级真题 阅读|尽管存在困难，她仍然对未来持乐观态度。",
-  "option n. 选择|You have the option of paying in cash or by credit card.|朗文当代高级英语辞典|您可以选择以现金或信用卡付款。",
-  "organic a. 有机的|Organic food is becoming more popular among consumers.|历年四级真题 阅读|有机食品在消费者中越来越受欢迎。",
-  "organization n. 组织，机构|She works for an international charity organization.|柯林斯COBUILD高阶英汉双解词典|她在一个国际慈善组织工作。",
-  "original a. 原始的，独创的|The original painting is in a museum in Paris.|牛津高阶英汉双解词典 (第9版)|原画在巴黎的一家博物馆里。",
-  "outcome n. 结果|We are waiting for the outcome of the negotiations.|朗文当代高级英语辞典|我们正在等待谈判的结果。",
-  "outline n. 大纲，轮廓|She gave me a brief outline of the plan.|柯林斯COBUILD高阶英汉双解词典|她给了我一个简短的计划大纲。",
-  "output n. 输出，产量|The factory's output has doubled in the past year.|历年四级真题 阅读|该工厂的产量在过去一年中翻了一番。",
-  "outstanding a. 杰出的|He received an award for his outstanding performance.|历年四级真题 阅读|他因其出色的表现而获得奖项。",
-  "overcome vt. 克服，战胜|She managed to overcome her fear of heights.|新概念英语 (第3册)|她设法克服了对高地的恐惧。",
-  "overlook vt. 俯瞰，忽视|Our room overlooked the beautiful garden.|牛津高阶英汉双解词典 (第9版)|我们的房间俯瞰着美丽的花园。",
-  "overseas ad./a. 海外|He has been working overseas for the past five years.|历年四级真题 听力|在过去的五年里，他一直在海外工作。",
-  "overtake vt. 超过，压倒|A truck overtook us on the highway.|朗文当代高级英语辞典|一辆卡车在高速公路上超越了我们。",
-  "owing a. 应付的，欠着的|The game was canceled owing to the bad weather.|柯林斯COBUILD高阶英汉双解词典|由于天气不好，比赛取消了。",
-  "ownership n. 所有权|The ownership of the land is disputed.|牛津高阶英汉双解词典 (第9版)|土地所有权有争议。",
-  "pace n. 步伐，速度|Technology is advancing at a rapid pace.|历年四级真题 阅读| "5. 技术正在突飞猛进地发展。",
-  "pack n. 包裹 v. 打包|She packed her bags and left for the airport.|朗文当代高级英语辞典|她收拾好行李，出发前往机场。",
-  "panel n. 面板，仪表盘|A panel of experts will judge the competition.|柯林斯COBUILD高阶英汉双解词典|专家小组将对比赛进行评判。",
-  "panic n. 恐慌|There was panic when the fire alarm went off.|牛津高阶英汉双解词典 (第9版)|火灾报警器响了，惊慌失措。",
-  "parallel a. 平行的|The road runs parallel to the river for several miles.|朗文当代高级英语辞典|这条路与河流平行数英里。",
-  "parcel n. 包裹|A parcel arrived for you this morning.|朗文当代高级英语辞典|今天早上有个包裹送给你。",
-  "parliament n. 议会，国会|The bill was passed by Parliament last week.|柯林斯COBUILD高阶英汉双解词典|该法案于上周在议会获得通过。",
-  "partial a. 部分的，偏袒的|The project was only a partial success.|柯林斯COBUILD高阶英汉双解词典|那个研究课题只取得了部分成功。",
-  "partner n. 伙伴，合伙人|She is my business partner in the new company.|牛津高阶英汉双解词典 (第9版)|她是我在新公司的商业伙伴。",
-  "passion n. 热情，激情|She has a passion for painting and spends hours in her studio.|新概念英语 (第3册)|她对绘画充满热情，并在她的工作室度过了几个小时。",
-  "patience n. 耐心|Teaching young children requires a lot of patience.|历年四级真题 阅读|教小孩子需要很大的耐心。",
-  "peculiar a. 独特的，特有的|There was a peculiar smell coming from the kitchen.|朗文当代高级英语辞典|厨房里有一股奇怪的气味。",
-  "penalty n. 处罚，罚款|The penalty for drunk driving is very severe.|柯林斯COBUILD高阶英汉双解词典|酒后驾车的处罚非常严厉。",
-  "perceive vt. 察觉，理解|He is often perceived as a difficult person to work with.|牛津高阶英汉双解词典 (第9版)|他经常被认为是一个难以共事的人。",
-  "permanent a. 永久的|She is looking for a permanent job.|朗文当代高级英语辞典|她正在寻找一份长期工作。",
-  "permit v. 允许 n. 许可证|Smoking is not permitted in this building.|历年四级真题 阅读|大楼内禁止吸烟。",
-  "persist vi. 坚持，持续|If the pain persists, you should see a doctor.|柯林斯COBUILD高阶英汉双解词典|如果一直痛你一定要去看医生。",
-  "personality n. 个性，人格|She has a warm and outgoing personality.|牛津高阶英汉双解词典 (第9版)|她性格热情外向。",
-  "perspective n. 视角，观点|The book offers a new perspective on the history of China.|历年四级真题 阅读|这本书为中国历史提供了新的视角。",
-  "pessimistic a. 悲观的|He is pessimistic about the future of the economy.|柯林斯COBUILD高阶英汉双解词典|他对经济的未来持悲观态度。",
-  "phase n. 阶段，时期|The project is now entering its final phase.|牛津高阶英汉双解词典 (第9版)|该项目现已进入最后阶段。",
-  "philosophy n. 哲学|Eastern philosophy has influenced many Western thinkers.|历年四级真题 阅读|东方哲学影响了许多西方思想家。",
-  "physical a. 身体的，物理的|Regular physical activity is important for good health.|朗文当代高级英语辞典|有规律的体育活动对身体健康很重要。",
-  "physician n. 内科医生|The physician examined the patient carefully.|柯林斯COBUILD高阶英汉双解词典|医生仔细检查了患者。",
-  "plague n. 瘟疫，灾祸|The plague killed millions of people in the Middle Ages.|牛津高阶英汉双解词典 (第9版)|在中世纪，瘟疫夺去了数百万人的生命。",
-  "platform n. 平台，站台|The train will depart from platform 3.|朗文当代高级英语辞典|火车将从3号站台出发。",
-  "plausible a. 似乎合理的|His explanation sounds plausible, but I'm not sure I believe it.|柯林斯COBUILD高阶英汉双解词典|他的解释听起来似乎有道理，但我不确定自己是否相信。",
-  "pledge n. 誓言，保证|The government has pledged to reduce carbon emissions.|历年四级真题 阅读|政府已承诺减少碳排放。",
-  "plot n. 情节，阴谋 v. 绘图|The plot of the novel is very exciting.|牛津高阶英汉双解词典 (第9版)|小说的情节非常令人兴奋。",
-  "plug n. 插头 v. 堵塞|He plugged the charger into the socket.|朗文当代高级英语辞典|他将充电器插入插座。",
-  "plunge v. 投入，陷入|The car plunged off the cliff into the sea.|柯林斯COBUILD高阶英汉双解词典|汽车从悬崖上坠入大海。",
-  "poetry n. 诗歌|She has been writing poetry since she was a teenager.|牛津高阶英汉双解词典 (第9版)|她从十几岁起就开始写诗。",
-  "poisonous a. 有毒的|Some mushrooms are highly poisonous.|朗文当代高级英语辞典|有些蘑菇毒性很大。",
-  "policy n. 政策，方针|The company has a strict policy against smoking.|历年四级真题 阅读|该公司有严格的禁烟政策。",
-  "polish vt. 擦亮，润色|He spent hours polishing his shoes for the interview.|柯林斯COBUILD高阶英汉双解词典|他花了几个小时为面试擦鞋。",
-  "politician n. 政治家|The politician made several promises during the campaign.|牛津高阶英汉双解词典 (第9版)|这位政客在竞选期间做出了几项承诺。",
-  "pollution n. 污染|Air pollution is a serious problem in many big cities.|历年四级真题 阅读|空气污染是许多大城市的严重问题。",
-  "portable a. 便携的|I need a portable computer for my business trips.|朗文当代高级英语辞典|我需要一台便携式电脑来出差。",
-  "portion n. 一部分|A large portion of the budget was spent on advertising.|历年四级真题 阅读|预算的很大一部分用于广告。",
-  "portrait n. 肖像|She painted a beautiful portrait of her grandmother.|朗文当代高级英语辞典|她画了一幅祖母的美丽肖像。",
-  "pose vt. 提出，造成|The high cost of housing poses a serious problem for young people.|历年四级真题 阅读|高昂的住房成本给年轻人带来了严重的问题。",
-  "positive a. 积极的，肯定的|She has a very positive attitude towards life.|柯林斯COBUILD高阶英汉双解词典|她对生活的态度非常积极。",
-  "possess vt. 拥有|He possesses a rare talent for music.|牛津高阶英汉双解词典 (第9版)|他拥有罕见的音乐天赋。",
-  "postpone vt. 推迟|The meeting has been postponed until next Monday.|历年四级真题 听力|会议已推迟到下周一。",
-  "potential a. 潜在的 n. 潜力|She has great potential as a singer.|朗文当代高级英语辞典|她作为歌手有着巨大的潜力。",
-  "poverty n. 贫穷|Millions of people around the world live in poverty.|历年四级真题 阅读|全世界有数百万人生活在贫困之中。",
-  "practical a. 实际的，实用的|We need a practical solution to this problem.|柯林斯COBUILD高阶英汉双解词典|我们需要一个切实可行的解决方案来解决这个问题。",
-  "precaution n. 预防措施|As a precaution, the building was evacuated immediately.|朗文当代高级英语辞典|作为预防措施，大楼立即疏散。",
-  "precise a. 精确的|Can you give me a more precise description of the man?|牛津高阶英汉双解词典 (第9版)|你能给我一个更准确的男人描述吗？",
-  "predict vt. 预测|It is difficult to predict what will happen in the future.|历年四级真题 阅读|很难预测未来会发生什么。",
-  "preference n. 偏爱|I have a preference for classical music over pop.|朗文当代高级英语辞典|与流行音乐相比，我更喜欢古典音乐。",
-  "pregnant a. 怀孕的|She is six months pregnant with her first child.|柯林斯COBUILD高阶英汉双解词典|她怀孕六个月，生下了她的第一个孩子。",
-  "prejudice n. 偏见|The judge was accused of racial prejudice.|历年四级真题 阅读|法官被指控有种族偏见。",
-  "preliminary a. 初步的|The preliminary results of the experiment are encouraging.|牛津高阶英汉双解词典 (第9版)|实验的初步结果令人鼓舞。",
-  "preparation n. 准备|She is making preparations for the trip.|朗文当代高级英语辞典|她正在为这次旅行做准备。",
-  "prescribe v. 开药方，规定|The doctor prescribed some medicine for my cough.|朗文当代高级英语辞典|医生给我开了一些治咳嗽的药。",
-  "presentation n. 演示，陈述|He gave an excellent presentation at the conference.|历年四级真题 听力|他在会上做了精彩的演讲。",
-  "preserve vt. 保存，保护|We must preserve these old buildings for future generations.|历年四级真题 阅读|我们必须为后代保护这些老建筑。",
-  "pressure n. 压力|Students are under a lot of pressure to get good grades.|历年四级真题 阅读|学生在获得好成绩方面承受着巨大的压力。",
-  "presumably ad. 大概|The meeting is presumably going to last about two hours.|柯林斯COBUILD高阶英汉双解词典|会议大概会持续两个小时左右。",
-  "prevail vi. 盛行，获胜|Justice will prevail in the end.|新概念英语 (第4册)|正义最终会占上风。",
-  "prevention n. 预防|Prevention is better than cure.|新概念英语 (第3册)|预防胜于治疗。",
-  "previous a. 以前的|She has two children from a previous marriage.|牛津高阶英汉双解词典 (第9版)|她和前夫有两个孩子。",
-  "primarily ad. 主要地|The book is primarily aimed at young children.|柯林斯COBUILD高阶英汉双解词典|这本书的对象是幼童。",
-  "primary a. 主要的，初级的|The primary cause of the accident was human error.|历年四级真题 阅读|事故的主要原因是人为错误。",
-  "prime a. 首要的，最好的|The prime minister will give a speech tonight.|朗文当代高级英语辞典|首相今晚将发表演讲。",
-  "principal a. 主要的 n. 校长|The principal reason for the delay was a lack of funding.|历年四级真题 阅读|拖延的主要原因是缺乏资金。",
-  "priority n. 优先权|Education should be a top priority for the government.|历年四级真题 阅读|教育应该是政府的首要任务。",
-  "procedure n. 程序，步骤|What is the procedure for applying for a visa?|牛津高阶英汉双解词典 (第9版)|申请签证的程序是什么？",
-  "proceed vi. 继续进行|After the interruption, the meeting proceeded as planned.|柯林斯COBUILD高阶英汉双解词典|会议中断后，会议按计划进行。",
-  "profession n. 职业|Teaching is a noble profession.|历年四级真题 阅读|教学是一项高尚的职业。",
-  "profound a. 深刻的|The experience had a profound effect on her life.|牛津高阶英汉双解词典 (第9版)|这段经历对她的生活产生了深远的影响。",
-  "prohibit vt. 禁止|Smoking is prohibited in all public places in this city.|历年四级真题 阅读|本市所有公共场所均禁止吸烟。",
-  "prominent a. 显著的，杰出的|She is a prominent figure in the world of fashion.|历年四级真题 阅读|她是时尚界的杰出人物。",
-  "prompt a. 迅速的 vt. 促使|His speech prompted a heated discussion among the audience.|柯林斯COBUILD高阶英汉双解词典|他的演讲引起了听众的热烈讨论。",
-  "proof n. 证据 a. 防...的|Do you have any proof that he committed the crime?|朗文当代高级英语辞典|你有任何证据证明他犯了罪吗？",
-  "property n. 财产，特性|The sign says 'Private Property — Keep Out'.|柯林斯COBUILD高阶英汉双解词典|标志上写着「私人财产—请勿进入」。",
-  "proportion n. 比例|A large proportion of the population lives in cities.|历年四级真题 阅读|大部分人口居住在城市。",
-  "proposal n. 提议，建议|The committee rejected his proposal for the new building.|牛津高阶英汉双解词典 (第9版)|委员会拒绝了他关于新大楼的建议。",
-  "propose v. 提议|I propose that we take a short break before continuing.|柯林斯COBUILD高阶英汉双解词典|我建议我们在继续之前先休息一下。",
-  "prospect n. 前景|The prospect of finding a new job excited her.|历年四级真题 阅读|找到新工作的前景让她很兴奋。",
-  "prosperity n. 繁荣|The country enjoyed a period of economic prosperity.|历年四级真题 阅读|该国经历了一段经济繁荣时期。",
-  "prosperous a. 繁荣的|China has become a prosperous nation in recent decades.|历年四级真题 阅读|近几十年来，中国已成为一个繁荣的国家。",
-  "protection n. 保护|Suncream provides protection against harmful UV rays.|朗文当代高级英语辞典|防晒霜提供对有害紫外线的保护。",
-  "protein n. 蛋白质|Meat, eggs, and beans are all good sources of protein.|历年四级真题 阅读|肉类、鸡蛋和豆类都是很好的蛋白质来源。",
-  "protest n./v. 抗议|Thousands of people took to the streets in protest.|柯林斯COBUILD高阶英汉双解词典|成千上万的人走上街头抗议。",
-  "provision n. 供应，条款|The government is responsible for the provision of public services.|历年四级真题 阅读|政府负责提供公共服务。",
-  "psychological a. 心理的|The accident caused her severe psychological problems.|牛津高阶英汉双解词典 (第9版)|那次事故给她造成了严重的心理问题。",
-  "publication n. 出版，出版物|The publication of the report was delayed by a month.|朗文当代高级英语辞典|该报告的发布推迟了一个月。",
-  "pump n. 泵 v. 抽水|The heart pumps blood around the body.|柯林斯COBUILD高阶英汉双解词典|心脏把血液输送到全身。",
-  "punctual a. 准时的|She is always very punctual for her appointments.|牛津高阶英汉双解词典 (第9版)|她约会时总是很准时的。",
-  "purchase vt. 购买|Tickets can be purchased online or at the theater.|历年四级真题 听力|门票可在线购买或在剧院购买。",
-  "pursue vt. 追求，追赶|She decided to pursue a career in medicine.|历年四级真题 阅读|她决定从事医学事业。",
-  "qualification n. 资格，条件|What qualifications do you have for this job?|朗文当代高级英语辞典|您对这份工作有什么资格要求？",
-  "queue n. 队伍 v. 排队|There was a long queue outside the cinema.|柯林斯COBUILD高阶英汉双解词典|电影院外排起了长队。",
-  "quit v. 放弃，离开|He quit his job to start his own business.|历年四级真题 听力|他辞去了工作，开始了自己的事业。",
-  "racial a. 种族的|Racial discrimination is illegal in most countries.|历年四级真题 阅读|种族歧视在大多数国家都是非法的。",
-  "radical a. 根本的，激进的|The proposal involves some radical changes to the system.|柯林斯COBUILD高阶英汉双解词典|该提案涉及对系统的一些根本性变革。",
-  "rage n. 愤怒|He flew into a rage when he heard the news.|牛津高阶英汉双解词典 (第9版)|听到这个消息，他勃然大怒。",
-  "raid n./v. 突袭|The police carried out a raid on the suspected drug house.|朗文当代高级英语辞典|警方对涉嫌吸毒的房屋进行了突击搜查。",
-  "range v. 范围，山脉|The store offers a wide range of products.|历年四级真题 听力|这家商店提供各种各样的产品。",
-  "rank n. 等级，军衔|She holds the rank of captain in the army.|柯林斯COBUILD高阶英汉双解词典|她拥有陆军上尉军衔。",
-  "rare a. 稀有的|This species of bird is extremely rare.|牛津高阶英汉双解词典 (第9版)|这一物种极为罕见。",
-  "rarely ad. 很少|She rarely goes out in the evening.|朗文当代高级英语辞典|她晚上很少外出。",
-  "rate n. 比率，速度|The unemployment rate has fallen to its lowest level in years.|历年四级真题 阅读|失业率已降至多年来的最低水平。",
-  "rational a. 理性的|Let's try to be rational about this situation.|柯林斯COBUILD高阶英汉双解词典|让我们试着对这种情况保持理性。",
-  "raw a. 生的，未加工的|Sushi is made with raw fish.|牛津高阶英汉双解词典 (第9版)|寿司是用生鱼做成的。",
-  "react vi. 反应|How did the audience react to the performance?|朗文当代高级英语辞典|观众对表演的反应如何？",
-  "readily ad. 乐意地，容易地|She readily agreed to help us with the project.|柯林斯COBUILD高阶英汉双解词典|她欣然同意帮助我们完成这个项目。",
-  "realistic a. 现实的|We need to be realistic about the chances of success.|历年四级真题 阅读|我们需要对成功的可能性持现实态度。",
-  "realm n. 王国，领域|In the realm of science fiction, anything is possible.|牛津高阶英汉双解词典 (第9版)|在科幻小说领域，一切皆有可能。",
-  "rear n. 后面 a. 后部的|Please exit the building from the rear door.|朗文当代高级英语辞典|请从后门离开大楼。",
-  "rebel n. 反叛者|As a teenager, he was always a rebel against authority.|柯林斯COBUILD高阶英汉双解词典|十几岁的时候，他一直是权威的反叛者。",
-  "recall vt. 召回，回忆|I don't recall seeing you at the meeting yesterday.|牛津高阶英汉双解词典 (第9版)|我不记得昨天在会议上见过你。",
-  "reception n. 接待，接收|The hotel reception is open 24 hours a day.|朗文当代高级英语辞典|酒店前台全天24小时开放。",
-  "recession n. 衰退|The country is slowly recovering from a deep recession.|历年四级真题 阅读|该国正在从深度衰退中缓慢复苏。",
-  "reckon vt. 认为，估计|I reckon we will arrive at the airport by 9 o'clock.|柯林斯COBUILD高阶英汉双解词典|我想我们会在9点前到达机场。",
-  "recognition n. 认可，识别|She received recognition for her contribution to science.|牛津高阶英汉双解词典 (第9版)|她对科学的贡献得到了认可。",
-  "recommend vt. 推荐|Can you recommend a good restaurant in this area?|历年四级真题 听力|您能推荐这个地区一家好餐厅吗？",
-  "recovery n. 恢复，痊愈|The patient made a full recovery after the surgery.|朗文当代高级英语辞典|患者术后完全康复。",
-  "reduction n. 减少|There has been a significant reduction in crime this year.|历年四级真题 阅读|今年犯罪率大幅下降。",
-  "reference n. 参考，提及|Please include two references with your application.|柯林斯COBUILD高阶英汉双解词典|请在您的申请中附上两份参考文献。",
-  "reflect v. 反映，反射|The mirror reflected her image perfectly.|牛津高阶英汉双解词典 (第9版)|镜子完美地反映了她的形象。",
-  "reform n./v. 改革|The education system is in need of reform.|历年四级真题 阅读|教育体系需要改革。",
-  "regarding prep. 关于|I have a question regarding the payment schedule.|朗文当代高级英语辞典|我对付款时间表有疑问。",
-  "register n./v. 登记|All visitors must register at the front desk.|历年四级真题 听力|所有访客都必须在前台登记。",
-  "regulate vt. 调节，管理|The government needs to regulate the banking industry more strictly.|历年四级真题 阅读|政府需要更加严格地监管银行业。",
-  "reinforce vt. 加强|The experience reinforced my belief in the importance of education.|历年四级真题 阅读|这次经历强化了我对教育重要性的信念。",
-  "reject vt. 拒绝|His application was rejected because he lacked experience.|牛津高阶英汉双解词典 (第9版)|他的申请被驳回，因为他缺乏经验。",
-  "relate vi. 相关，涉及|This story relates to events that happened in my childhood.|柯林斯COBUILD高阶英汉双解词典|这个故事与我童年时代发生的事情有关。",
-  "release vt. 释放，发布|The prisoner was released after serving ten years.|柯林斯COBUILD高阶英汉双解词典|这名囚犯服刑十年后获释。",
-  "relevant a. 相关的|Please provide only information that is relevant to the case.|历年四级真题 阅读|请仅提供与个案相关的信息。",
-  "relief n. 缓解，救济|It was a great relief to hear that everyone was safe.|历年四级真题 阅读|听到每个人都平安无事，我感到非常欣慰。",
-  "religion n. 宗教|Everyone should have the freedom to practice their own religion.|历年四级真题 阅读|每个人都应该有信奉自己宗教的自由。",
-  "reluctant a. 不情愿的|He was reluctant to leave the party so early.|柯林斯COBUILD高阶英汉双解词典|他不愿意这么早就离开派对。",
-  "rely vi. 依赖|You can rely on her to keep the secret.|牛津高阶英汉双解词典 (第9版)|你可以依靠她来保守秘密。",
-  "remark v. 评论 n. 话语|She made a rude remark about his clothes.|牛津高阶英汉双解词典 (第9版)|她对他的衣服说了一句粗鲁的话。",
-  "remedy n. 补救办法|There is no simple remedy for unemployment.|牛津高阶英汉双解词典 (第9版)|失业问题没有简单的解决办法。",
-  "remote a. 遥远的|They live in a remote village in the mountains.|历年四级真题 阅读|他们住在山上的一个偏远村庄。",
-  "renew vt. 更新，续期|You need to renew your passport before it expires.|朗文当代高级英语辞典|您需要在护照过期前续签护照。",
-  "represent vt. 代表，表示|The red line on the graph represents the increase in sales.|历年四级真题 阅读|图上的红线代表销售额的增长。",
-  "reputation n. 名誉|The restaurant has a reputation for excellent service.|柯林斯COBUILD高阶英汉双解词典|这家餐厅以出色的服务而闻名。",
-  "requirement n. 要求|A degree is a basic requirement for this job.|柯林斯COBUILD高阶英汉双解词典|学位是这项工作的基本要求。",
-  "resemble vt. 类似|The young girl closely resembles her mother.|柯林斯COBUILD高阶英汉双解词典|这个小女孩很像她的母亲。",
-  "reservation n. 预订，保留|I have a reservation for a table at 7 p.m.|历年四级真题 听力|我预订了晚上7点的餐桌",
-  "reserve vt. 保留，预订|I would like to reserve a room for two nights.|朗文当代高级英语辞典|我想预订两晚的房间。",
-  "resign vi. 辞职|He resigned from his position as CEO last month.|牛津高阶英汉双解词典 (第9版)|他上个月辞去了首席执行官一职。",
-  "resist v. 抵抗|I couldn't resist the temptation to eat the cake.|柯林斯COBUILD高阶英汉双解词典|我忍不住想吃蛋糕。",
-  "resistant a. 抵抗的|This type of plant is resistant to cold weather.|柯林斯COBUILD高阶英汉双解词典|这种植物能抵御寒冷的天气。",
-  "resolution n. 决心，决议|The UN passed a resolution calling for a ceasefire.|历年四级真题 阅读|联合国通过了一项决议，呼吁停火。",
-  "resolve vt. 解决|We must find a way to resolve these problems before it's too late.|历年四级真题 阅读|我们必须在为时已晚之前找到解决这些问题的方法。",
-  "resort vi. 求助 n. 度假胜地|The island is a popular tourist resort.|朗文当代高级英语辞典|该岛是一个受欢迎的旅游度假胜地。",
-  "resource n. 资源|The country is rich in natural resources.|历年四级真题 阅读|该国自然资源匮乏。",
-  "respond vi. 回应|She didn't respond to my text message for hours.|历年四级真题 听力|她几个小时没有回复我的短信。",
-  "responsible a. 负责的|Who is responsible for organizing the event?|柯林斯COBUILD高阶英汉双解词典|谁负责组织活动？",
-  "restore vt. 恢复，修复|The old building has been restored to its original condition.|牛津高阶英汉双解词典 (第9版)|旧建筑已恢复原状。",
-  "restrain vt. 抑制，阻止|She could barely restrain her anger when she heard the news.|历年四级真题 阅读|听到这个消息，她几乎无法抑制自己的愤怒。",
-  "restriction n. 限制|There are strict restrictions on the use of mobile phones in the hospital.|朗文当代高级英语辞典|医院对手机的使用有严格的限制。",
-  "retail n. 零售|The retail price of the product is $49.99.|朗文当代高级英语辞典|该产品的零售价为$ 49.99。",
-  "retain vt. 保持|It is difficult to retain good employees in a competitive market.|历年四级真题 阅读|在竞争激烈的市场中很难留住优秀的员工。",
-  "retire vi. 退休|He plans to retire at the age of sixty.|历年四级真题 听力|他计划在60岁退休。",
-  "retreat vi. 撤退|The army was forced to retreat after heavy losses.|柯林斯COBUILD高阶英汉双解词典|部队因伤亡惨重被迫撤退。",
-  "reveal vt. 揭示|The investigation revealed several serious problems.|历年四级真题 阅读|调查发现了几个严重的问题。",
-  "revenue n. 收入|Tax revenue is the main source of income for the government.|历年四级真题 阅读|税收是政府的主要收入来源。",
-  "reverse vt. 颠倒 a. 相反的|The court reversed its earlier decision.|牛津高阶英汉双解词典 (第9版)|法院推翻了先前的裁决。",
-  "revise vt. 修订，复习|I need to revise my essay before handing it in.|朗文当代高级英语辞典|我需要在递交之前修改我的论文。",
-  "revolution n. 革命|The internet has caused a revolution in communication.|历年四级真题 阅读|互联网引发了一场通信革命。",
-  "reward n. 奖励|The police are offering a reward for information about the crime.|柯林斯COBUILD高阶英汉双解词典|警方正在为有关犯罪的信息提供奖励。",
-  "rhythm n. 节奏|She moved to the rhythm of the music.|牛津高阶英汉双解词典 (第9版)|她跟上了音乐的节奏。",
-  "rival n. 对手|The two companies have been rivals for many years.|历年四级真题 阅读|这两家公司多年来一直是竞争对手。",
-  "robot n. 机器人|The factory uses robots to assemble the cars.|朗文当代高级英语辞典|工厂使用机器人组装汽车。",
-  "rocket n. 火箭|The rocket was launched into space successfully.|柯林斯COBUILD高阶英汉双解词典|火箭成功发射进入太空。",
-  "rod n. 杆，棒|He used a fishing rod to catch the fish.|朗文当代高级英语辞典|他用钓鱼竿钓鱼。",
-  "role n. 角色，作用|Technology plays an important role in modern education.|历年四级真题 阅读|技术在现代教育中发挥着重要作用。",
-  "roll v. 滚动 n. 名单|The ball rolled down the hill.|牛津高阶英汉双解词典 (第9版)|球滚下了山。",
-  "romantic a. 浪漫的|They had a romantic dinner by candlelight.|朗文当代高级英语辞典|他们在烛光下吃了一顿浪漫的晚餐。",
-  "rotten a. 腐烂的|The apples had gone rotten after sitting in the sun.|柯林斯COBUILD高阶英汉双解词典|坐在阳光下，苹果已经腐烂了。",
-  "rough a. 粗糙的，粗略的|The sea was rough and the boat rocked violently.|牛津高阶英汉双解词典 (第9版)|海面波涛汹涌，船猛烈摇晃。",
-  "routine n. 常规，例行公事|Exercise should be part of your daily routine.|历年四级真题 阅读|应作为你日常工作的一部分",
-  "royal a. 皇家的|The royal family attended the opening ceremony.|朗文当代高级英语辞典|王室成员出席了开幕式。",
-  "ruin n./v. 毁灭|The earthquake ruined thousands of homes.|柯林斯COBUILD高阶英汉双解词典|地震摧毁了成千上万的房屋。",
-  "rural a. 农村的|Life in rural areas is generally quieter than in cities.|历年四级真题 阅读|农村地区的生活通常比城市更安静。",
-  "sacrifice n./v. 牺牲|Parents often make sacrifices for their children.|新概念英语 (第3册)|父母经常为孩子做出牺牲。",
-  "sake n. 缘故|For the sake of your health, you should stop smoking.|历年四级真题 阅读|为了您的健康，您应该戒烟。",
-  "salary n. 工资|She earns a good salary as a software engineer.|朗文当代高级英语辞典|她作为软件工程师的薪水很高。",
-  "sample n. 样本|They gave me a free sample of the new shampoo.|柯林斯COBUILD高阶英汉双解词典|他们给了我一个免费的新洗发水样品。",
-  "sanction n. 制裁，批准|The UN imposed economic sanctions on the country.|历年四级真题 阅读|联合国对该国实施了经济制裁。",
-  "satellite n. 卫星|The satellite was launched into space last week.|柯林斯COBUILD高阶英汉双解词典|这颗卫星上周发射到太空。",
-  "satisfactory a. 令人满意的|The results of the experiment were satisfactory.|牛津高阶英汉双解词典 (第9版)|实验结果令人满意。",
-  "scale n. 规模，比例|The company plans to expand its operations on a large scale.|历年四级真题 阅读|该公司计划大规模扩展业务。",
-  "scan vt. 扫描，浏览|I quickly scanned the newspaper for interesting articles.|柯林斯COBUILD高阶英汉双解词典|我迅速浏览了报纸，寻找有趣的文章。",
-  "scarcely ad. 几乎不，勉强|I had scarcely finished my homework when the phone rang.|新概念英语 (第3册)|我刚做完作业，电话就响了。",
-  "scatter vt. 分散，散开|The wind scattered the leaves across the garden.|朗文当代高级英语辞典|风把花园里的树叶吹散了。",
-  "schedule n. 时间表，日程|The train is running behind schedule today.|历年四级真题 听力|今天的火车晚点了。",
-  "scheme n. 方案，计划|The government has introduced a new scheme to help small businesses.|柯林斯COBUILD高阶英汉双解词典|政府推出了一项帮助小企业的新计划。",
-  "scholar n. 学者|He is a famous scholar in the field of history.|牛津高阶英汉双解词典 (第9版)|他是历史领域的著名学者。",
-  "scope n. 范围，机会|The scope of the project is much larger than we thought.|历年四级真题 阅读|这个项目的范围比我们想象的要大得多。",
-  "secondary a. 次要的，中等的|In secondary school, students study a wide range of subjects.|朗文当代高级英语辞典|在中学，学生学习各种各样的科目。",
-  "section n. 部分，部门|The sports section of the newspaper is very popular.|柯林斯COBUILD高阶英汉双解词典|报纸的体育版非常受欢迎。",
-  "sector n. 部门，领域|The service sector is growing faster than manufacturing.|历年四级真题 阅读|服务业的增长速度快于制造业。",
-  "secure a. 安全的 vt. 获得|Make sure all the windows are secure before you leave.|牛津高阶英汉双解词典 (第9版)|离开前，请确保所有窗户都安全无虞。",
-  "segment n. 部分，片段|Each segment of the orange was carefully separated.|牛津高阶英汉双解词典 (第9版)|橙子的每个部分都被小心翼翼地分开。",
-  "select vt. 选择|Please select the items you wish to purchase.|朗文当代高级英语辞典|请选择您想要购买的物品。",
-  "senior a. 高级的，年长的|She is a senior manager with over 20 years of experience.|柯林斯COBUILD高阶英汉双解词典|她是一位拥有20多年经验的高级经理。",
-  "sensible a. 明智的|It would be sensible to save some money for emergencies.|柯林斯COBUILD高阶英汉双解词典|为紧急情况节省一些钱是明智的。",
-  "sequence n. 顺序，连续|The events happened in a strange sequence.|柯林斯COBUILD高阶英汉双解词典|事件发生的顺序很奇怪。",
-  "session n. 会议，一段时间|The training session will last about two hours.|历年四级真题 听力|培训课程将持续约两个小时。",
-  "settlement n. 解决，定居点|The two sides finally reached a settlement after weeks of talks.|牛津高阶英汉双解词典 (第9版)|经过数周的谈判，双方终于达成了和解。",
-  "severe a. 严重的，严厉的|The region suffered severe drought last summer.|历年四级真题 阅读|去年夏天，该地区遭受了严重干旱。",
-  "shelter n. 庇护所|We took shelter from the rain under a large tree.|朗文当代高级英语辞典|我们在一棵大树下避雨。",
-  "shield n. 盾牌 vt. 保护|The sunglasses shielded his eyes from the bright sun.|牛津高阶英汉双解词典 (第9版)|太阳镜遮住了他的眼睛，挡住了阳光。",
-  "shortage n. 短缺|There is a severe water shortage in the region.|历年四级真题 阅读|该地区严重缺水。",
-  "signal n. 信号|The driver didn't see the traffic signal and drove through the red light.|朗文当代高级英语辞典|司机没有看到交通信号灯，开车穿过红灯。",
-  "significance n. 重要性|This discovery is of great significance to medical research.|历年四级真题 阅读|这一发现对医学研究具有重要意义。",
-  "significant a. 重要的|There has been a significant increase in sales this quarter.|历年四级真题 阅读|本季度销售额大幅增长。",
-  "simplify vt. 简化|The instructions have been simplified for children to understand.|牛津高阶英汉双解词典 (第9版)|说明已简化，便于儿童理解。",
-  "sincere a. 真诚的|Please accept my sincere apologies for the mistake.|历年四级真题 写作|请接受我对这个错误的诚挚道歉。",
-  "sketch n. 素描，梗概|She drew a quick sketch of the old church.|牛津高阶英汉双解词典 (第9版)|她画了一幅老教堂的草图。",
-  "slight a. 轻微的|There is a slight chance of rain this afternoon.|柯林斯COBUILD高阶英汉双解词典|今天下午可能有小雨。",
-  "smash vt. 粉碎|The vase fell off the table and smashed into pieces.|牛津高阶英汉双解词典 (第9版)|花瓶从桌子上掉下来，摔成了碎片。",
-  "snap v. 折断，快照|He snapped the pencil in two with his hands.|朗文当代高级英语辞典|他用手把铅笔劈成两半。",
-  "soak v. 浸泡|Leave the beans to soak in water overnight.|牛津高阶英汉双解词典 (第9版)|将豆子浸泡在水中过夜。",
-  "social a. 社会的|She is very active on social media.|朗文当代高级英语辞典|她在社交媒体上非常活跃。",
-  "solar a. 太阳的|Solar energy is becoming increasingly popular worldwide.|历年四级真题 阅读|太阳能在全球范围内越来越受欢迎。",
-  "solemn a. 庄严的|There was a solemn atmosphere at the funeral.|柯林斯COBUILD高阶英汉双解词典|葬礼上有一种庄严的气氛。",
-  "somewhat ad. 有点|I feel somewhat tired after the long flight.|牛津高阶英汉双解词典 (第9版)|长途飞行后我有点累了。",
-  "sophisticated a. 复杂的，老练的|The new software is highly sophisticated and easy to use.|历年四级真题 阅读|新软件非常复杂，易于使用。",
-  "sore a. 疼痛的|My throat is sore; I think I'm getting a cold.|朗文当代高级英语辞典|我的喉咙疼，我想我感冒了。",
-  "source n. 来源|Renewable energy sources include solar and wind power.|历年四级真题 阅读|可再生能源包括太阳能和风能。",
-  "span n. 跨度，一段时间|Over a span of ten years, the city has changed completely.|柯林斯COBUILD高阶英汉双解词典|在十年的时间里，这座城市已经完全改变了。",
-  "spark n. 火花|The incident sparked a major political crisis.|牛津高阶英汉双解词典 (第9版)|这一事件引发了一场重大的政治危机。",
-  "species n. 物种|Many species of animals are at risk of extinction.|历年四级真题 阅读|许多动物物种濒临灭绝。",
-  "specific a. 具体的，特定的|Can you be more specific about what you need?|朗文当代高级英语辞典|您能否更具体地说明您的需求？",
-  "spill v. 溢出|Be careful not to spill the coffee on the carpet.|朗文当代高级英语辞典|小心别把咖啡洒在地毯上。",
-  "spin v. 旋转，纺纱|The Earth spins on its axis once every 24 hours.|柯林斯COBUILD高阶英汉双解词典|地球每24小时自转一次。",
-  "spiritual a. 精神的|Music can satisfy our spiritual needs.|牛津高阶英汉双解词典 (第9版)|音乐可以满足我们的精神需求。",
-  "split v. 分裂，分开|The teacher split the class into four groups.|牛津高阶英汉双解词典 (第9版)|老师把班级分成了四个小组。",
-  "sponsor n./vt. 赞助|The event was sponsored by several local businesses.|柯林斯COBUILD高阶英汉双解词典|该活动由几家当地企业赞助。",
-  "spot n. 地点|I spotted a friend in the crowd at the concert.|朗文当代高级英语辞典|我在音乐会上在人群中看到了一个朋友。",
-  "spur n./v. 刺激，激励|The new tax policy is designed to spur economic growth.|历年四级真题 阅读|新的税收政策旨在刺激经济增长。",
-  "squeeze v. 挤压|She squeezed some lemon juice into the tea.|朗文当代高级英语辞典|她在茶里挤了一些柠檬汁。",
-  "stable a. 稳定的|The patient's condition is now stable.|牛津高阶英汉双解词典 (第9版)|患者病情现已稳定。",
-  "staff n. 员工|The hotel staff were very friendly and helpful.|历年四级真题 听力|工作人员态度很友善，乐于助人。",
-  "stage n. 阶段，舞台|The project is still in the early stages of development.|柯林斯COBUILD高阶英汉双解词典|这个项目仍处于初期阶段。",
-  "stain n. 污点|There was a coffee stain on the tablecloth.|牛津高阶英汉双解词典 (第9版)|桌布上有咖啡渍。",
-  "stake n. 赌注，利害关系|The company has a financial stake in the project.|朗文当代高级英语辞典|该公司在该项目中拥有财务利益。",
-  "stale a. 不新鲜的|The bread has gone stale; we should buy a new loaf.|朗文当代高级英语辞典|面包已经不新鲜了，我们应该买一个新的面包。",
-  "standpoint n. 立场，观点|From a business standpoint, the deal makes perfect sense.|柯林斯COBUILD高阶英汉双解词典|从商业角度来看，这笔交易非常有意义。",
-  "starve v. 挨饿|Millions of people are starving in the famine-stricken region.|历年四级真题 阅读|在饥荒肆虐的地区，数百万人正在挨饿。",
-  "statement n. 声明|The company issued a statement denying the rumors.|牛津高阶英汉双解词典 (第9版)|该公司发表声明否认这些谣言。",
-  "statistic n. 统计数据|According to statistics, life expectancy has increased by ten years.|历年四级真题 阅读|据统计，预期寿命延长了10年。",
-  "status n. 地位，状态|She enjoys high social status in the community.|柯林斯COBUILD高阶英汉双解词典|她在社区中享有很高的社会地位。",
-  "steady a. 稳定的|He has made steady progress since he started the course.|牛津高阶英汉双解词典 (第9版)|自开设课程以来，他取得了稳步进展。",
-  "steep a. 陡峭的|The path up the mountain was steep and difficult.|朗文当代高级英语辞典|上山的路既陡峭又艰难。",
-  "steer vt. 引导，驾驶|She steered the car carefully through the narrow streets.|柯林斯COBUILD高阶英汉双解词典|她小心翼翼地驾车穿过狭窄的街道。",
-  "stem n. 茎 vi. 起源于|Most of the problems stem from a lack of communication.|牛津高阶英汉双解词典 (第9版)|大多数问题都源于缺乏沟通。",
-  "sticky a. 粘的|The floor was sticky with spilled juice.|朗文当代高级英语辞典|地板沾满了溢出的果汁。",
-  "stimulate vt. 刺激|The exhibition is designed to stimulate children's interest in science.|历年四级真题 阅读|这个展览旨在激发孩子们对科学的兴趣。",
-  "sting v. 刺，刺痛|The bee stung him on the arm.|柯林斯COBUILD高阶英汉双解词典|一只蜜蜂蛰了他的手臂。",
-  "stir vt. 搅拌，激起|Stir the soup gently while it simmers.|牛津高阶英汉双解词典 (第9版)|炖汤时轻轻搅拌。",
-  "stock n. 库存，股票|The supermarket has a large stock of fresh vegetables.|朗文当代高级英语辞典|超市里有大量新鲜蔬菜。",
-  "stoop vi. 弯腰，俯身|He had to stoop to get through the low doorway.|柯林斯COBUILD高阶英汉双解词典|他不得不弯下腰穿过低矮的门口。",
-  "storage n. 存储|We need more storage space in the office.|朗文当代高级英语辞典|我们的办公室需要更多的存储空间。",
-  "strain n. 紧张，压力|The long hours of work put a strain on their marriage.|牛津高阶英汉双解词典 (第9版)|长时间的工作给他们的婚姻带来了压力。",
-  "strategy n. 策略|The company has developed a new marketing strategy.|历年四级真题 阅读|公司制定了新的营销策略。",
-  "stream n. 溪流|A clear stream ran through the forest.|朗文当代高级英语辞典|一条清澈的小溪穿过森林。",
-  "strengthen vt. 加强|Exercise helps strengthen the muscles.|柯林斯COBUILD高阶英汉双解词典|锻炼有助于增强肌肉。",
-  "stress n. 压力|Too much stress can lead to health problems.|历年四级真题 阅读|压力过大会导致健康问题。",
-  "stretch v. 伸展|He stretched his arms above his head after sitting for hours.|牛津高阶英汉双解词典 (第9版)|坐了几个小时后，他把手臂伸到头顶上。",
-  "striking a. 显著的|There is a striking similarity between the two paintings.|朗文当代高级英语辞典|这两幅画之间有着惊人的相似之处。",
-  "string n. 绳子，字符串|She tied the package with a piece of string.|柯林斯COBUILD高阶英汉双解词典|她用一根绳子把包裹绑起来。",
-  "strip vt. 剥去 n. 条|He stripped off his wet clothes and took a hot shower.|牛津高阶英汉双解词典 (第9版)|他脱掉湿衣服，洗了个热水澡。",
-  "stroke n. 中风，打击|He suffered a stroke and was rushed to the hospital.|朗文当代高级英语辞典|他中风了，被送往医院。",
-  "structure n. 结构|The company has a complex management structure.|柯林斯COBUILD高阶英汉双解词典|公司管理结构复杂。",
-  "stuff n. 东西|I have so much stuff in my bag that I can barely carry it.|历年四级真题 听力|我的包里有很多东西，我几乎拿不动。",
-  "style n. 风格|Each writer has their own unique style.|牛津高阶英汉双解词典 (第9版)|每个作家都有自己独特的风格。",
-  "subject n. 主题 a. 受...影响的|The subject of today's lecture is climate change.|朗文当代高级英语辞典|今天的讲座主题是气候变化。",
-  "submit v. 提交，服从|You must submit your application before the deadline.|历年四级真题 听力|您必须在截止日期前提交申请。",
-  "substantial a. 可观的|We need a substantial improvement in performance.|柯林斯COBUILD高阶英汉双解词典|我们需要大幅提高绩效。",
-  "substitute n./v. 替代|You can use honey as a substitute for sugar in this recipe.|柯林斯COBUILD高阶英汉双解词典|在这个食谱中，您可以使用蜂蜜作为糖的替代品。",
-  "subtle a. 微妙的|There is a subtle difference between the two words.|牛津高阶英汉双解词典 (第9版)|但，两者之间有细微的差别。",
-  "suck v. 吸，吮|The baby sucked happily on her bottle.|朗文当代高级英语辞典|婴儿愉快地吮吸着奶瓶。",
-  "sufficient a. 足够的|Make sure you have sufficient water for the hike.|柯林斯COBUILD高阶英汉双解词典|请确保您有足够的水来徒步旅行。",
-  "suggestion n. 建议|Do you have any suggestions for improving our service?|历年四级真题 听力|12. 您有什么建议帮助我们改善产品或服务吗？",
-  "sum n. 总数|He paid a large sum of money for the painting.|牛津高阶英汉双解词典 (第9版)|他花了一大笔钱买了这幅画。",
-  "summarize vt. 总结|Can you summarize the main points of the article?|朗文当代高级英语辞典|你能总结一下这篇文章的要点吗？",
-  "superb a. 极好的|The meal was absolutely superb.|柯林斯COBUILD高阶英汉双解词典|这顿饭绝对是一流的。",
-  "superficial a. 表面的|The damage to the car was only superficial.|牛津高阶英汉双解词典 (第9版)|对汽车的损坏只是表面的。",
-  "superior a. 优越的|This model is technically superior to its competitors.|朗文当代高级英语辞典|这一款式在技术上超过了与之竞争的产品。",
-  "supplement n. 补充|She takes vitamin supplements every day.|柯林斯COBUILD高阶英汉双解词典|她每天服用维生素补充剂。",
-  "supreme a. 最高的|The Supreme Court is the highest court in the country.|历年四级真题 阅读|最高法院是共和国的最高司法机构。",
-  "surgery n. 手术|The patient underwent heart surgery last week.|牛津高阶英汉双解词典 (第9版)|患者上周接受了心脏手术。",
-  "surplus n. 过剩|The country has a trade surplus this year.|历年四级真题 阅读|该国今年有贸易顺差。",
-  "surrender v. 投降|The soldiers were forced to surrender after a long battle.|朗文当代高级英语辞典|经过长时间的战斗，士兵们被迫投降。",
-  "surround vt. 包围|The lake is surrounded by tall pine trees.|柯林斯COBUILD高阶英汉双解词典|湖周围环绕着高大的松树。",
-  "survey n./v. 调查|According to a recent survey, most people support the new law.|历年四级真题 阅读|根据最近的一项调查，大多数人支持新法律。",
-  "survival n. 生存|The survival of many species depends on our actions now.|历年四级真题 阅读|许多物种的生存取决于我们现在的行动。",
-  "suspect vt. 怀疑|The police suspect him of being involved in the robbery.|牛津高阶英汉双解词典 (第9版)|警方怀疑他参与了抢劫。",
-  "suspend vt. 暂停，悬挂|The bridge has been suspended due to strong winds.|朗文当代高级英语辞典|由于强风，桥梁已暂停。",
-  "sustain vt. 维持|The economy cannot sustain such rapid growth forever.|历年四级真题 阅读|经济不可能永远保持如此快速的增长。",
-  "swallow v. 吞下|He swallowed the pill with a glass of water.|牛津高阶英汉双解词典 (第9版)|他就着一杯水吞下了药片。",
-  "sway v. 摇摆|The trees swayed gently in the breeze.|柯林斯COBUILD高阶英汉双解词典|树木在微风中轻轻摇曳。",
-  "swear v. 发誓|He swore that he would never lie to her again.|牛津高阶英汉双解词典 (第9版)|他发誓再也不对她撒谎了。",
-  "sweat n. 汗水|He wiped the sweat from his forehead after the run.|朗文当代高级英语辞典|跑完后，他擦了擦额头上的汗。",
-  "swell v. 膨胀|His ankle swelled up after the fall.|柯林斯COBUILD高阶英汉双解词典|摔倒后，他的脚踝肿了起来。",
-  "swift a. 迅速的|The police took swift action to arrest the suspect.|牛津高阶英汉双解词典 (第9版)|警方迅速采取行动逮捕了嫌疑人。",
-  "swing v. 摇摆|The children were swinging on the playground.|朗文当代高级英语辞典|孩子们在操场上荡秋千。",
-  "switch v./n. 开关，转换|Can you switch on the lights, please?|柯林斯COBUILD高阶英汉双解词典|请把灯打开好吗？",
-  "symbol n. 象征，符号|The dove is a symbol of peace.|牛津高阶英汉双解词典 (第9版)|鸽子是和平的象征。",
-  "sympathy n. 同情|I have great sympathy for the victims of the disaster.|朗文当代高级英语辞典|我非常同情这场灾难的受害者。",
-  "symptom n. 症状|A fever is one of the symptoms of the flu.|历年四级真题 阅读|发烧是流感的症状之一。",
-  "tackle vt. 处理|The government is trying to tackle the problem of unemployment.|历年四级真题 阅读|政府正在努力解决失业问题。",
-  "target n. 目标|The company has set ambitious sales targets for this year.|历年四级真题 阅读|该公司为今年设定了雄心勃勃的销售目标。",
-  "technique n. 技术|She has developed a new technique for teaching languages.|柯林斯COBUILD高阶英汉双解词典|她开发了一种新的语言教学技术。",
-  "technology n. 技术，科技|Advances in technology have made our lives much easier.|历年四级真题 阅读|技术的进步使我们的生活变得更加轻松。",
-  "tedious a. 乏味的|The work was tedious and repetitive.|历年四级真题 阅读|这项工作繁琐而重复。",
-  "temple n. 寺庙|The ancient temple attracts thousands of tourists every year.|朗文当代高级英语辞典|这座古老的寺庙每年吸引成千上万的游客。",
-  "temporary a. 临时的|This is only a temporary solution to the problem.|历年四级真题 阅读|这只是问题的临时解决方案。",
-  "temptation n. 诱惑|He couldn't resist the temptation to eat another piece of cake.|柯林斯COBUILD高阶英汉双解词典|他忍不住想再吃一块蛋糕。",
-  "tendency n. 趋势|There is a growing tendency to work from home.|柯林斯COBUILD高阶英汉双解词典|人们越来越倾向于在家工作。",
-  "tender a. 温柔的|The meat was so tender it almost fell apart.|柯林斯COBUILD高阶英汉双解词典|肉嫩得几乎要散开了。",
-  "tense a. 紧张的|The atmosphere in the room was very tense.|牛津高阶英汉双解词典 (第9版)|房间里的气氛非常紧张。",
-  "terminal n. 终点站，终端|We met at the bus terminal before the trip.|朗文当代高级英语辞典|行程开始前，我们在巴士总站见面。",
-  "territory n. 领土|The explorers mapped out unknown territory.|柯林斯COBUILD高阶英汉双解词典|探险家们绘制出了未知的领域。",
-  "terror n. 恐怖|The people lived in terror during the war.|朗文当代高级英语辞典|战争期间，人民生活在恐怖之中。",
-  "textile n. 纺织品|The textile industry is one of the oldest in the world.|柯林斯COBUILD高阶英汉双解词典|纺织业是世界上最古老的产业之一。",
-  "theme n. 主题|The theme of this year's conference is innovation.|历年四级真题 阅读|今年会议的主题是创新。",
-  "therapy n. 治疗|She is receiving therapy for her back pain.|朗文当代高级英语辞典|她正在接受背痛治疗。",
-  "thereby ad. 因此|He became a citizen, thereby gaining the right to vote.|牛津高阶英汉双解词典 (第9版)|他成为了一名公民，从而获得了投票权。",
-  "thorough a. 彻底的|The doctor gave him a thorough examination.|柯林斯COBUILD高阶英汉双解词典|医生给他做了彻底的检查。",
-  "thoughtful a. 深思的，体贴的|It was very thoughtful of you to bring me flowers.|朗文当代高级英语辞典|你给我送花真是太贴心了。",
-  "threat n. 威胁|Pollution poses a serious threat to our environment.|历年四级真题 阅读|污染对我们的环境造成严重威胁。",
-  "thrill n. 激动，兴奋|Winning the race gave her a real thrill.|柯林斯COBUILD高阶英汉双解词典|赢得比赛给了她真正的快感。",
-  "thrive vi. 繁荣，兴旺|The business has thrived since we moved to the new location.|牛津高阶英汉双解词典 (第9版)|自从我们搬到新地点以来，业务蓬勃发展。",
-  "throat n. 喉咙|I have a sore throat and can't speak properly.|朗文当代高级英语辞典|我喉咙痛，无法正常说话。",
-  "thrust v. 猛推|He thrust his hands into his pockets and walked away.|牛津高阶英汉双解词典 (第9版)|他把手伸进口袋，走开了。",
-  "tissue n. 组织，纸巾|She used a tissue to wipe away her tears.|柯林斯COBUILD高阶英汉双解词典|她用纸巾擦去眼泪。",
-  "tolerance n. 容忍|The school promotes tolerance and understanding between students.|历年四级真题 阅读|学校促进学生之间的宽容和理解。",
-  "tolerate vt. 容忍|I cannot tolerate this kind of behavior any longer.|柯林斯COBUILD高阶英汉双解词典|我再也不能容忍这种行为了。",
-  "torture n./vt. 折磨|The prisoners were subjected to physical torture.|牛津高阶英汉双解词典 (第9版)|囚犯遭受了肉体折磨。",
-  "tough a. 艰难的，坚固的|The exam was really tough; I hope I passed.|历年四级真题 听力|考试真的很艰难，我希望我通过了。",
-  "trace vt. 追踪|The police were unable to trace the missing person.|柯林斯COBUILD高阶英汉双解词典|警察无法追踪到失踪人员。",
-  "tradition n. 传统|It is a tradition in our family to have a big dinner on New Year's Eve.|朗文当代高级英语辞典|我们家有个传统，就是在新年前夜吃一顿丰盛的晚餐。",
-  "tragedy n. 悲剧|The plane crash was a terrible tragedy.|柯林斯COBUILD高阶英汉双解词典|飞机失事是一场可怕的悲剧。",
-  "trail n. 小径|We followed the trail through the forest.|牛津高阶英汉双解词典 (第9版)|我们沿着小路穿过森林。",
-  "transfer v./n. 转移|He has been transferred to the company's New York office.|历年四级真题 听力|他已被调到公司的纽约办事处。",
-  "transform vt. 转变|The old factory has been transformed into an art gallery.|历年四级真题 阅读|旧工厂已被改造成艺术画廊。",
-  "transmit vt. 传输|The satellite will transmit signals back to Earth.|柯林斯COBUILD高阶英汉双解词典|卫星将向地球发回信号。",
-  "transparent a. 透明的|Glass is a transparent material.|朗文当代高级英语辞典|玻璃是一种透明材料。",
-  "transport n./v. 运输|Public transport is the best way to get around the city.|历年四级真题 听力|公共交通是在城市里出行最好的方式。",
-  "trap n. 陷阱|The mouse was caught in a trap.|柯林斯COBUILD高阶英汉双解词典|老鼠被困在一个陷阱里。",
-  "treasure n. 宝藏|The museum has a collection of ancient treasures.|柯林斯COBUILD高阶英汉双解词典|博物馆收藏有古代珍品。",
-  "treaty n. 条约|The two countries signed a peace treaty yesterday.|历年四级真题 阅读|两国昨天签署了一项和平条约。",
-  "tremble vi. 颤抖|His hands were trembling with fear before the interview.|朗文当代高级英语辞典|面试前，他的手因恐惧而颤抖。",
-  "tremendous a. 巨大的|The project required a tremendous amount of effort and time.|历年四级真题 阅读|这个项目需要付出巨大的努力和时间。",
-  "trend n. 趋势|There is a growing trend towards online shopping.|历年四级真题 阅读|网上购物的趋势越来越明显。",
-  "trial n. 审判，试验|The new drug is currently undergoing clinical trials.|柯林斯COBUILD高阶英汉双解词典|这种新药正在进行临床试验。",
-  "tribe n. 部落|The tribe has lived in this area for thousands of years.|牛津高阶英汉双解词典 (第9版)|这个部落已经在这个地区生活了数千年。",
-  "trick n. 诡计|He played a trick on his little sister.|朗文当代高级英语辞典|他捉弄了他的妹妹。",
-  "trigger n. 扳机 vt. 触发|The incident triggered a wave of protests across the country.|历年四级真题 阅读|这一事件引发了全国各地的抗议浪潮。",
-  "triumph n. 胜利|The team returned home in triumph after winning the championship.|牛津高阶英汉双解词典 (第9版)|球队在赢得冠军后胜利地回到了家中。",
-  "troop n. 军队，一群|Troops were sent to the border to maintain peace.|柯林斯COBUILD高阶英汉双解词典|军队被派往边境以维持和平。",
-  "tropical a. 热带的|They spent their holiday on a tropical island.|牛津高阶英汉双解词典 (第9版)|他们在一个热带岛屿度过了他们的假期。",
-  "troublesome a. 麻烦的|The troublesome child constantly disrupted the class.|牛津高阶英汉双解词典 (第9版)|烦恼的孩子不断地打扰着全班。",
-  "tube n. 管子，地铁|Blood flowed through the tube into the patient's arm.|朗文当代高级英语辞典|血液通过试管流入患者的手臂。",
-  "tune n. 曲调 vt. 调节|She was humming a happy tune while cooking.|柯林斯COBUILD高阶英汉双解词典|她边做饭边哼着一首欢快的曲子。",
-  "twist vt. 扭曲|He twisted the cap off the bottle and took a drink.|朗文当代高级英语辞典|他把瓶盖从瓶子上拧下来，喝了一杯。",
-  "typical a. 典型的|This is a typical example of his work.|牛津高阶英汉双解词典 (第9版)|这是他作品的典型例子。",
-  "ultimate a. 最终的|Our ultimate goal is to find a cure for the disease.|牛津高阶英汉双解词典 (第9版)|我们的最终目标是找到治愈这种疾病的方法。",
-  "undergo vt. 经历|The company will undergo a major reorganization next year.|历年四级真题 阅读|该公司明年将进行重大重组。",
-  "undergraduate n. 本科生|She is an undergraduate student majoring in psychology.|历年四级真题 听力|她是心理学专业的本科生。",
-  "undertake vt. 承担|The company has undertaken a major restructuring program.|历年四级真题 阅读|公司实施了重大重组计划。",
-  "unemployment n. 失业|Unemployment has risen sharply in the past year.|历年四级真题 阅读|失业率在过去一年中急剧上升。",
-  "unexpected a. 意外的|The results of the experiment were completely unexpected.|朗文当代高级英语辞典|实验结果完全出乎意料。",
-  "unfortunately ad. 不幸地|Unfortunately, the tickets were sold out.|历年四级真题 听力|很遗憾，门票已售罄。",
-  "union n. 联盟，工会|The workers formed a union to protect their rights.|柯林斯COBUILD高阶英汉双解词典|工人们成立了一个工会来保护他们的权利。",
-  "unique a. 独特的|Each person's fingerprints are unique.|朗文当代高级英语辞典|每个人的指纹都是独一无二的。",
-  "unity n. 团结，统一|The speech emphasized the need for national unity.|牛津高阶英汉双解词典 (第9版)|讲话强调了民族团结的必要性。",
-  "universal a. 普遍的|Music is often described as a universal language.|新概念英语 (第3册)|音乐通常被描述为一种通用语言。",
-  "unlike prep. 不像|Unlike most of his friends, he prefers classical music.|柯林斯COBUILD高阶英汉双解词典|与他的大多数朋友不同，他更喜欢古典音乐。",
-  "unusual a. 不寻常的|It is unusual for him to be late.|朗文当代高级英语辞典|他迟到是不寻常的。",
-  "upper a. 上面的|She lives on the upper floor of the building.|牛津高阶英汉双解词典 (第9版)|她住在大楼的二楼。",
-  "upset vt. 使不安|He was very upset when he heard the bad news.|历年四级真题 听力|听到这个坏消息，他非常难过。",
-  "urban a. 城市的|Urban areas are becoming more crowded as populations grow.|历年四级真题 阅读|随着人口的增长，城市地区变得越来越拥挤。",
-  "urge vt. 催促|I urge you to reconsider your decision.|牛津高阶英汉双解词典 (第9版)|我敦促您重新考虑您的决定。",
-  "urgent a. 紧急的|There is an urgent need for blood donors.|朗文当代高级英语辞典|迫切需要献血者。",
-  "utilize vt. 利用|The concept of utilize is widely discussed in academic circles.|柯林斯COBUILD高阶英汉双解词典|利用的概念在学术界得到了广泛的讨论。",
-  "utmost a. 最大的|We must do our utmost to help those in need.|新概念英语 (第3册)|我们必须竭尽全力帮助那些有需要的人。",
-  "utter a. 完全的 vt. 说出|She didn't utter a single word during the entire meeting.|牛津高阶英汉双解词典 (第9版)|在整个会议期间，她一句话也没说。",
-  "vacant a. 空的|The apartment has been vacant for six months.|牛津高阶英汉双解词典 (第9版)|公寓已空置六个月。",
-  "vacuum n. 真空|You should vacuum the carpet before the guests arrive.|朗文当代高级英语辞典|您应该在房客抵达前为地毯吸尘。",
-  "vague a. 模糊的|He gave only a vague description of the suspect.|历年四级真题 阅读|他对嫌疑人的描述很模糊。",
-  "vain a. 徒劳的|All their efforts to save the child were in vain.|新概念英语 (第3册)|他们为救孩子所做的所有努力都白费了。",
-  "valid a. 有效的|Your passport must be valid for at least six months.|朗文当代高级英语辞典|护照有效期至少六个月",
-  "vanish vi. 消失|The thief vanished into the crowd before the police arrived.|牛津高阶英汉双解词典 (第9版)|小偷在警察到达前消失在人群中。",
-  "variable a. 可变的|The weather in this region is highly variable.|柯林斯COBUILD高阶英汉双解词典|该地区的天气变化很大。",
-  "variation n. 变化|There is considerable variation in prices between different stores.|历年四级真题 阅读|不同商店之间的价格差异很大。",
-  "vast a. 广阔的|It is vast to see such rapid progress.|柯林斯COBUILD高阶英汉双解词典|看到如此迅速的进步是巨大的。",
-  "vehicle n. 车辆|The streets were crowded with vehicles during rush hour.|朗文当代高级英语辞典|高峰时段，街道上挤满了车辆。",
-  "venture n./v. 冒险|The two companies have formed a joint venture.|牛津高阶英汉双解词典 (第9版)|两家公司已经组建了一家合资企业。",
-  "verify vt. 核实|The concept of verify is widely discussed in academic circles.|柯林斯COBUILD高阶英汉双解词典|验证的概念在学术界得到了广泛讨论。",
-  "version n. 版本|The new version of the software is much easier to use.|柯林斯COBUILD高阶英汉双解词典|新版本的软件更易于使用。",
-  "vessel n. 船，容器|A fishing vessel was reported missing in the storm.|柯林斯COBUILD高阶英汉双解词典|据报道，一艘渔船在风暴中失踪。",
-  "veteran n. 老兵|He is a veteran of the Second World War.|朗文当代高级英语辞典|他是第二次世界大战的退伍军人。",
-  "via prep. 经由|You can reach the hotel via the underground tunnel.|朗文当代高级英语辞典|您可以通过地下隧道到达酒店。",
-  "vibrate v. 振动|The phone vibrated in his pocket, but he didn't hear it.|柯林斯COBUILD高阶英汉双解词典|手机在他的口袋里震动，但他没有听到。",
-  "vice n. 恶习 a. 副的|Gambling is one of his worst vices.|柯林斯COBUILD高阶英汉双解词典|赌博是他最坏的恶习之一。",
-  "victim n. 受害者|The victim of the accident was taken to the hospital.|朗文当代高级英语辞典|事故的受害者被送往医院。",
-  "viewpoint n. 观点|We need to consider the problem from the customers' viewpoint.|牛津高阶英汉双解词典 (第9版)|我们需要从客户的角度来考虑这个问题。",
-  "vigorous a. 有力的|Regular vigorous exercise can improve your health significantly.|历年四级真题 阅读|定期进行剧烈运动可以显著改善您的健康状况。",
-  "violate vt. 违反|The company was fined for violating environmental laws.|历年四级真题 阅读|该公司因违反环境法而被罚款。",
-  "virtue n. 美德|Patience is a virtue that every teacher needs.|新概念英语 (第3册)|耐心是每个老师都需要的美德。",
-  "virus n. 病毒|The computer virus infected thousands of machines worldwide.|历年四级真题 阅读|计算机病毒感染了全球数千台机器。",
-  "visible a. 可见的|The mountains were clearly visible from our hotel window.|朗文当代高级英语辞典|从我们的酒店窗户可以清楚地看到山脉。",
-  "vision n. 视力，愿景|She has a clear vision of what she wants to achieve.|柯林斯COBUILD高阶英汉双解词典|她对自己想要实现的目标有清晰的愿景。",
-  "visual a. 视觉的|The film has stunning visual effects.|牛津高阶英汉双解词典 (第9版)|这部电影具有令人惊叹的视觉效果。",
-  "vital a. 至关重要的|Regular exercise is vital for maintaining good health.|历年四级真题 阅读|定期锻炼对保持身体健康至关重要。",
-  "vivid a. 生动的|She gave a vivid description of her trip to Africa.|历年四级真题 阅读|她生动地描述了她的非洲之行。",
-  "vocabulary n. 词汇|Reading is a good way to expand your vocabulary.|历年四级真题 阅读|阅读是扩展词汇量的好方法。",
-  "volume n. 体积，音量|Could you turn down the volume on the TV?|历年四级真题 听力|你能把电视的音量调小点吗？",
-  "voluntary a. 自愿的|She does voluntary work at the local hospital every weekend.|柯林斯COBUILD高阶英汉双解词典|她每个周末都在当地医院做志愿者工作。",
-  "wander vi. 漫游|I like to wander around the old part of the city.|朗文当代高级英语辞典|我喜欢在老城区闲逛。",
-  "weaken v. 削弱|The illness had weakened him considerably.|朗文当代高级英语辞典|这种病使他大为虚弱。",
-  "weave v. 编织|She learned to weave cloth from her grandmother.|牛津高阶英汉双解词典 (第9版)|她从祖母那里学会了织布。",
-  "weed n. 杂草|The garden was full of weeds and needed attention.|柯林斯COBUILD高阶英汉双解词典|花园里到处都是杂草，需要注意。",
-  "welfare n. 福利|The government has introduced new welfare programs for the poor.|历年四级真题 阅读|政府为穷人推出了新的福利计划。",
-  "whereas conj. 然而|He likes coffee, whereas she prefers tea.|历年四级真题 阅读|他喜欢喝咖啡，而她更喜欢喝茶。",
-  "widespread a. 广泛的|There is widespread concern about the effects of pollution.|历年四级真题 阅读|人们普遍关注污染的影响。",
-  "wisdom n. 智慧|He shared his wisdom with the younger generation.|新概念英语 (第4册)|他把自己的智慧分享给年轻一代。",
-  "wit n. 机智|She is known for her quick wit and sense of humor.|牛津高阶英汉双解词典 (第9版)|她以敏捷的机智和幽默感而闻名。",
-  "withdraw v. 撤回|He withdrew all his money from the bank.|朗文当代高级英语辞典|他从银行取出所有的钱。",
-  "withstand vt. 承受|The bridge is designed to withstand strong earthquakes.|历年四级真题 阅读|这座桥旨在抵御强烈地震。",
-  "witness n. 目击者|Several witnesses saw the accident and called the police.|牛津高阶英汉双解词典 (第9版)|几名目击者看到事故并报警。",
-  "workshop n. 车间，研讨会|She attended a writing workshop over the weekend.|朗文当代高级英语辞典|她在周末参加了一个写作研讨会。",
-  "worship n./v. 崇拜|The church is a place of worship.|柯林斯COBUILD高阶英汉双解词典|教堂是一个礼拜场所。",
-  "worthwhile a. 值得的|Teaching is a very worthwhile career.|牛津高阶英汉双解词典 (第9版)|教学是一项非常有价值的职业。",
-  "worthy a. 值得的|She is a worthy winner of the award.|朗文当代高级英语辞典|她是该奖项的当之无愧的获奖者。",
-  "wound n. 伤口|The soldier's wound took several weeks to heal.|柯林斯COBUILD高阶英汉双解词典|士兵的伤口花了几个星期才愈合。",
-  "wrap vt. 包裹|She wrapped the gift in colorful paper.|牛津高阶英汉双解词典 (第9版)|她用五颜六色的纸把礼物包起来。",
-  "wrist n. 手腕|He was wearing a watch on his left wrist.|朗文当代高级英语辞典|他左手腕上戴着一块手表。",
-  "yield v. 产出，屈服|This year's harvest yielded a good crop of wheat.|历年四级真题 阅读|今年收获的小麦产量很好。",
-  "zone n. 区域|This is a no-parking zone.|朗文当代高级英语辞典|此区域禁止停车。"
-];
-
-// Parse words into structured objects
-function parseWord(str) {
-  // Check for new format: "word pos. meaning|sentence|source"
-  if (str.includes('|')) {
-    const parts = str.split('|');
-    const head = parts[0].trim();
-    const sentence = parts[1] ? parts[1].trim() : '';
-    const source = parts[2] ? parts[2].trim() : '';
-    const sentenceZh = parts[3] ? parts[3].trim() : '';
-    const match = head.match(/^(.+?)\s+(vc|vi|vt|v|n|a|ad|adj|adv|prep|conj|pron|num|int|art|aux|modal|[nv]+\.?[\s,\/]*(?:[nv]+\.?)?)\s+(.+)$/);
-    if (match) {
-      return { word: match[1].trim(), pos: match[2].trim(), meaning: match[3].trim(), sentence, source, sentenceZh };
-    }
-    const hparts = head.split(/\s+/);
-    return { word: hparts[0] || '', pos: hparts[1] || '', meaning: hparts.slice(2).join(' ') || '', sentence, source, sentenceZh };
-  }
-  // Old format: "word pos. meaning"
-  const match = str.match(/^(.+?)\s+(vc|vi|vt|v|n|a|ad|adj|adv|prep|conj|pron|num|int|art|aux|modal|[nv]+\.?[\s,\/]*(?:[nv]+\.?)?)\s+(.+)$/);
-  if (match) {
-    return { word: match[1].trim(), pos: match[2].trim(), meaning: match[3].trim(), sentence: '', source: '', sentenceZh: '' };
-  }
-  const parts = str.split(/\s+/);
-  return { word: parts[0] || '', pos: parts[1] || '', meaning: parts.slice(2).join(' ') || '', sentence: '', source: '', sentenceZh: '' };
-}
-
-const allWords = rawWords.map(parseWord).filter(w => w.word && w.meaning);
-
-// Remove duplicates by word
-const seen = new Set();
-const uniqueWords = [];
-for (const w of allWords) {
-  const key = w.word.toLowerCase();
-  if (!seen.has(key)) {
-    seen.add(key);
-    uniqueWords.push(w);
-  }
-}
-
-// Build word lookup for practice mode
-const wordLookup = {};
-for (const w of uniqueWords) {
-  wordLookup[w.word.toLowerCase()] = w;
-}
-
-// Fisher-Yates shuffle
-function shuffle(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-// ========== STATE ==========
-let currentMode = 'en2cn'; // 'en2cn' | 'cn2en' | 'practice'
-let deck = [];
-let currentIndex = 0;
-let revealed = false;
-
-// ========== DOM REFS ==========
-const card = document.getElementById('card');
-const posTag = document.getElementById('pos-tag');
-const mainWord = document.getElementById('main-word');
-const meaning = document.getElementById('meaning');
-const exampleSentence = document.getElementById('example-sentence');
-const exampleZh = document.getElementById('example-zh');
-const exampleSource = document.getElementById('example-source');
-const revealHint = document.getElementById('reveal-hint');
-const btnNext = document.getElementById('btn-next');
-const btnPrev = document.getElementById('btn-prev');
-const speakerIcon = document.getElementById('speaker-icon');
-const audioPlayer = document.getElementById('audio-player');
-const progressText = document.getElementById('progress-text');
-const progressPct = document.getElementById('progress-pct');
-const progressBar = document.getElementById('progress-bar');
-
-// ========== AUDIO ==========
-function playWord(word) {
-  if (!word) return;
-  speakerIcon.classList.add('playing');
-  // Youdao dictvoice API (US pronunciation: type=0, UK: type=1)
-  audioPlayer.src = 'https://dict.youdao.com/dictvoice?type=0&audio=' + encodeURIComponent(word);
-  audioPlayer.play().catch(() => {
-    // Fallback: try Google TTS
-    audioPlayer.src = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=' + encodeURIComponent(word);
-    audioPlayer.play().catch(() => {
-      // Web Speech API fallback
-      if (window.speechSynthesis) {
-        const u = new SpeechSynthesisUtterance(word);
-        u.lang = 'en-US'; u.rate = 0.85;
-        u.onend = () => speakerIcon.classList.remove('playing');
-        window.speechSynthesis.speak(u);
-        return;
-      }
-    });
-  });
-}
-
-audioPlayer.addEventListener('ended', () => {
-  speakerIcon.classList.remove('playing');
-});
-audioPlayer.addEventListener('error', () => {
-  speakerIcon.classList.remove('playing');
-});
-
-function playCurrentWord() {
-  if (currentIndex >= deck.length) return;
-  const item = deck[currentIndex];
-  playWord(item.word);
-}
-
-// ========== RENDER ==========
-function renderCard() {
-  if (currentIndex >= deck.length) {
-    showDone();
-    return;
-  }
-  const item = deck[currentIndex];
-  revealed = false;
-  meaning.style.display = 'none';
-  exampleSentence.style.display = 'none';
-  exampleZh.style.display = 'none';
-  exampleSource.style.display = 'none';
-  revealHint.style.display = '';
-  btnNext.disabled = true;
-  btnPrev.disabled = (currentIndex === 0);
-  speakerIcon.classList.remove('playing');
-  card.classList.remove('shake');
-
-  // Hide practice elements by default
-  const ps = document.getElementById('practice-sentence-section');
-  const pt = document.getElementById('practice-translation-section');
-  const pw = document.getElementById('practice-words-section');
-  if (ps) ps.style.display = '';
-  if (pt) pt.style.display = 'none';
-  if (pw) pw.style.display = 'none';
-
-  if (currentMode === 'practice') {
-    posTag.style.display = 'none';
-    mainWord.style.display = 'none';
-    speakerIcon.style.display = 'none';
-    document.getElementById('practice-sentence').textContent = item.en;
-    document.getElementById('practice-translation').textContent = item.zh;
-    // Build word tags
-    const tagsContainer = document.getElementById('practice-word-tags');
-    tagsContainer.innerHTML = item.words.map(function(w) {
-      const info = wordLookup[w.toLowerCase()] || {pos:'', meaning:''};
-      return '<span class="practice-word-tag">' + w + ' <span class="pw-meaning">' + info.pos + ' ' + info.meaning + '</span></span>';
-    }).join('');
-  } else {
-    posTag.style.display = '';
-    mainWord.style.display = '';
-    speakerIcon.style.display = '';
-    posTag.textContent = item.pos;
-
-    if (currentMode === 'en2cn') {
-      mainWord.textContent = item.word;
-      mainWord.style.fontFamily = 'var(--font-en)';
-      meaning.textContent = item.meaning;
-    } else {
-      mainWord.textContent = item.meaning;
-      mainWord.style.fontFamily = 'var(--font-cn)';
-      meaning.textContent = item.word;
-    }
-
-    // Set example sentence, translation and source
-    exampleSentence.textContent = item.sentence || '';
-    exampleZh.textContent = item.sentenceZh || '';
-    exampleSource.textContent = item.source ? '— ' + item.source : '';
-  }
-
-  progressText.textContent = `${currentIndex + 1} / ${deck.length}`;
-  const pct = Math.round(((currentIndex + 1) / deck.length) * 100);
-  progressPct.textContent = `${pct}%`;
-  progressBar.style.width = `${pct}%`;
-
-  card.classList.remove('fade-in');
-  void card.offsetWidth;
-  card.classList.add('fade-in');
-}
-
-function reveal() {
-  if (revealed || currentIndex >= deck.length) return;
-  revealed = true;
-  btnNext.disabled = false;
-
-  if (currentMode === 'practice') {
-    // Show Chinese translation + word highlights
-    document.getElementById('practice-translation-section').style.display = '';
-    document.getElementById('practice-words-section').style.display = '';
-    revealHint.style.display = 'none';
-    // Play pronunciation of the first CET-4 word
-    const item = deck[currentIndex];
-    if (item.words && item.words.length > 0) {
-      playWord(item.words[0]);
-    }
-  } else {
-    meaning.style.display = '';
-    if (exampleSentence.textContent) exampleSentence.style.display = '';
-    if (exampleZh.textContent) exampleZh.style.display = '';
-    if (exampleSource.textContent) exampleSource.style.display = '';
-    revealHint.style.display = 'none';
-    // Play pronunciation when card is revealed
-    playWord(deck[currentIndex].word);
-  }
-}
-
-function nextWord() {
-  currentIndex++;
-  renderCard();
-}
-
-function prevWord() {
-  if (currentIndex <= 0) return;
-  currentIndex--;
-  renderCard();
-}
-
-function showDone() {
-  card.style.display = 'none';
-  document.querySelector('.actions').style.display = 'none';
-  const modeLabel = currentMode === 'practice' ? '练习模式' : (currentMode === 'en2cn' ? '看英文 · 识中文' : '看中文 · 识英文');
-  const container = document.querySelector('.card-container');
-  container.innerHTML = `
-    <div class="done-container fade-in">
-      <div class="done-icon">🎉</div>
-      <div class="done-title">本轮完成！</div>
-      <div class="done-stats">
-        已完成 ${deck.length} 条<br>
-        模式：${modeLabel}
+  <div class="card-wrapper">
+    <div class="card fade-in" id="card">
+      <div id="front">
+        <div class="word-en" id="word-en"></div>
+        <div class="word-pos" id="word-pos"></div>
       </div>
-      <button class="btn btn-next" onclick="resetDeck()" style="width:100%;max-width:300px">🔄 再来一轮</button>
-    </div>
-  `;
-  progressText.textContent = `${deck.length} / ${deck.length}`;
-  progressPct.textContent = '100%';
-  progressBar.style.width = '100%';
-}
-
-function resetDeck() {
-  if (currentMode === 'practice') {
-    deck = shuffle(practiceSentences);
-  } else {
-    deck = shuffle(uniqueWords);
-  }
-  currentIndex = 0;
-  revealed = false;
-
-  // Restore if was in done state
-  card.style.display = '';
-  document.querySelector('.actions').style.display = '';
-  const container = document.querySelector('.card-container');
-  if (container.querySelector('.done-container')) {
-    // Re-create card
-    container.innerHTML = `
-      <div class="card fade-in" id="card" onclick="reveal()" ontouchend="reveal()">
-        <span class="pos-tag" id="pos-tag">n.</span>
-        <span class="main-word" id="main-word">abandon</span>
-        <span class="speaker-icon" id="speaker-icon" onclick="event.stopPropagation();playCurrentWord()" ontouchend="event.stopPropagation();playCurrentWord()" title="播放发音">🔊</span>
-        <span class="practice-sentence" id="practice-sentence-section"><span id="practice-sentence"></span></span>
-        <span class="practice-translation" id="practice-translation-section" style="display:none"><span id="practice-translation"></span></span>
-        <span class="meaning" id="meaning" style="display:none">放弃，抛弃</span>
-        <span class="example-sentence" id="example-sentence" style="display:none"></span>
-        <span class="example-zh" id="example-zh" style="display:none"></span>
-        <span class="example-source" id="example-source" style="display:none"></span>
-        <div class="practice-words-section" id="practice-words-section" style="display:none">
-          <div class="practice-words-label">本句四级词汇：</div>
-          <div class="practice-word-tags" id="practice-word-tags"></div>
+      <div id="back" style="display:none; width:100%; display:none; flex-direction:column; gap:18px; align-items:center;">
+        <div class="word-meaning" id="word-meaning"></div>
+        <span class="speaker-icon" id="speaker-icon">&#128170;</span>
+        <div class="example-section" id="example-section">
+          <div class="example-label">例句</div>
+          <div class="example-en" id="example-en"></div>
+          <div class="example-zh" id="example-zh"></div>
+          <div class="example-source" id="example-source"></div>
         </div>
-        <span class="reveal-hint" id="reveal-hint">轻触卡片查看答案</span>
+        <div class="practice-sentence" id="practice-sentence"></div>
+        <div class="practice-translation" id="practice-translation"></div>
+        <div class="practice-words-section" id="practice-words-section"></div>
       </div>
-    `;
-    // Re-bind DOM refs
-    document.querySelectorAll('*').forEach(el => {
-      if (el.id === 'card') window.card = el;
-      if (el.id === 'pos-tag') window.posTag = el;
-      if (el.id === 'main-word') window.mainWord = el;
-      if (el.id === 'meaning') window.meaning = el;
-      if (el.id === 'example-sentence') window.exampleSentence = el;
-      if (el.id === 'example-zh') window.exampleZh = el;
-      if (el.id === 'example-source') window.exampleSource = el;
-      if (el.id === 'reveal-hint') window.revealHint = el;
+      <div class="reveal-hint" id="reveal-hint">轻触卡片查看答案</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-reset" id="btn-reset">&#128260; 重来</button>
+    <button class="btn btn-prev" id="btn-prev" disabled>&#8592; 上一词</button>
+    <button class="btn btn-next" id="btn-next">下一词 &#8594;</button>
+  </div>
+
+  <div class="kbd-hint">空格/Enter 揭晓 &nbsp;|&nbsp; ← → 切换 &nbsp;|&nbsp; P 发音</div>
+
+  <!-- Data -->
+  <script src="words_data.js"></script>
+  <script src="practice_data.js"></script>
+  <script>
+  // ============ State ============
+  let mode = 'en2cn';
+  let deck = [];
+  let idx = 0;
+  let revealed = false;
+
+  // ============ DOM refs ============
+  const card       = document.getElementById('card');
+  const front      = document.getElementById('front');
+  const back       = document.getElementById('back');
+  const revealHint = document.getElementById('reveal-hint');
+  const wordEn     = document.getElementById('word-en');
+  const wordPos    = document.getElementById('word-pos');
+  const wordMeaning= document.getElementById('word-meaning');
+  const speakerIcon= document.getElementById('speaker-icon');
+  const exampleSec = document.getElementById('example-section');
+  const exampleEn  = document.getElementById('example-en');
+  const exampleZh  = document.getElementById('example-zh');
+  const exampleSrc = document.getElementById('example-source');
+  const practiceSen= document.getElementById('practice-sentence');
+  const practiceTr = document.getElementById('practice-translation');
+  const practiceWs = document.getElementById('practice-words-section');
+  const progress   = document.getElementById('progress');
+  const btnPrev    = document.getElementById('btn-prev');
+  const btnNext    = document.getElementById('btn-next');
+  const btnReset   = document.getElementById('btn-reset');
+
+  // ============ Parse word data ============
+  function parseWord(str) {
+    // Format: "word pos. meaning|sentence|source|sentenceZh"
+    const parts = str.split('|');
+    const wordPart = parts[0] || '';
+    const m = wordPart.match(/^(\S+?)\s+(\S+?)\s+(.+)$/);
+    if (!m) return null;
+    return {
+      word: m[1],
+      pos: m[2],
+      meaning: m[3],
+      sentence: (parts[1] || '').trim(),
+      source: (parts[2] || '').trim(),
+      sentenceZh: (parts[3] || '').trim()
+    };
+  }
+
+  // ============ Build deck ============
+  function buildDeck() {
+    const seen = new Set();
+    const unique = [];
+    for (const raw of rawWords) {
+      const w = parseWord(raw);
+      if (!w) continue;
+      const key = w.word.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      unique.push(w);
+    }
+    // Fisher-Yates shuffle
+    deck = [...unique];
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+    idx = 0;
+  }
+
+  // ============ Render ============
+  function renderCard() {
+    revealed = false;
+    const w = deck[idx];
+    if (!w) return;
+
+    // Reset visibility
+    back.style.display = 'none';
+    front.style.display = 'flex';
+    front.style.flexDirection = 'column';
+    front.style.alignItems = 'center';
+    front.style.gap = '18px';
+    revealHint.style.display = '';
+    exampleSec.classList.remove('show');
+    practiceSen.classList.remove('show');
+    practiceTr.classList.remove('show');
+    practiceWs.classList.remove('show');
+
+    // Mode-based front
+    if (mode === 'en2cn') {
+      wordEn.textContent = w.word;
+      wordPos.textContent = w.pos;
+      wordEn.style.display = '';
+      wordPos.style.display = '';
+    } else if (mode === 'cn2en') {
+      wordEn.textContent = w.meaning;
+      wordPos.textContent = w.pos;
+      wordEn.style.display = '';
+      wordPos.style.display = '';
+    } else {
+      // practice mode: show a sentence containing the word
+      wordEn.style.display = 'none';
+      wordPos.style.display = 'none';
+      // pick a practice sentence containing this word
+      const practiceItem = findPracticeSentence(w.word);
+      if (practiceItem) {
+        front.innerHTML = `
+          <div style="font-family:var(--font-en);font-size:15px;line-height:2;color:#334155;text-align:left;width:100%;padding:0 4px;">
+            ${highlightWord(practiceItem.en, w.word)}
+          </div>
+          <div style="font-size:13px;color:#94a3b8;text-align:center;width:100%;">点击查看中文翻译和单词</div>
+        `;
+      } else {
+        wordEn.textContent = w.word;
+        wordPos.textContent = w.pos;
+        wordEn.style.display = '';
+        wordPos.style.display = '';
+      }
+    }
+
+    // Reset back content
+    rebuildBack();
+
+    // Progress
+    progress.textContent = `${idx + 1} / ${deck.length}`;
+    btnPrev.disabled = idx === 0;
+    btnNext.disabled = idx === deck.length - 1;
+
+    // Animation
+    card.classList.remove('fade-in');
+    void card.offsetWidth; // reflow
+    card.classList.add('fade-in');
+  }
+
+  function rebuildBack() {
+    const w = deck[idx];
+    wordMeaning.textContent = w.meaning;
+    // Speaker
+    speakerIcon.onclick = function(e) {
+      e.stopPropagation();
+      playWord(w.word);
+    };
+    // Example
+    if (w.sentence) {
+      exampleEn.textContent = w.sentence;
+      exampleZh.textContent = w.sentenceZh || '';
+      exampleSrc.textContent = w.source || '';
+    }
+    // Practice back content
+    const practiceItem = findPracticeSentence(w.word);
+    if (practiceItem) {
+      practiceSen.innerHTML = highlightWord(practiceItem.en, w.word);
+      practiceTr.textContent = practiceItem.zh || '';
+      // word tags
+      practiceWs.innerHTML = '';
+      for (const pw of (practiceItem.words || [])) {
+        const pwData = deck.find(d => d.word.toLowerCase() === pw.toLowerCase()) || w;
+        const tag = document.createElement('span');
+        tag.className = 'practice-word-tag';
+        tag.innerHTML = `${pw} <span class="pw-meaning">${pwData.meaning}</span>`;
+        practiceWs.appendChild(tag);
+      }
+    }
+  }
+
+  function findPracticeSentence(word) {
+    if (!practiceSentences) return null;
+    const lower = word.toLowerCase();
+    return practiceSentences.find(s => s.words && s.words.some(w => w.toLowerCase() === lower));
+  }
+
+  function highlightWord(sentence, word) {
+    const esc = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return sentence.replace(new RegExp(`\\b(${esc})\\b`, 'gi'),
+      '<span class="practice-word-target">$1</span>');
+  }
+
+  // ============ Reveal ============
+  function reveal() {
+    if (revealed) return;
+    revealed = true;
+    front.style.display = 'none';
+    back.style.display = 'flex';
+    revealHint.style.display = 'none';
+
+    // Show sections based on mode
+    if (mode !== 'practice') {
+      exampleSec.classList.add('show');
+    } else {
+      practiceSen.classList.add('show');
+      practiceTr.classList.add('show');
+      practiceWs.classList.add('show');
+    }
+
+    // Play pronunciation
+    const w = deck[idx];
+    if (w) playWord(w.word);
+  }
+
+  // ============ Navigation ============
+  function nextWord() {
+    if (idx < deck.length - 1) { idx++; renderCard(); }
+  }
+  function prevWord() {
+    if (idx > 0) { idx--; renderCard(); }
+  }
+  function resetDeck() {
+    buildDeck();
+    renderCard();
+  }
+
+  // ============ Pronunciation ============
+  function playWord(word) {
+    // 1. Youdao API
+    const audio = new Audio(`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(word)}&type=2`);
+    audio.play().catch(() => {
+      // 2. Google TTS
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = 'en-US';
+      u.rate = 0.85;
+      speechSynthesis.speak(u);
     });
   }
-  btnPrev.disabled = true;
-  renderCard();
-}
 
-// ========== MODE TOGGLE ==========
-function switchMode(mode) {
-  if (currentMode === mode) return;
-  currentMode = mode;
-  document.getElementById('mode-en2cn').classList.toggle('active', mode === 'en2cn');
-  document.getElementById('mode-cn2en').classList.toggle('active', mode === 'cn2en');
-  document.getElementById('mode-practice').classList.toggle('active', mode === 'practice');
-  resetDeck();
-}
-
-document.getElementById('mode-en2cn').addEventListener('click', function() { switchMode('en2cn'); });
-document.getElementById('mode-cn2en').addEventListener('click', function() { switchMode('cn2en'); });
-document.getElementById('mode-practice').addEventListener('click', function() { switchMode('practice'); });
-
-// ========== KEYBOARD SUPPORT ==========
-document.addEventListener('keydown', function(e) {
-  if (e.code === 'Space' || e.code === 'Enter') {
-    e.preventDefault();
-    if (currentIndex >= deck.length) return;
-    if (!revealed) reveal(); else nextWord();
+  // ============ Mode switch ============
+  function switchMode(newMode) {
+    mode = newMode;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(`mode-${mode}`).classList.add('active');
+    resetDeck();
   }
-  if (e.code === 'ArrowRight') { e.preventDefault(); if (revealed) nextWord(); }
-  if (e.code === 'ArrowLeft') { e.preventDefault(); if (revealed) prevWord(); }
-  if (e.code === 'ArrowUp') { e.preventDefault(); reveal(); }
-});
 
-// ========== INIT ==========
-resetDeck();
-</script>
+  // ============ Event listeners (MOBILE FIX) ============
+  // Card tap: use both click and touchend with proper prevention
+  function handleCardTap(e) {
+    // Prevent double-fire on mobile (touchend + click)
+    if (e.type === 'touchend') {
+      e.preventDefault();
+      // Use a flag to prevent duplicate
+      if (card._justTapped) return;
+      card._justTapped = true;
+      setTimeout(() => { card._justTapped = false; }, 300);
+    }
+    reveal();
+  }
+
+  card.addEventListener('click', handleCardTap);
+  card.addEventListener('touchend', handleCardTap);
+
+  // Buttons
+  btnNext.addEventListener('click', (e) => { e.stopPropagation(); nextWord(); });
+  btnPrev.addEventListener('click', (e) => { e.stopPropagation(); prevWord(); });
+  btnReset.addEventListener('click', (e) => { e.stopPropagation(); resetDeck(); });
+
+  // Mode buttons
+  document.getElementById('mode-en2cn').addEventListener('click', () => switchMode('en2cn'));
+  document.getElementById('mode-cn2en').addEventListener('click', () => switchMode('cn2en'));
+  document.getElementById('mode-practice').addEventListener('click', () => switchMode('practice'));
+
+  // Keyboard
+  document.addEventListener('keydown', (e) => {
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); reveal(); }
+    if (e.key === 'ArrowRight') nextWord();
+    if (e.key === 'ArrowLeft') prevWord();
+    if (e.key === 'p' || e.key === 'P') {
+      const w = deck[idx]; if (w) playWord(w.word);
+    }
+  });
+
+  // ============ Init ============
+  buildDeck();
+  renderCard();
+  </script>
 </body>
 </html>
